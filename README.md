@@ -1,6 +1,8 @@
 # Marketing HQ
 
-One dashboard for a one-person content and outreach operation. It has several sections, and each one is kept up to date by its own scheduled Claude job: a content calendar, an idea bank, comment triage, outreach trackers and a sync log. You decide what gets made and sent. The jobs keep the lists fed.
+Every marketing agent you run reports to ONE place. Marketing HQ is the dashboard they all write into, so you stop checking five tools to find out what happened this week. Each section has its own scheduled Claude job doing the busywork: a content calendar, an idea bank, comment triage, outreach trackers and a sync log. You open one page and see what's done, what's due and what needs *you*. You decide what gets made and sent; the jobs keep the lists fed.
+
+**Don't switch it all on at once.** Start with one section, run it for a week, then add the next. Every section opens with a **Start here** card: what it does, why it matters, and the one thing to do first. Hide the card once you've got it.
 
 It is a single file, [`dashboard.html`](dashboard.html). No build step, no server.
 

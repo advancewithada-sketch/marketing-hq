@@ -338,6 +338,7 @@ MHQ.render=function(){if(pending)return;pending=true;setTimeout(function(){pendi
 function doRender(){
   headerRenders.forEach(function(fn){try{fn()}catch(e){console.error(e)}});
   var fn=renders[MHQ.tab];if(fn){try{fn()}catch(e){console.error(e)}}
+  if(MHQ.startCard){try{MHQ.startCard(MHQ.tab)}catch(e){console.error(e)}}
   var showStats=["cal","tasks"].indexOf(MHQ.tab)>=0;$("statpie").hidden=!showStats;$("burn").hidden=!showStats;
 }
 MHQ.col=function(n){return S.c[n]||{}};
@@ -1326,6 +1327,51 @@ M.SAMPLE=function(){
   [["Idea sheet sync","sheet","ok","2 new, 1 updated",0,7],["Trending on Google","hooks","ok","Trending on Google refreshed: 5 searches, 2 rising",-2,12],["Video schedule check","board","warning","1 video moved to Posted, not confirmed on YouTube",0,6],["Job scan","jobs","ok","1 new role",0,7],["Workday Nudge","nudge","ok","Pivot: send Client A the revised proposal. Client B is at 7h of a 6h cap.",0,1],["Nightly Instagram scoring and Sunday picker","picks","ok","Scores refreshed",-1,21]].forEach(function(x,i){S.sync_feed["f"+i]={by:x[0],job:x[1],status:x[2],summary:x[3],detail:x[1]==="nudge"?"Client A 4h of 10h · Client B 7h of 6h (over) · Your business 9h of 15h · Overdue: Client A, send the revised proposal (15 days) · Pivot: Client A proposal, then stop for the day":"Sample report.",at:iso(x[4],x[5]),changed:[{n:1,what:"sample change"}]}});
   return S;
 };
+})();
+</script>
+<style>
+.starthere{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:var(--panel);padding:14px 16px;margin:0 0 14px;display:grid;gap:8px}
+.starthere .sh-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.starthere .sh-k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.starthere dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;line-height:1.5}
+.starthere dt{font-size:12px;color:var(--muted);padding-top:2px;white-space:nowrap}
+.starthere dd{margin:0}
+.starthere button{font:inherit;font-size:12px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:4px 10px;cursor:pointer}
+.starthere button:active{transform:scale(.96)}
+@media (max-width:560px){.starthere dl{grid-template-columns:1fr}.starthere dt{padding-top:6px}}
+</style>
+<script>
+/* "Start here" card on every section: what it does, why it matters, what to do first. Dismissed per section on this device. */
+(function(){
+var M=window.MHQ;
+var START={
+ cal:["Every post, video and email on one calendar, with its steps and its status.","When everything lives in one view, you see a slow week coming before it happens.","Add the next three things you're publishing with + Add piece, and give each one a date."],
+ tasks:["Every step of every piece, grouped by the day it's due.","You open this and know your next move, without rebuilding your to-do list from memory.","Open a piece on the Calendar and tick off one step. It shows up here."],
+ ideas:["Posts you share turn into hooks you could film, each with a reason it's worth testing.","Good trends die in your saved folder. This keeps them in front of you while they're still fresh.","Read this week's shortlist and put ONE idea on the calendar."],
+ pb:["The rules your content runs on, your weekly rhythm, and a log of how each week went.","Decide the rules once and stop relitigating them every Monday.","Write your posting rhythm and your status rules. Keep them short."],
+ sym:["Your ideas in one bank, scored against what your audience actually saves and shares. Every Sunday it picks the week's videos and hands you the questions to answer on camera.","No more blank page. The picks come from YOUR ideas and your own numbers.","Add ONE idea of your own to your idea sheet. Keep the sheet (Google Sheets or Excel) as the source: the bank only ever copies from it, so your ideas stay in a file you own."],
+ cmt:["Comments from every platform in one feed, with what still needs a reply.","A reply on the first day keeps the conversation going while the person still cares.","Mark the comments you've already answered, so the needs-reply count is real."],
+ sch:["Your daily and weekly outreach goals, and how close you are.","Outreach is the first thing to slip on a busy week. Small daily numbers keep it moving.","Set a daily goal you can actually keep up on your busiest day."],
+ drf:["Outreach emails drafted and waiting for you to send or skip.","Starting from a blank email is what stops most outreach. Here you start from a draft and make it yours.","Read one draft, make it sound like you, and send it."],
+ dms:["Everyone you're warming up, where each conversation is at, and who's due a message today.","Relationships fade when nobody remembers to follow up. This remembers for you.","Add five people you'd love to get to know."],
+ pod:["Shows worth pitching, with notes on why you fit.","A pitch that names the show's own episodes gets read.","Add three shows your clients actually listen to."],
+ ag:["Companies worth reaching out to, grouped by niche, with notes.","A short list you know well gets you further than a long list you never touch.","Add the first five companies you'd love to work with."],
+ net:["Events and rooms worth showing up to, in one calendar.","Showing up in the right rooms is outreach too, and it's easy to miss when the invites are scattered across your inbox.","Add one event you're going to this month."],
+ job:["Every role your Job Scout found, with an honest fit check and where each one is at.","One list instead of twelve tabs, so nothing you were excited about gets lost.","Set up the Job Scout, then read its first fit checks here."],
+ ugc:["Brand deals, rates and pitches in one place. Still a work in progress.","Know your rates before a brand asks for them.","Write down your rates."],
+ sync:["Proof your agents ran. Every scheduled agent reports here, and your workday nudge is pinned at the top.","An agent that fails quietly is worse than no agent. This is where you'd see it.","List your scheduled agents in settings/sync_schedule, so a missed run shows up."]
+};
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+M.startCard=function(tab){var s=document.getElementById("ox-"+tab),c=START[tab];if(!s||!c)return;
+ var have=s.querySelector(":scope > .starthere");
+ if(get("mhq.start."+tab)==="hide"){if(have)have.remove();return}
+ if(have)return;
+ var d=document.createElement("div");d.className="starthere";d.setAttribute("aria-label","Start here");
+ d.innerHTML='<div class="sh-top"><span class="sh-k">Start here</span><button type="button">Got it, hide this</button></div><dl><dt>What it does</dt><dd></dd><dt>Why it matters</dt><dd></dd><dt>Do this first</dt><dd></dd></dl>';
+ var dd=d.querySelectorAll("dd");dd[0].textContent=c[0];dd[1].textContent=c[1];dd[2].textContent=c[2];
+ d.querySelector("button").addEventListener("click",function(){set("mhq.start."+tab,"hide");d.remove()});
+ s.insertBefore(d,s.firstChild)};
 })();
 </script>
 <script>window.MHQ.boot();</script>
