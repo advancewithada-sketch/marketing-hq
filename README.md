@@ -2,7 +2,7 @@
 
 Every marketing agent you run reports to ONE place. Marketing HQ is the dashboard they all write into, so you stop checking five tools to find out what happened this week. Each section has its own scheduled Claude job doing the busywork: a content calendar, an idea bank, comment triage, outreach trackers and a sync log. You open one page and see what's done, what's due and what needs *you*. You decide what gets made and sent; the jobs keep the lists fed.
 
-**Don't switch it all on at once.** Start with one section, run it for a week, then add the next. Every section opens with a **Start here** card: what it does, why it matters, and the one thing to do first. Hide the card once you've got it.
+**Don't switch it all on at once.** Start with one section, run it for a week, then add the next. Open the **Start here** tab first: five easy steps, how to read the page, and prompts you paste into Claude to fit the dashboard to your business. Every section also opens with a **Start here** card: what it does, why it matters, the one thing to do first, and a **Make it yours** prompt. Hide the card once you've got it.
 
 It is a single file, [`dashboard.html`](dashboard.html). No build step, no server.
 
@@ -19,7 +19,7 @@ It is a single file, [`dashboard.html`](dashboard.html). No build step, no serve
 | Calendar | Every piece by the day it goes out, with status chips, a status pie and a weekly "getting to 100%" bar. Add, edit and tick steps on any piece. Symposium video cards show here too. | You, plus the video schedule check |
 | Tasks | The next open step on every piece, grouped by posting day. Ticking a step can move the piece's status. | You |
 | Trend ideas | Trends you shared with your agent, each with how to film it and what to say. Put one on the calendar or dismiss it. | Trend shortlist job |
-| Playbook | How a piece moves through its statuses, the weekly rhythm, the weekly log and newsletter images. | Weekly log job |
+| Start here | The first tab: five easy steps to start using the dashboard, how to read the page, and copy-ready prompts that tailor it to your business. Below that, your playbook: how a piece moves through its statuses, the weekly rhythm, the weekly log and newsletter images. | You, plus the weekly log job |
 | Idea Symposium | The idea bank, grouped and filtered by lane, uniqueness and timing, with overlapping ideas side by side. Also the week's picks with voice-note questions, the video calendar with card stages, Trending on Google with Add to Bank, charts, a bench for testing new ideas, a lane map, your charter, what has shipped, and what you have built. | Sheet sync, nightly scoring, Sunday picker, Trending on Google, video schedule check (the Idea Symposium jobs) |
 | Comments | Comments across platforms with a needs-reply filter and your keyword automations. | Comment check job |
 | Outreach tracker | Daily and weekly outreach goals with counts pulled from the other outreach tabs, week-by-week progress and the DM journey. | Outreach daily read job |
