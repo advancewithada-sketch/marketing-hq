@@ -243,6 +243,7 @@ footer.foot{border-top:1px solid var(--line);margin-top:28px;padding:16px 0 28px
     <button type="button" role="tab" data-tab="ideas" aria-selected="false">Trend ideas <span class="cnt" id="ideaCnt" hidden></span></button>
     <button type="button" role="tab" data-tab="pb" aria-selected="false">Playbook</button>
     <button type="button" role="tab" data-tab="sym" aria-selected="false">Idea Symposium</button>
+    <button type="button" role="tab" data-tab="story" aria-selected="false">Stories</button>
     <button type="button" role="tab" data-tab="cmt" aria-selected="false">Comments <span class="cnt" id="cmtCnt" hidden></span></button>
     <span class="tabsep" aria-hidden="true">Outreach</span>
     <button type="button" role="tab" data-tab="sch" aria-selected="false">Outreach tracker</button>
@@ -262,6 +263,7 @@ footer.foot{border-top:1px solid var(--line);margin-top:28px;padding:16px 0 28px
   <section class="ox" id="ox-ideas" hidden><div id="ideas-root"></div></section>
   <section class="ox" id="ox-pb" hidden><div id="pb-root"></div></section>
   <section class="ox" id="ox-sym" hidden><div id="sym-root"></div></section>
+  <section class="ox" id="ox-story" hidden><div id="story-root"></div></section>
   <section class="ox" id="ox-cmt" hidden><div id="cmt-root"></div></section>
   <section class="ox" id="ox-sch" hidden><div id="sch-root"></div></section>
   <section class="ox" id="ox-drf" hidden><div id="drf-root"></div></section>
@@ -332,7 +334,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("scrim")
 
 /* ---------- state ---------- */
 var S=MHQ.S={c:{},d:{},db:null,demo:false,canWrite:true,ready:false};
-var renders={};MHQ.onRender=function(tab,fn){renders[tab]=fn};
+var renders={};MHQ.onRender=function(tab,fn){renders[tab]=fn};MHQ.renderOf=function(tab){return renders[tab]};
 var headerRenders=[];MHQ.onHeader=function(fn){headerRenders.push(fn)};
 var pending=false;
 MHQ.render=function(){if(pending)return;pending=true;setTimeout(function(){pending=false;doRender()},0)};
@@ -384,7 +386,7 @@ function demoDb(seed){
 }
 
 /* ---------- tabs ---------- */
-var TABS=["cal","tasks","ideas","pb","sym","cmt","sch","drf","dms","pod","ag","net","job","ugc","sync"];
+var TABS=["cal","tasks","ideas","pb","sym","story","cmt","sch","drf","dms","pod","ag","net","job","ugc","sync"];
 MHQ.tab="cal";
 MHQ.show=function(t){if(TABS.indexOf(t)<0)t="cal";MHQ.tab=t;
   document.querySelectorAll("nav.tabs [data-tab]").forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.tab===t))});
@@ -1156,13 +1158,15 @@ $("job-root").addEventListener("change",function(e){var t=e.target;if(t.id==="jo
 /* ================= Outreach tracker ================= */
 var G0={roles:2,businesses:5,events:1,podcasts:5,dms:5};
 var GN={roles:["Roles","roles applied to"],businesses:["Businesses","businesses emailed"],events:["Events","rooms you went to"],podcasts:["Podcasts","podcasts pitched"],dms:["DMs","first DMs sent"]};
-function weekCounts(mon){var c={roles:0,businesses:0,events:0,podcasts:0,dms:0};
-  M.list(M.col("jobs")).forEach(function(j){if(inWeek(dOf(j.applied),mon))c.roles++});
-  M.list(M.col("niche_targets")).concat(M.list(M.col("targets"))).forEach(function(n){if(inWeek(dOf(n.sent),mon))c.businesses++});
-  M.list(M.col("events")).forEach(function(e){if(e.plan==="went"&&inWeek(e.date,mon))c.events++});
-  M.list(M.col("pitches")).forEach(function(p){if(p.status==="Pitched"&&inWeek(dOf(p.at),mon))c.podcasts++});
-  M.list(M.col("people")).forEach(function(p){(p.log||[]).forEach(function(l){if(l.what==="Sent DM"&&inWeek(l.date,mon))c.dms++})});
+function countRange(a,b){var c={roles:0,businesses:0,events:0,podcasts:0,dms:0},inR=function(d){return d&&d>=a&&d<=b};
+  M.list(M.col("jobs")).forEach(function(j){if(inR(dOf(j.applied)))c.roles++});
+  M.list(M.col("niche_targets")).concat(M.list(M.col("targets"))).forEach(function(n){if(inR(dOf(n.sent)))c.businesses++});
+  M.list(M.col("events")).forEach(function(e){if(e.plan==="went"&&inR(e.date))c.events++});
+  M.list(M.col("pitches")).forEach(function(p){if(p.status==="Pitched"&&inR(dOf(p.at)))c.podcasts++});
+  M.list(M.col("people")).forEach(function(p){(p.log||[]).forEach(function(l){if(l.what==="Sent DM"&&inR(l.date))c.dms++})});return c}
+function weekCounts(mon){var c=countRange(mon,M.addDays(mon,6));
   var adj=((M.col("outreach_weeks")[mon]||{}).adj)||{};Object.keys(c).forEach(function(k){c[k]+=adj[k]||0});return c}
+M.outreach={countRange:countRange,weekCounts:weekCounts,G0:G0,GN:GN};
 function renderSch(){var goals=Object.assign({},G0,M.docv("settings/outreach_goals")||{}),K=Object.keys(G0),mon=M.mondayOf(M.today()),cur=weekCounts(mon);
   var ins=M.docv("settings/outreach_insight")||{},cfg=M.docv("settings/outreach_schedule")||{},tk=M.today(),dayAdj=((M.col("outreach_days")[tk]||{}).adj)||{};
   var dayK=[["follows","New follows",cfg.t_follows||5],["comments","Real comments",cfg.t_comments||5],["dms","DMs or follow-ups",cfg.t_dms||3]];
@@ -1373,6 +1377,7 @@ var START={
  net:["Events and rooms worth showing up to, in one calendar.","Showing up in the right rooms is outreach too, and it's easy to miss when the invites are scattered across your inbox.","Add one event you're going to this month."],
  job:["Every role your Job Scout found, with an honest fit check and where each one is at.","One list instead of twelve tabs, so nothing you were excited about gets lost.","Set up the Job Scout, then read its first fit checks here."],
  ugc:["Brand deals, rates and pitches in one place. Still a work in progress.","Know your rates before a brand asks for them.","Write down your rates."],
+ story:["A plan for each day's Stories: what to film, the words on screen and the sticker, moving people to your list and to a call.","Stories are where people who already follow you decide to get closer. A plan beats posting whatever happened.","Post Monday's sequence and tick Posted."],
  sync:["Proof your agents ran. Every scheduled agent reports here, and your workday nudge is pinned at the top.","An agent that fails quietly is worse than no agent. This is where you'd see it.","List your scheduled agents in settings/sync_schedule, so a missed run shows up."]
 };
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -1386,6 +1391,378 @@ M.startCard=function(tab){var s=document.getElementById("ox-"+tab),c=START[tab];
  var dd=d.querySelectorAll("dd");dd[0].textContent=c[0];dd[1].textContent=c[1];dd[2].textContent=c[2];
  d.querySelector("button").addEventListener("click",function(){set("mhq.start."+tab,"hide");d.remove()});
  s.insertBefore(d,s.firstChild)};
+})();
+</script>
+<style>
+/* ---------- live features: automation health, live sync panel, run checks, outreach charts, Stories, quick links ---------- */
+.linkbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.linkbar .lk-k{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.linkbar a{font-size:12px;font-weight:500;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:2px 10px;text-decoration:none;color:var(--ink)}
+.linkbar a:hover{border-color:var(--accent);color:var(--accent)}
+.synclive.live{width:360px;max-width:100%;max-height:250px;text-align:left;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+@media (max-width:640px){.synclive.live{width:100%}}
+.synclive.live>.sl-top,.synclive.live>.cov,.synclive.live>.sl-nudge{flex:none}
+.sl-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:9px 12px 6px;font-size:12px}
+.sl-top a{font-size:12px;font-weight:500;text-decoration:none;white-space:nowrap}
+.cov{display:flex;gap:3px}
+.synclive .cov{padding:0 12px 8px}
+.cov button{flex:1;min-width:0;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cov i{display:grid;place-items:center;width:100%;height:18px;border-radius:4px;font:600 10px/1 var(--mono);font-style:normal;background:var(--panel2);color:var(--muted);border:1px solid transparent}
+.cov i.hit{background:var(--ok);color:var(--panel)}
+.cov i.bad{background:var(--bad);color:var(--panel)}
+.cov i.due{background:transparent;border:1px dashed var(--line2);color:var(--ink)}
+.cov i.extra{color:var(--ink)}
+.cov span{font:10px/1.2 var(--mono);color:var(--muted);white-space:nowrap}
+.cov button:hover i{outline:2px solid var(--accent-soft)}
+.sl-nudge{margin:0 12px 8px;padding:6px 10px;background:var(--accent-soft);border-radius:8px;font-size:12px;line-height:1.4;cursor:pointer;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.sl-nudge.open{display:block;max-height:9.5em;overflow-y:auto}
+.sl-nudge b{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-right:6px}
+.sl-nudge .d{display:block;margin-top:4px;color:var(--muted)}
+.sl-feed{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--line)}
+.sl-run{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:5px 12px;box-shadow:inset 3px 0 0 var(--ok);min-width:0}
+.sl-run.bad{box-shadow:inset 3px 0 0 var(--bad);background:var(--bad-soft)}
+.sl-run:hover{background:var(--panel2)}
+.sl-run .m{display:flex;gap:6px;align-items:center;font-size:12px;min-width:0}
+.sl-run .m b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-run .m em{margin-left:auto;font-style:normal;color:var(--muted);font-size:11px;white-space:nowrap}
+.sl-run .t{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot.none{background:transparent;border:1.5px dashed var(--muted)}
+.dot.rec{background:var(--panel);border:2px solid var(--bad)}
+.mpop{position:fixed;z-index:70;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:var(--r2);box-shadow:0 12px 32px rgba(16,24,40,.18);padding:12px 14px;font-size:13px;line-height:1.45;max-height:min(70vh,520px);overflow:auto}
+.mpop .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.mpop .ph .iconbtn{width:26px;height:26px;font-size:14px;flex:none}
+.mpop .pr{border-top:1px solid var(--line);padding:8px 0;display:flex;flex-direction:column;gap:3px}
+.mpop .pt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mpop .pt .chip{margin-left:auto}
+.mpop ul{margin:2px 0 0;padding-left:18px;color:var(--bad)}
+.mpop .sub{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+/* automations box with run health */
+.autonote.ah{border:1px solid var(--line);background:var(--panel);border-radius:var(--r2);box-shadow:var(--shadow);padding:12px 14px;color:var(--ink);display:flex;flex-direction:column;gap:10px}
+.ah-top{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ah-top .ah-chk{margin-left:auto}
+.ok-t{color:var(--ok);font-weight:600}.bad-t{color:var(--bad);font-weight:600}.warn-t{color:var(--warn);font-weight:600}
+.autonote.ah ul.ah-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ah-row{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ah-row.failing{border-color:var(--bad);box-shadow:inset 3px 0 0 var(--bad)}
+.ah-hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+.ah-hd b{font-size:13.5px}
+.ah-when{font-size:12px;color:var(--muted)}
+.ah-desc{font-size:12.5px;color:var(--muted)}
+.ah-stats{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.ah-meter{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:0}
+.ah-bar{display:flex;gap:1px;height:8px;border-radius:999px;overflow:hidden;background:var(--panel2);flex:1;max-width:260px;min-width:60px}
+.ah-bar i{display:block;height:100%}.ah-bar i.ok{background:var(--ok)}.ah-bar i.bad{background:var(--bad)}
+.ah-count{font-size:12px;color:var(--muted);white-space:nowrap}
+.ah-count b{color:var(--ink)}.ah-count b.bad{color:var(--bad)}
+.ah-l4{display:flex;gap:4px;align-items:center;font-size:11px;color:var(--muted);white-space:nowrap}
+.ah-l4 .tk{width:20px;height:20px;border-radius:6px;display:inline-grid;place-items:center;font-weight:700;font-size:11px;text-decoration:none}
+.ah-l4 .tk.ok{background:var(--ok-soft);color:var(--ok)}.ah-l4 .tk.bad{background:var(--bad);color:var(--panel)}
+.ah-iss{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;border-radius:8px;padding:8px 10px;font-size:12.5px;margin:0}
+.ah-iss.now{background:var(--bad-soft)}
+.ah-iss.rec{background:var(--panel2);border:1px dashed var(--bad)}
+.ah-iss.old{background:var(--panel2);margin-top:6px}
+.ah-iss dt{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.ah-iss.now dt,.ah-iss.rec dt{color:var(--bad)}
+.ah-iss dd{margin:0}
+.ah-past summary{font-size:12px;color:var(--muted)}
+@media (max-width:560px){.ah-top .ah-chk{margin-left:0;width:100%}.ah-l4{width:100%}}
+/* Syncs page additions */
+.hero{border-left:3px solid var(--accent)}
+.hero .when{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.hero .when small{font:12px var(--mono);color:var(--muted);margin-left:6px;font-weight:500}
+.jobcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.jobcard{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:10px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.jobcard .s{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.fb-r{border-top:1px solid var(--line);padding:10px 0 10px 12px;box-shadow:inset 3px 0 0 var(--bad);display:flex;flex-direction:column;gap:4px}
+.fb-dots{display:flex;gap:4px;flex-wrap:wrap}
+.fb-dots i{width:12px;height:12px;border-radius:3px;background:var(--ok)}
+.fb-dots i.bad{background:var(--bad)}.fb-dots i.miss{background:transparent;border:1.5px solid var(--bad)}
+.dayh{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+/* outreach additions */
+.linechart svg{display:block;width:100%;height:auto;overflow:visible}
+.linechart text{fill:var(--muted);font-size:10px;font-family:var(--body)}
+.linechart .gl{stroke:var(--line);stroke-width:1}
+.linechart .you{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.linechart .pace{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4}
+.linechart .pt{fill:var(--accent)}
+.legend .you i{background:var(--accent)}.legend .pace i{background:none;border-top:2px dashed var(--muted);height:0;border-radius:0}
+td.today,th.today{background:var(--accent-soft)}
+.tgtgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.tgtgrid label{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;color:var(--ink);font-weight:500;font-size:13px;background:var(--panel)}
+.tgtgrid input{width:64px}
+/* Stories */
+.sday{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}
+.sday.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.sday summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 14px}
+.sday summary::-webkit-details-marker{display:none}
+.sday summary::before{content:"\203A";color:var(--muted);transition:transform .2s;display:inline-block}
+.sday[open] summary::before{transform:rotate(90deg)}
+.sday .dn{font:12px var(--mono);color:var(--muted);min-width:3.4em}
+.sday .dt{font-weight:600;flex:1;min-width:12ch}
+.sday .sbody{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.frame{border:1px solid var(--line);border-radius:var(--r);background:var(--panel2);padding:10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.frame .n{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.frame .ov{font-size:15px;font-weight:650;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}
+.frame .st{font-size:12px;border-top:1px dashed var(--line);padding-top:6px}
+.fillin{background:var(--hot);color:var(--hot-ink);border-radius:4px;padding:0 4px;font-size:.9em}
+</style>
+<script>
+/* Marketing HQ: features carried over from the working dashboard. Run health in every "Automations running here" box, a live sync
+   panel in the header with an hour-by-hour run check, run checks on the Syncs page, outreach charts, a weekly Stories plan and quick links.
+   A run counts as complete only if it reported in and its own report admits no gap. Expected runs come from the `days` and `times`
+   fields on each settings/sync_schedule task. */
+(function(){
+"use strict";
+var M=window.MHQ,$=M.$,esc=M.esc;
+M.COLLECTIONS.push("automation_health","automation_health_meta","story_plans","story_log");
+M.onBoot(function(){["automation_health","story_plans","story_log"].forEach(M.watchCol);["automation_health_meta/last","settings/links","settings/story_links"].forEach(M.watchDoc)});
+
+/* ---------- run checks ---------- */
+var GAP=/(\bgaps?:(?!\s*none)|couldn'?t|could not|can'?t\b|cannot|didn'?t|did not|wasn'?t able|unable|skipped|not reached|\bfailed|failure|\berror|blocked|timed? ?out|usage limit|not signed in|signed out|missing|stopped|gave up|incomplete|partial)/i;
+function sentences(x){return String(x||"").split(/(?:[.!?])\s+|\s·\s/).map(function(z){return z.trim()}).filter(Boolean)}
+var verdict=M.verdict=function(e){var r=[];if(e.status==="error"||e.status==="failed")r.push("Reported an error.");
+  sentences(e.summary).concat(sentences(e.detail)).forEach(function(z){if(GAP.test(z)&&!/\bno gaps?\b/i.test(z)&&!/(repeats?|duplicates?|already )/i.test(z)&&r.indexOf(z)<0)r.push(z)});
+  if(!r.length&&e.status==="warning")r.push("Reported a warning.");return {full:!r.length,why:r}};
+function feed(){return M.list(M.col("sync_feed")).filter(function(e){return e.at}).sort(function(a,b){return String(b.at).localeCompare(String(a.at))})}
+function tasks(){return ((M.docv("settings/sync_schedule")||{}).tasks)||[]}
+function isNudge(e){return e.job==="nudge"}
+function taskOf(e){return tasks().filter(function(t){return (t.job&&t.job===e.job)||t.name===e.by})[0]||null}
+function label(e){var t=taskOf(e);return t?t.name:(e.by||e.job||"Job")}
+function owns(t,e){return (t.job&&e.job===t.job)||(!t.job&&e.by===t.name)}
+function hhmm(x){var p=String(x).split(":");return (+p[0])*60+(+p[1]||0)}
+var MIN=6e4,EARLY=5*MIN,LATE=50*MIN;
+function slots(t,from,to){var out=[];if(!t.times||!t.times.length)return out;var days=t.days==null?"0123456":String(t.days);
+  var d=new Date(from);d.setHours(0,0,0,0);for(;d.getTime()<=to;d.setDate(d.getDate()+1)){if(days.indexOf(String(d.getDay()))<0)continue;
+    t.times.forEach(function(x){var due=d.getTime()+hhmm(x)*MIN;if(due>=from&&due<=to)out.push(due)})}
+  return out.sort(function(a,b){return a-b})}
+function match(t,runs,due,used){var hit=null,gap=1e15;runs.forEach(function(e){if(used[e.id]||!owns(t,e))return;var at=Date.parse(e.at),dd=Math.abs(at-due);if(at>=due-EARLY&&at<=due+LATE&&dd<gap){hit=e;gap=dd}});if(hit)used[hit.id]=1;return hit}
+function hLab(h){var x=h%12;return (x===0?12:x)+(h<12?"a":"p")}
+function clock(t){var d=new Date(t);return isNaN(d)?"":d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}
+function stamp(t){var d=new Date(t);return isNaN(d)?"":d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})+", "+clock(t)}
+
+/* every hour of the last 12: runs that finished completely against runs scheduled */
+function coverage(all){var now=Date.now(),runs=all.filter(function(e){return !isNudge(e)}),used={},H=[];
+  for(var k=11;k>=0;k--){var d=new Date(now-k*36e5);d.setMinutes(0,0,0);H.push({h:d.getHours(),start:d.getTime(),end:d.getTime()+36e5,exp:[],extra:[]})}
+  H.forEach(function(b){tasks().forEach(function(t){if(isNudge(t))return;slots(t,b.start,b.end-1).forEach(function(due){var hit=match(t,runs,due,used);
+    b.exp.push({t:t,due:due,run:hit,v:hit?verdict(hit):null,pending:!hit&&due+LATE>now,silent:!hit&&!!t.quiet&&due+LATE<=now})})})});
+  var tot=0,ful=0;
+  H.forEach(function(b){runs.forEach(function(e){var at=Date.parse(e.at);if(at>=b.start&&at<b.end&&!used[e.id])b.extra.push(e)});
+    b.exp.sort(function(x,y){return x.due-y.due});var c=b.exp.filter(function(x){return !x.silent});b.n=c.length;
+    b.full=c.filter(function(x){return x.run&&x.v.full}).length;
+    var bad=c.some(function(x){return (x.run&&!x.v.full)||(!x.run&&!x.pending)});
+    b.state=!b.n?(b.extra.length||b.exp.length?"extra":"none"):bad?"bad":b.full<b.n?"due":"hit";
+    c.forEach(function(x){if(x.run||!x.pending){tot++;if(x.run&&x.v.full)ful++}})});
+  return {H:H,tot:tot,ful:ful}}
+/* each schedule's runs over the last 7 days (newest 10); schedules with a miss or an incomplete run */
+function failBank(all){var now=Date.now(),runs=all.filter(function(e){return !isNudge(e)}),used={},out=[];
+  tasks().forEach(function(t){if(isNudge(t))return;var res=slots(t,now-7*864e5,now-LATE).map(function(due){var hit=match(t,runs,due,used);
+      if(!hit)return t.quiet?null:{due:due,miss:true};var v=verdict(hit);return {due:due,run:hit,ok:v.full,why:v.why}}).filter(Boolean).slice(-10);
+    var bad=res.filter(function(x){return x.miss||!x.ok});if(!bad.length)return;
+    var miss=bad.filter(function(x){return x.miss}).length,why=[];bad.forEach(function(x){(x.why||[]).forEach(function(w){if(why.indexOf(w)<0)why.push(w)})});
+    var ex=[];if(miss)ex.push("Didn't report in "+miss+(miss===1?" time":" times")+" (never ran, or ran without writing to the feed).");
+    out.push({t:t,res:res,bad:bad.length,ex:ex.concat(why.slice(0,miss?1:2)),last:bad[bad.length-1].due})});
+  return out.sort(function(a,b){return (b.bad/b.res.length)-(a.bad/a.res.length)||b.last-a.last})}
+
+/* ---------- run health per automation: stored in automation_health/<job>, else worked out from the feed ---------- */
+var health=M.automationHealth=function(t,all){var r=t.job&&M.col("automation_health")[t.job];if(r)return r;
+  var runs=(all||feed()).filter(function(e){return owns(t,e)}).slice(0,10);if(!runs.length)return null;
+  var vs=runs.map(function(e){return {e:e,v:verdict(e)}}),ok=vs.filter(function(x){return x.v.full}).length,issues=[];
+  var lead=0;while(lead<vs.length&&!vs[lead].v.full)lead++;
+  if(lead)issues.push({status:"now",what:vs[0].v.why[0],count:lead,first_at:vs[lead-1].e.at,last_at:vs[0].e.at});
+  vs.slice(lead,4).forEach(function(x){if(!x.v.full)issues.push({status:"recent",what:x.v.why[0],count:1,first_at:x.e.at,last_at:x.e.at})});
+  vs.slice(Math.max(lead,4)).forEach(function(x){if(!x.v.full)issues.push({status:"old",what:x.v.why[0],count:1,first_at:x.e.at,last_at:x.e.at})});
+  var merged=[];issues.forEach(function(x){var m=merged.filter(function(y){return y.status===x.status&&y.what===x.what})[0];
+    if(m){m.count+=x.count;if(String(x.first_at)<String(m.first_at))m.first_at=x.first_at;if(String(x.last_at)>String(m.last_at))m.last_at=x.last_at}else merged.push(x)});issues=merged;
+  return {total:runs.length,ok:ok,failed:runs.length-ok,window:"recent",derived:true,
+    last4:vs.slice(0,4).map(function(x){return {at:x.e.at,ok:x.v.full,note:x.e.summary||""}}),issues:issues}};
+function hState(r){if(!r||!r.total)return "nodata";var iss=r.issues||[];return iss.some(function(x){return x.status==="now"})?"failing":iss.some(function(x){return x.status==="recent"})?"recent":"ok"}
+function day(t){return M.fmt(t)}
+function span(x){return (x.count>1?x.count+" times, ":"")+esc(day(x.first_at))+(x.last_at&&day(x.first_at)!==day(x.last_at)?" to "+esc(day(x.last_at)):"")}
+function issueHTML(x,cls,lab){return '<dl class="ah-iss '+cls+'"><dt>'+lab+"</dt><dd>"+esc(x.what||"Not a complete run")+' <span class="small muted">'+span(x)+"</span></dd>"+(x.fix?"<dt>Fix</dt><dd>"+esc(x.fix)+"</dd>":"")+"</dl>"}
+function rowHTML(t,r){var st=hState(r),name=M.isUrl(t.url)?'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(t.name)+"</a>":esc(t.name);
+  var h='<li class="ah-row '+st+'"><div class="ah-hd"><span class="dot '+({ok:"ok",failing:"bad",recent:"rec",nodata:"none"})[st]+'"></span><b>'+name+'</b>'+(t.when?'<span class="ah-when">'+esc(t.when)+"</span>":"")+"</div>"+(t.does?'<div class="ah-desc">'+esc(t.does)+"</div>":"");
+  if(st==="nodata")return h+'<div class="small muted">'+(t.quiet?"No report yet. It only reports when something changed.":"No runs reported yet.")+"</div></li>";
+  var l4=r.last4||[],iss=r.issues||[],old=iss.filter(function(x){return x.status==="old"});
+  h+='<div class="ah-stats"><div class="ah-meter"><div class="ah-bar" role="img" aria-label="'+r.ok+" of "+r.total+' runs worked">'+(r.ok?'<i class="ok" style="flex:'+r.ok+'"></i>':"")+(r.failed?'<i class="bad" style="flex:'+r.failed+'"></i>':"")+
+    '</div><span class="ah-count">'+(r.window==="all"?"All ":"Last ")+"<b>"+r.total+"</b> runs: <b>"+r.ok+"</b> worked · <b"+(r.failed?' class="bad"':"")+">"+r.failed+"</b> failed</span></div>"+
+    (l4.length?'<span class="ah-l4">Last '+l4.length+": "+l4.slice().reverse().map(function(x){var tag=M.isUrl(x.url)?"a":"span";return "<"+tag+' class="tk '+(x.ok?"ok":"bad")+'"'+(tag==="a"?' href="'+esc(x.url)+'" target="_blank" rel="noopener"':"")+' title="'+esc(stamp(x.at)+": "+(x.note||(x.ok?"Worked":"Failed")))+'">'+(x.ok?"✓":"✕")+"</"+tag+">"}).join("")+"</span>":"")+"</div>";
+  iss.forEach(function(x){if(x.status==="now")h+=issueHTML(x,"now","Failing now");if(x.status==="recent")h+=issueHTML(x,"rec","Last 4 runs")});
+  if(old.length){var n=old.reduce(function(a,x){return a+(x.count||1)},0),last=old.reduce(function(a,x){return String(x.last_at)>a?String(x.last_at):a},"");
+    h+='<details class="ah-past"><summary>'+n+" older failure"+(n>1?"s":"")+", last one "+esc(day(last))+' · <span class="ok-t">fine since</span></summary>'+old.map(function(x){return issueHTML(x,"old","Was")}).join("")+"</details>"}
+  return h+"</li>"}
+M.autoNote=function(tab){var L=tasks().filter(function(t){return (t.tabs||[t.tab]).indexOf(tab)>=0});if(!L.length)return "";
+  var all=feed(),meta=M.docv("automation_health_meta/last"),c={failing:0,recent:0,ok:0},rows=L.map(function(t){var r=health(t,all);c[hState(r)]++;return rowHTML(t,r)}).join("");
+  return '<div class="autonote ah"><div class="ah-top"><b>Automations running here</b><span class="small muted">'+L.length+" automation"+(L.length>1?"s":"")+
+    (c.failing?' · <span class="bad-t">'+c.failing+" failing now</span>":"")+(c.recent?' · <span class="warn-t">'+c.recent+" failed in the last 4 runs, recovered</span>":"")+(!c.failing&&!c.recent&&c.ok?' · <span class="ok-t">all working</span>':"")+"</span>"+
+    (meta&&meta.checkedAt?'<span class="ah-chk small muted">Run history checked '+esc(M.when(meta.checkedAt))+"</span>":"")+'</div><ul class="ah-list">'+rows+"</ul></div>"};
+
+/* ---------- popovers: one hour of runs, or one run ---------- */
+var pop=null;
+function closePop(){if(pop){pop.remove();pop=null}}
+function openPop(html,anchor){closePop();pop=document.createElement("div");pop.className="mpop";pop.setAttribute("role","dialog");pop.innerHTML=html;document.body.appendChild(pop);
+  var r=anchor.getBoundingClientRect(),w=Math.min(400,window.innerWidth-24);pop.style.width=w+"px";pop.style.left=Math.max(12,Math.min(window.innerWidth-w-12,r.left+r.width/2-w/2))+"px";
+  var top=r.bottom+6,hh=pop.offsetHeight;if(top+hh>window.innerHeight-12)top=Math.max(12,r.top-hh-6);pop.style.top=top+"px";var x=pop.querySelector("[data-px]");if(x)x.focus()}
+function popHead(t){return '<div class="ph"><b>'+t+'</b><button class="iconbtn" type="button" data-px aria-label="Close">×</button></div>'}
+function why(v){return v.full?"":'<ul>'+v.why.map(function(w){return "<li>"+esc(w)+"</li>"}).join("")+"</ul>"}
+function hourPop(b){var h=popHead(esc(hLab(b.h))+" · "+(b.n?b.full+" of "+b.n+" complete":"nothing scheduled"));
+  h+=b.exp.map(function(x){var st=x.run?(x.v.full?"ok":"part"):x.pending?"due":x.silent?"quiet":"miss";
+    var lab={ok:["ok","Complete"],part:["bad","Ran, not complete"],due:["","Due, not in yet"],quiet:["","No report (only reports when something changed)"],miss:["bad","Didn't run"]}[st];
+    return '<div class="pr"><div class="pt"><b>'+esc(x.t.name)+'</b><span class="small muted">due '+clock(x.due)+(x.run?" · ran "+clock(Date.parse(x.run.at)):"")+'</span><span class="chip '+lab[0]+'">'+lab[1]+"</span></div>"+(x.run?"<div>"+esc(x.run.summary||"")+"</div>"+why(x.v):"")+"</div>"}).join("");
+  if(b.extra.length)h+='<div class="sub">Also ran this hour</div>'+b.extra.map(function(e){var v=verdict(e);return '<div class="pr"><div class="pt"><b>'+esc(label(e))+'</b><span class="small muted">'+clock(Date.parse(e.at))+"</span></div><div>"+esc(e.summary||"")+"</div>"+why(v)+"</div>"}).join("");
+  if(!b.exp.length&&!b.extra.length)h+='<p class="muted">No runs are scheduled in this hour.</p>';return h}
+function runPop(e){var v=verdict(e),t=taskOf(e);
+  var h=popHead(M.isUrl(t&&t.url)?'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(label(e))+"</a>":esc(label(e)));
+  h+='<div class="pr"><div class="pt"><span class="small muted">'+esc(stamp(e.at))+'</span><span class="chip '+(v.full?"ok":"bad")+'">'+(v.full?"Complete":"Not complete")+"</span></div><div>"+esc(e.summary||"")+"</div>";
+  if(!v.full)h+='<div class="sub">Why it counts as not complete</div>'+why(v);
+  if(e.changed&&e.changed.length)h+='<div class="sub">Changed</div><div>'+e.changed.map(function(c){return esc(c.n)+" "+esc(c.what)}).join(" · ")+"</div>";
+  if(e.detail)h+='<div class="sub">Full report</div><div>'+esc(e.detail)+"</div>";
+  return h+"</div>"}
+document.addEventListener("click",function(e){var t=e.target,c;
+  if(t.closest("[data-px]")){closePop();return}
+  if((c=t.closest("[data-hr]"))){e.preventDefault();var cv=coverage(feed()),b=cv.H[+c.dataset.hr];if(b)openPop(hourPop(b),c);return}
+  if((c=t.closest("[data-run]"))){e.preventDefault();var ev=M.col("sync_feed")[c.dataset.run];if(ev)openPop(runPop(Object.assign({id:c.dataset.run},ev)),c);return}
+  if((c=t.closest("[data-nudge]"))){ndOpen=!ndOpen;header();return}
+  if(pop&&!t.closest(".mpop"))closePop()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closePop();if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest("[data-nudge]")){e.preventDefault();ndOpen=!ndOpen;header()}});
+window.addEventListener("resize",closePop);
+
+/* ---------- header: live sync panel and quick links ---------- */
+function cell(b,i){var lbl=b.n?b.full+"/"+b.n:b.extra.length?"·":"",tip=hLab(b.h)+": "+(b.n?b.full+" of "+b.n+" scheduled runs complete":"nothing scheduled")+(b.extra.length?", "+b.extra.length+" other":"");
+  return '<button type="button" data-hr="'+i+'" title="'+esc(tip)+'" aria-label="'+esc(tip)+'"><i class="'+b.state+'">'+lbl+"</i><span>"+hLab(b.h)+"</span></button>"}
+var ndOpen=false;
+function header(){var box=$("syncLive");if(!box)return;var all=feed();
+  if(!all.length){box.classList.remove("live");return}
+  var c=coverage(all),nudge=all.filter(isNudge)[0],posts=all.filter(function(e){return !isNudge(e)});box.classList.add("live");
+  box.innerHTML='<div class="sl-top"><span><span class="eyebrow">Syncs</span> <b>'+c.ful+" of "+c.tot+'</b> <span class="muted">complete · last 12h</span></span><a href="#sync">Full feed</a></div>'+
+    '<div class="cov" role="group" aria-label="Scheduled runs by hour, last 12 hours">'+c.H.map(cell).join("")+"</div>"+
+    (nudge?'<div class="sl-nudge'+(ndOpen?" open":"")+'" role="button" tabindex="0" aria-expanded="'+ndOpen+'" data-nudge title="Tap to show or hide the full nudge"><b>Workday nudge</b>'+esc(nudge.summary||"")+(ndOpen&&nudge.detail?'<span class="d">'+esc(nudge.detail)+"</span>":"")+"</div>":"")+
+    '<div class="sl-feed">'+posts.slice(0,30).map(function(e){var v=verdict(e);return '<button type="button" class="sl-run'+(v.full?"":" bad")+'" data-run="'+esc(e.id)+'" title="'+esc((v.full?"Complete run. ":"Not complete: "+v.why.join(" ")+" ")+(e.summary||""))+'"><span class="m"><span class="dot '+(v.full?"ok":e.status==="error"?"bad":"warn")+'"></span><b>'+esc(label(e))+"</b><em>"+esc(M.when(e.at))+'</em></span><span class="t">'+esc(e.summary||"")+"</span></button>"}).join("")+"</div>";
+  var miss=0;c.H.forEach(function(b){b.exp.forEach(function(x){if(!x.silent&&((x.run&&!x.v.full)||(!x.run&&!x.pending)))miss++})});
+  var pd=$("syncPillDot"),pt=$("syncPillT");if(pd&&pt){pd.className="dot "+(miss?"bad":"ok");pt.textContent=miss?miss+" run"+(miss===1?"":"s")+" not complete":"Syncs ok"}
+  var lb=$("linkBar");if(!lb){lb=document.createElement("div");lb.className="linkbar";lb.id="linkBar";var ku=$("keepup");if(ku&&ku.parentNode)ku.parentNode.insertBefore(lb,ku.nextSibling)}
+  var links=((M.docv("settings/links")||{}).links||[]).filter(function(l){return M.isUrl(l.url)});lb.hidden=!links.length;
+  lb.innerHTML=links.length?'<span class="lk-k">Jump to</span>'+links.map(function(l){return '<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label||l.url)+" ↗</a>"}).join(""):""}
+M.onHeader(header);
+setInterval(function(){try{header()}catch(e){}},60000);
+
+/* ---------- Syncs page: last run, the hour strip, schedules with failed runs, every job ---------- */
+function heroHTML(all){var runs=all.filter(function(e){return !isNudge(e)}),n=runs[0];if(!n)return "";var v=verdict(n),since=Date.now()-864e5,day=runs.filter(function(e){return Date.parse(e.at)>=since}),bad=day.filter(function(e){return !verdict(e).full}),bj=[];
+  bad.forEach(function(e){var l=label(e);if(bj.indexOf(l)<0)bj.push(l)});
+  return '<div class="panel hero"><span class="eyebrow">Last sync</span><div class="when">'+esc(M.when(n.at))+"<small>"+esc(clock(n.at))+'</small></div><div class="row"><span class="dot '+(v.full?"ok":"bad")+'"></span><b>'+esc(label(n))+'</b><span class="chip '+(v.full?"ok":"bad")+'">'+(v.full?"Complete":"Not complete")+"</span></div><div>"+esc(n.summary||"")+"</div>"+
+    (n.changed&&n.changed.length?'<div class="row">'+n.changed.map(function(c){return '<span class="chip">'+esc(c.n)+" "+esc(c.what)+"</span>"}).join("")+"</div>":"")+
+    '<div class="small" style="border-top:1px solid var(--line);padding-top:8px">Last 24 hours: <b>'+(day.length-bad.length)+" of "+day.length+"</b> runs complete"+(bj.length?' · <span class="bad-t">not complete: '+esc(bj.join(", "))+"</span>":"")+"</div></div>"}
+function coverHTML(all){var c=coverage(all);return '<div class="panel"><div class="row" style="justify-content:space-between"><h3>Runs, hour by hour</h3><span class="small muted">'+c.ful+" of "+c.tot+' complete · last 12 hours</span></div><div class="cov">'+c.H.map(cell).join("")+'</div><p class="small muted">Each hour shows runs that finished completely over runs scheduled. Green means all of them; red means a run was missed or reported a gap. Tap an hour for the details.</p></div>'}
+function failHTML(all){var F=failBank(all);return '<div class="panel"><div class="row" style="justify-content:space-between"><h3>Schedules with failed runs</h3><span class="small muted">last 7 days · up to 10 runs each</span></div>'+
+  (F.length?F.map(function(x){return '<div class="fb-r"><div class="row"><b>'+(M.isUrl(x.t.url)?'<a href="'+esc(x.t.url)+'" target="_blank" rel="noopener">'+esc(x.t.name)+"</a>":esc(x.t.name))+'</b><span class="chip bad" style="margin-left:auto">'+x.bad+" of last "+x.res.length+' failed</span></div><div class="fb-dots">'+x.res.map(function(r){return '<i class="'+(r.miss?"miss":r.ok?"ok":"bad")+'" title="'+esc(stamp(r.due)+": "+(r.miss?"didn't report":r.ok?"complete":"not complete"))+'"></i>'}).join("")+'</div><div class="small">'+esc(x.ex.join(" "))+'</div><div class="small muted">Last failed '+esc(stamp(x.last))+"</div></div>"}).join(""):'<p class="small ok-t">No schedule has failed a run this week.</p>')+"</div>"}
+function jobsHTML(all){var T=tasks();if(!T.length)return "";return '<div class="panel"><h3>Every job</h3><div class="jobcards">'+T.map(function(t){var last=all.filter(function(e){return owns(t,e)})[0],v=last?verdict(last):null;
+  return '<div class="jobcard"><b>'+esc(t.name)+'</b><span class="small muted"><span class="dot '+(!last?"none":v.full?"ok":"bad")+'"></span> '+(last?esc(M.when(last.at)):"no report yet")+'</span><span class="s">'+esc(last?(last.summary||""):(t.does||""))+"</span></div>"}).join("")+"</div></div>"}
+var origSync=M.renderOf&&M.renderOf("sync");
+M.onRender("sync",function(){if(origSync)origSync();var root=$("sync-root"),col=root&&root.firstElementChild,head=col&&col.querySelector(".sechead");if(!head)return;var all=feed();if(!all.length)return;
+  var d=document.createElement("div");d.className="col";d.style.gap="12px";d.innerHTML=heroHTML(all)+coverHTML(all)+failHTML(all)+jobsHTML(all);head.parentNode.insertBefore(d,head.nextSibling)});
+
+/* ---------- Outreach tracker: running total vs goal pace, this week day by day, editable goals and daily targets ---------- */
+var origSch=M.renderOf&&M.renderOf("sch");
+function lineChart(weeks,goals,K){var you=0,pace=0,pts=weeks.map(function(w){K.forEach(function(k){you+=w.c[k];pace+=goals[k]});return {m:w.m,you:you,pace:pace}});
+  var W=340,H=150,l=30,b=20,max=Math.max(1,pts[pts.length-1].pace,pts[pts.length-1].you),x=function(i){return l+i*(W-l-8)/Math.max(1,pts.length-1)},y=function(v){return H-b-v/max*(H-b-10)};
+  var g=[0,Math.round(max/2),max].map(function(v){return '<line class="gl" x1="'+l+'" x2="'+(W-8)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="'+(l-6)+'" y="'+(y(v)+3)+'" text-anchor="end">'+v+"</text>"}).join("");
+  var xl=pts.map(function(p,i){return i%2===pts.length%2||i===pts.length-1?'<text x="'+x(i)+'" y="'+(H-4)+'" text-anchor="middle">'+esc(M.fmt(p.m))+"</text>":""}).join("");
+  var line=function(k){return pts.map(function(p,i){return x(i).toFixed(1)+","+y(p[k]).toFixed(1)}).join(" ")};
+  return '<div class="linechart"><svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Running total: '+pts[pts.length-1].you+" done against a goal pace of "+pts[pts.length-1].pace+'">'+g+xl+'<polyline class="pace" points="'+line("pace")+'"/><polyline class="you" points="'+line("you")+'"/>'+pts.map(function(p,i){return '<circle class="pt" cx="'+x(i)+'" cy="'+y(p.you)+'" r="3"><title>Week of '+esc(M.fmt(p.m))+": "+p.you+" done, goal pace "+p.pace+"</title></circle>"}).join("")+'</svg></div><div class="legend"><span class="you"><i></i>You</span><span class="pace"><i></i>Goal pace</span></div>'}
+M.onRender("sch",function(){if(origSch)origSch();var O=M.outreach;if(!O)return;var col=$("sch-root").firstElementChild;if(!col)return;
+  var goals=Object.assign({},O.G0,M.docv("settings/outreach_goals")||{}),K=Object.keys(O.G0),mon=M.mondayOf(M.today()),tk=M.today(),cfg=M.docv("settings/outreach_schedule")||{},weeks=[];
+  for(var w=7;w>=0;w--){var m=M.addDays(mon,-7*w);weeks.push({m:m,c:O.weekCounts(m)})}
+  var days=[0,1,2,3,4,5,6].map(function(i){return M.addDays(mon,i)}),DK=[["follows","New follows"],["comments","Real comments"]];
+  var dc=days.map(function(d){return O.countRange(d,d)}),dadj=days.map(function(d){return ((M.col("outreach_days")[d]||{}).adj)||{}}),wk=O.weekCounts(mon);
+  var head='<tr><th>Goal</th>'+days.map(function(d){return '<th class="'+(d===tk?"today":"")+'">'+esc(M.fmt(d,{weekday:"short",day:"numeric"}))+"</th>"}).join("")+"<th>Week</th></tr>";
+  var rows=K.map(function(k){return "<tr><td>"+esc(O.GN[k][0])+"</td>"+dc.map(function(c,i){return '<td class="'+(days[i]===tk?"today":"")+'">'+(c[k]||"")+"</td>"}).join("")+"<td><b>"+wk[k]+"</b> / "+goals[k]+"</td></tr>"}).join("")+
+    DK.map(function(k){return "<tr><td>"+esc(k[1])+' <span class="muted small">(daily)</span></td>'+dadj.map(function(a,i){return '<td class="'+(days[i]===tk?"today":"")+'">'+(a[k[0]]||"")+"</td>"}).join("")+"<td>"+dadj.reduce(function(s,a){return s+(a[k[0]]||0)},0)+"</td></tr>"}).join("");
+  var tg=[["t_follows","New follows a day",cfg.t_follows||5],["t_comments","Real comments a day",cfg.t_comments||5],["t_dms","DMs or follow-ups a day",cfg.t_dms||3]];
+  var d=document.createElement("div");d.className="col";d.style.gap="12px";
+  d.innerHTML='<div class="grid2"><div class="panel"><h3>Overall progress, week by week</h3><p class="small muted">Running total of the outreach you did against the running total of your weekly goals.</p>'+lineChart(weeks,goals,K)+"</div>"+
+    '<div class="panel"><h3>This week, day by day</h3><p class="small muted">What landed on each day. Arrow corrections count toward the week, not a day.</p><div class="tablewrap"><table><thead>'+head+"</thead><tbody>"+rows+"</tbody></table></div></div></div>"+
+    '<details class="panel"><summary><b>Edit goals and daily targets</b></summary><p class="small muted">Weekly goals stay the same every week. Daily targets set the Today numbers.</p><div class="tgtgrid">'+
+    K.map(function(k){return '<label>'+esc(O.GN[k][1])+' a week<input type="number" min="0" data-goal="'+k+'" value="'+esc(goals[k])+'"'+(M.S.canWrite?"":" disabled")+"></label>"}).join("")+
+    tg.map(function(t){return "<label>"+esc(t[1])+'<input type="number" min="0" data-tgt="'+t[0]+'" value="'+esc(t[2])+'"'+(M.S.canWrite?"":" disabled")+"></label>"}).join("")+"</div></details>";
+  col.appendChild(d)});
+$("sch-root").addEventListener("change",function(e){var t=e.target,n=Math.max(0,Math.round(+t.value||0));
+  if(t.dataset.goal){var g=Object.assign({},M.docv("settings/outreach_goals")||{});delete g._version;g[t.dataset.goal]=n;M.safe(M.W.set("settings/outreach_goals",g).then(function(){M.toast("Goal saved")}))}
+  if(t.dataset.tgt){var s=Object.assign({},M.docv("settings/outreach_schedule")||{});delete s._version;s[t.dataset.tgt]=n;M.safe(M.W.set("settings/outreach_schedule",s).then(function(){M.toast("Target saved")}))}});
+
+/* ---------- Stories: a seven-day plan of short Story sequences that move people to your list and to a call ---------- */
+var KIND={nurture:["Nurture","info","Get to know you","Polls, question boxes and behind the scenes. They start conversations and show the algorithm who to send your list and call days to."],
+  list:["Mailing list","warn","Join the list","A free guide or a quiz. Both ask for an email, so everyone who taps lands on your list."],
+  call:["Free call","acc","Book a call","After a week of warming up, one clear ask with the link on the last frame."]};
+var STD=[
+  {kind:"nurture",title:"What this week looks like",why:"Opens the week with you on camera, so the rest of the week has a face.",frames:[{shot:"Talk to camera at your desk",text:"If you run a small team and Mondays feel like catch-up, this week is for you",sticker:"None"},{shot:"Screen recording of your plan for the week, 10 seconds",text:"Three things I'm fixing for clients this week",sticker:"None"},{shot:"Close-up of a notebook or whiteboard",text:"Which one should I show you first?",sticker:"Poll: the three options"}]},
+  {kind:"nurture",title:"Quick poll",why:"Easy taps; everyone who votes is someone you can DM.",frames:[{shot:"Over-the-shoulder of your screen",text:"Be honest: where do your client notes live?",sticker:"Poll: one doc / all over the place"},{shot:"Talk to camera",text:"Tomorrow I'll show you the setup that ended the hunt",sticker:"None"}]},
+  {kind:"list",title:"The free guide",why:"Turns this week's attention into email sign-ups.",frames:[{shot:"Talk to camera",text:"I wrote down the exact checklist I use with new clients",sticker:"None"},{shot:"Scroll through the guide",text:"It's free. One page, five minutes",sticker:"None"},{shot:"The guide's cover",text:"Tap to get it",sticker:"Link: your free guide"}]},
+  {kind:"nurture",title:"Answer the questions",why:"Questions from your box and your comments make the best frames.",frames:[{shot:"Question sticker reshared, then you answering",text:"\"How do you keep a part-time team on the same page?\"",sticker:"Question box for next week"},{shot:"Screen recording, 10 seconds",text:"This is the one page they all check",sticker:"None"}]},
+  {kind:"call",title:"Book a call",why:"One clear ask after four days of warming up.",frames:[{shot:"Talk to camera",text:"If your week keeps disappearing into admin, let's look at it together",sticker:"None"},{shot:"Your calendar with open slots",text:"Free 20-minute call. You leave with one change to make",sticker:"None"},{shot:"Booking page",text:"Tap to pick a time",sticker:"Link: your booking page"}]},
+  {kind:"list",title:"The quiz",why:"A second way onto the list for people who skipped the guide.",frames:[{shot:"Talk to camera",text:"Which part of your business is quietly costing you the most time?",sticker:"None"},{shot:"The first quiz question",text:"Two minutes, and you get your answer by email",sticker:"Link: your quiz"}]},
+  {kind:"nurture",title:"Week in review",why:"A human close to the week. Reshare your newest post.",frames:[{shot:"Walk or coffee selfie",text:"One thing that worked this week",sticker:"None"},{shot:"Reshare your newest post",text:"New one up",sticker:"None"},{shot:"A client's words, with permission",text:"<fill in only with a real quote>",sticker:"Slider: how was your week?"}]}];
+var openDays={};
+function storyRender(){var root=$("story-root");if(!root)return;var mon=M.mondayOf(M.today()),tk=M.today(),plan=M.col("story_plans")[mon],days=(plan&&plan.days&&plan.days.length?plan.days:STD).slice(0,7),log=M.col("story_log");
+  var cnt={nurture:0,list:0,call:0};days.forEach(function(d){cnt[d.kind]=(cnt[d.kind]||0)+1});
+  var done=days.filter(function(d,i){var l=log[M.addDays(mon,i)];return l&&l.posted}).length,links=((M.docv("settings/story_links")||{}).links||[]);
+  var fill=function(s){return esc(s).replace(/&lt;fill in[^&]*&gt;/g,function(m){return '<span class="fillin">'+m.replace(/&lt;|&gt;/g,"")+"</span>"})};
+  root.innerHTML='<div class="col" style="gap:12px">'+M.autoNote("story")+'<div class="sechead"><span class="eyebrow">Content</span><h2>Stories</h2><p>What to put on your Stories each day so people get to know you, join your list and book a call. Each day is one short sequence of 2 to 5 frames: what to film, the words on screen and the sticker to use. The lines are starting points; change anything that doesn\'t sound like you.</p></div>'+
+    '<div class="grid3">'+["nurture","list","call"].map(function(k){var K=KIND[k];return '<div class="panel flat"><span class="chip '+K[1]+'" style="align-self:flex-start">'+K[0]+" · "+(cnt[k]||0)+" day"+(cnt[k]===1?"":"s")+"</span><b>"+K[2]+'</b><span class="small muted">'+K[3]+"</span></div>"}).join("")+"</div>"+
+    '<div class="row" style="justify-content:space-between"><h3>This week</h3><span class="small muted">'+done+" of "+days.length+" posted · "+(plan?"plan written "+esc(M.when(plan.at))+(plan.based_on?" from "+esc(plan.based_on):""):"no plan for this week yet, so this is the standard week")+"</span></div>"+
+    '<div class="col">'+days.map(function(d,i){var dt=M.addDays(mon,i),l=log[dt]||{},K=KIND[d.kind]||KIND.nurture,isOpen=openDays[dt]!=null?openDays[dt]:dt===tk;
+      return '<details class="sday'+(dt===tk?" today":"")+'" data-sday="'+dt+'"'+(isOpen?" open":"")+'><summary><span class="dn">'+esc(M.fmt(dt,{weekday:"short",day:"numeric"}))+'</span><span class="dt">'+esc(d.title||"")+'</span><span class="chip '+K[1]+'">'+K[0]+"</span>"+(l.posted?'<span class="chip ok">Posted</span>':"")+"</summary>"+
+        '<div class="sbody">'+(d.why?'<p class="small muted">'+esc(d.why)+"</p>":"")+'<div class="frames">'+(d.frames||[]).map(function(f,j){return '<div class="frame"><span class="n">Frame '+(j+1)+'</span><span class="small">'+esc(f.shot||"")+'</span><div class="ov">'+fill(f.text||"")+'</div><div class="st"><span class="muted">Sticker:</span> '+esc(f.sticker||"None")+"</div></div>"}).join("")+
+        '</div><label class="row" style="color:var(--ink);font-weight:500"><input type="checkbox" data-spost="'+dt+'"'+(l.posted?" checked":"")+(M.S.canWrite?"":" disabled")+"> Posted</label></div></details>"}).join("")+"</div>"+
+    (links.length?'<div class="panel"><h3>Links for your link stickers</h3><div class="cards">'+links.map(function(k){return '<div class="person"><b>'+esc(k.label||"")+"</b>"+(k.note?'<span class="small muted">'+esc(k.note)+"</span>":"")+'<span class="mono" style="overflow-wrap:anywhere">'+esc(k.url||"")+'</span><div class="row"><button class="b" type="button" data-cp="'+esc(k.url||"")+'">Copy</button></div></div>'}).join("")+"</div></div>":"")+
+    '<div class="grid2"><div class="panel"><h3>Rules that make Stories convert</h3><ul class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px">'+
+      ["Frame one says who it's for, before anything else.","One sticker per sequence. A poll and a link on the same day split the taps.","The link goes on the last frame, after you've said why it's worth tapping.","Reply to every poll voter and question-box answer in DMs. That's where list and call days come from.","Talk to camera at least once a day.","Only real numbers and real wins. Frames that need one are marked fill in; leave them out if you don't have it yet.","Blur client names on any screen recording."].map(function(r){return "<li>"+esc(r)+"</li>"}).join("")+"</ul></div>"+
+    '<div class="panel"><h3>Frame bank</h3><p class="small muted">Swap one in when a day\'s plan doesn\'t fit what happened.</p><div class="col">'+
+      [["This-or-that poll","Two tools or two habits. Easy votes, then DM the voters."],["Slider","\"How chaotic was your week?\" The answers tell you who to DM first."],["10-second screen recording","Show the thing working and say one line about why."],["Question box","\"Ask me anything about running the back office.\" Answer the best ones tomorrow."],["Desk selfie","What you're working on today, in one sentence."],["Proof","A client's words or a result, with permission. Real ones only."]].map(function(x){return '<div class="rule"><b>'+esc(x[0])+'</b><span class="small muted">'+esc(x[1])+"</span></div>"}).join("")+"</div></div></div></div>"}
+M.onRender("story",storyRender);
+var sr=$("story-root");
+if(sr){sr.addEventListener("toggle",function(e){var d=e.target;if(d.dataset&&d.dataset.sday)openDays[d.dataset.sday]=d.open},true);
+  sr.addEventListener("click",function(e){var c=e.target.closest("[data-cp]");if(c)M.copy(c.dataset.cp)});
+  sr.addEventListener("change",function(e){var t=e.target;if(t.dataset.spost)M.safe(M.W.set("story_log/"+t.dataset.spost,{posted:t.checked,at:new Date().toISOString()}).then(function(){M.toast(t.checked?"Marked posted":"Unmarked")}))})}
+
+/* ---------- demo data for the features above (fictional) ---------- */
+var baseSample=M.SAMPLE;
+M.SAMPLE=function(){var S=baseSample?baseSample():{settings:{}},st=S.settings,now=Date.now(),mon=M.mondayOf(M.today());
+  var at=function(ms){return new Date(ms).toISOString()};
+  var hourly=[];for(var h=0;h<24;h++)hourly.push((h<10?"0":"")+h+":05");
+  var TIMES={sheet:["0123456",["07:30","19:30"]],picks:["0123456",["22:00"]],hooks:["0",["09:00"]],board:["0123456",["06:50","21:50"]],trends:["0123456",hourly],weekly:["0",["18:00"]],dms:["0123456",["06:35","11:35","16:35","21:35"]],outlines:["12345",["07:00"]],podcasts:["12345",["07:10"]],events:["1",["08:00"]],jobs:["0123456",["08:30"]],nudge:["12345",["13:00","17:00"]],outreach:["0123456",["07:45"]]};
+  var T=(st.sync_schedule&&st.sync_schedule.tasks)||[];
+  T.forEach(function(t){var x=TIMES[t.job];if(x){t.days=x[0];t.times=x[1]}});
+  T.push({name:"Daily prospect list",when:"weekdays, 5am",tabs:["ag","pod"],job:"prospects",days:"12345",times:["05:00"],does:"Finds new businesses and podcasts with a published way to reach them and adds them to the banks"},
+    {name:"Weekly Stories plan",when:"Sundays, 4:15pm",tab:"story",job:"stories",days:"0",times:["16:15"],does:"Writes next week's seven story days from your newest post, the idea bank and comment questions"},
+    {name:"Automation health check",when:"every morning",tab:"sync",job:"health",days:"0123456",times:["06:00"],does:"Reads each job's run history and notes what failed and how to fix it"});
+  st.sync_schedule={tasks:T};
+  var OK={sheet:"2 new, 1 updated",picks:"Scores refreshed",hooks:"Trending on Google refreshed: 5 searches, 2 rising",board:"2 videos moved to Scheduled",trends:"2 new ideas from posts you shared",weekly:"Weekly log written",dms:"Wrote 4 DM scripts for people due today",outlines:"1 business outline added",podcasts:"1 podcast outline and 2 shows added",events:"3 new events",jobs:"1 new role",outreach:"Today's read written",prospects:"Added 40 businesses and 10 podcasts",stories:"Next week's plan written",health:"Checked 16 automations"};
+  var feed={},n=0,hash=function(i){return ((i*2654435761)>>>0)%100};
+  T.forEach(function(t,ti){if(!t.times||t.job==="comments")return;var sl=slots(t,now-7*864e5,now-12*MIN);
+    sl.forEach(function(due,si){var i=ti*97+si,last=si===sl.length-1,ago=(now-due)/864e5,e={by:t.name,job:t.job,status:"ok",summary:OK[t.job]||"Done",detail:"",changed:[{n:1+hash(i)%4,what:"items updated"}]};
+      if(t.job==="trends"&&hash(i)>30)return;
+      if(t.job==="jobs"&&ago>2.5&&ago<3.6)return;
+      if(t.job==="board"&&last){e.status="warning";e.summary="1 video moved to Posted, not confirmed on YouTube"}
+      if(t.job==="dms"&&ago>0.55&&ago<0.8){e.status="error";e.summary="Couldn't open Instagram: not signed in. Wrote 0 scripts"}
+      if(t.job==="prospects"&&ago>4&&ago<6){e.summary="Added 34 businesses and 6 podcasts. The directory search timed out after 40"}
+      if(t.job==="nudge"){e.summary="Pivot: send Client A the revised proposal. Client B is at 7h of a 6h cap.";e.detail="Client A 4h of 10h · Client B 7h of 6h (over) · Your business 9h of 15h · Overdue: Client A, send the revised proposal (15 days) · Pivot: Client A proposal, then stop for the day";e.changed=[]}
+      e.at=at(due+(1+hash(i)%6)*MIN);feed["r"+(n++)]=e})});
+  S.sync_feed=feed;
+  var fl=M.list(feed).sort(function(a,b){return String(b.at).localeCompare(String(a.at))});
+  S.automation_health={};
+  var dmsT=T.filter(function(t){return t.job==="dms"})[0],boardT=T.filter(function(t){return t.job==="board"})[0],proT=T.filter(function(t){return t.job==="prospects"})[0];
+  var mk=function(t,fixes,extra){var r=health(t,fl);if(!r)return;r=JSON.parse(JSON.stringify(r));delete r.derived;r.total+=20;r.ok+=20;
+    (r.issues||[]).forEach(function(x){x.fix=fixes[x.status]||""});r.issues=(r.issues||[]).concat(extra||[]);S.automation_health[t.job]=r};
+  if(dmsT)mk(dmsT,{recent:"Sign in to Instagram in the browser the job uses. The next run picked up where it left off.",old:"Sign in to Instagram in the browser the job uses."});
+  if(boardT)mk(boardT,{now:"Check the video on YouTube; if it's live, tick Posted by hand. The next run re-checks."});
+  if(proT)mk(proT,{recent:"Moved the run to 5am, before the directory gets busy.",old:"Moved the run to 5am, before the directory gets busy."},[{status:"old",what:"Directory search timed out",fix:"Split the search into two smaller batches.",count:2,first_at:at(now-13*864e5),last_at:at(now-12*864e5)}]);
+  S.automation_health_meta={last:{checkedAt:at(new Date().setHours(6,4,0,0)>now?now-3600e3:new Date().setHours(6,4,0,0))}};
+  S.story_plans={};S.story_plans[mon]={week:mon,at:at(new Date(mon+"T16:20:00").getTime()-864e5),based_on:"your newest post and two comment questions",days:JSON.parse(JSON.stringify(STD))};
+  S.story_plans[mon].days[1].title="Where do your notes live?";
+  S.story_log={};for(var i=0;i<7;i++){var d=M.addDays(mon,i);if(d<M.today())S.story_log[d]={posted:i!==3,at:at(new Date(d+"T18:00:00").getTime())}}
+  st.story_links={links:[{label:"Free guide",url:"https://example.com/guide",note:"Puts them on your mailing list"},{label:"Quiz",url:"https://example.com/quiz",note:"Result arrives by email"},{label:"Book a call",url:"https://example.com/book",note:"20-minute intro call"}]};
+  st.links={links:[{label:"Client portal",url:"https://example.com/portal"},{label:"Design queue",url:"https://example.com/design"},{label:"Brand kit",url:"https://example.com/brand"}]};
+  return S};
 })();
 </script>
 <script>window.MHQ.boot();</script>

@@ -20,9 +20,10 @@ It is a single file, [`dashboard.html`](dashboard.html). No build step, no serve
 | Tasks | The next open step on every piece, grouped by posting day. Ticking a step can move the piece's status. | You |
 | Trend ideas | Trends you shared with your agent, each with how to film it and what to say. Put one on the calendar or dismiss it. | Trend shortlist job |
 | Playbook | How a piece moves through its statuses, the weekly rhythm, the weekly log and newsletter images. | Weekly log job |
+| Stories | A seven-day plan of short Instagram Story sequences (what to film, the words on screen, the sticker) that move people to your list and to a call, with a Posted tick per day, your link-sticker links, rules and a frame bank. Shows a standard week until a plan arrives. | Weekly Stories plan job |
 | Idea Symposium | The idea bank, grouped and filtered by lane, uniqueness and timing, with overlapping ideas side by side. Also the week's picks with voice-note questions, the video calendar with card stages, Trending on Google with Add to Bank, charts, a bench for testing new ideas, a lane map, your charter, what has shipped, and what you have built. | Sheet sync, nightly scoring, Sunday picker, Trending on Google, video schedule check (the Idea Symposium jobs) |
 | Comments | Comments across platforms with a needs-reply filter and your keyword automations. | Comment check job |
-| Outreach tracker | Daily and weekly outreach goals with counts pulled from the other outreach tabs, week-by-week progress and the DM journey. | Outreach daily read job |
+| Outreach tracker | Daily and weekly outreach goals with counts pulled from the other outreach tabs, week-by-week progress, a running total against goal pace, this week day by day, editable goals and daily targets, and the DM journey. | Outreach daily read job |
 | Outreach email drafts | One business and one podcast outline a weekday. You write and send; press Sent it to log it. | Email outline and podcast outline jobs |
 | Social media outreach | Everyone you are warming up on LinkedIn and Instagram, who is due today, and buttons that move them along and set the next date. | DM script writer job |
 | Podcast bank | Shows to pitch, with an angle, a pitch route and a status. | Podcast outline job, plus shows you add |
@@ -30,7 +31,15 @@ It is a single file, [`dashboard.html`](dashboard.html). No build step, no serve
 | Networking calendar | In-person rooms by month, with Going, Went and Skip. | Networking scan job |
 | Jobs tracker | Part-time and fractional roles with fit checks, a morning reminder and a cold outreach log. | Job scan job |
 | UGC | Work in progress: spec ads, a brand pipeline, your rates, a quick quote and deals. | You |
-| Syncs | Every job's reports, the schedule of jobs and the idea sheet sync status. | Every job |
+| Syncs | The last run with a 24-hour tally, an hour-by-hour check of the last 12 hours (runs that finished completely against runs scheduled; tap an hour for each run), the schedules that failed a run this week and why, every job's latest report, the schedule of jobs, the idea sheet sync status and the full feed. | Every job |
+
+## Automations running here, and run checks
+
+Every section opens with an **Automations running here** box listing the jobs that write into it, read from `settings/sync_schedule`. Each job shows how many of its recent runs worked, a tick or cross for each of the last four, and what failed with how to fix it. If a job has an `automation_health/<job>` doc (written by a run-history check job), the box uses it; otherwise it works the numbers out from that job's reports in `sync_feed`.
+
+The header carries a live sync panel: complete runs over scheduled runs for each of the last 12 hours, the latest Workday Nudge (tap to expand) and the newest reports, each opening its full report. A run counts as complete only if it reported in and its own summary and detail admit no gap (words like "couldn't", "skipped", "timed out", or a warning or error status). To get the hour check, give each scheduled task `days` (weekday digits, 0 is Sunday, e.g. `"12345"`) and `times` (`["07:00","19:00"]`). A task marked `quiet` only reports when something changed, so a missing report from it is not counted as a miss. A report belongs to a scheduled slot when it lands from 5 minutes early to 50 minutes late.
+
+The header can also show a **Jump to** row of your own links from `settings/links`.
 
 ## Collections and docs
 
@@ -76,7 +85,13 @@ Point every job at the same artifact and use these names. Settings docs live in 
 | `ugc_specs`, `ugc_targets`, `ugc_deals` | UGC | Spec ads, brand pipeline, deals |
 | `settings/ugc_rates`, `settings/ugc_notes` | UGC | Your rates, your notes |
 | `sync_feed` | Syncs, header | One doc per job run: `at, by, job, status (ok, warning, error), summary, detail, changed[{n, what}]` |
-| `settings/sync_schedule` | Syncs, "Automations running here" notes | `tasks[{name, when, tab or tabs[], job, does, quiet}]` |
+| `settings/sync_schedule` | Syncs, header, "Automations running here" boxes | `tasks[{name, when, tab or tabs[], job, does, quiet, days, times[], url}]` (`days`, `times` and `url` are optional: the first two turn on the hour-by-hour run check, `url` links the job's name) |
+| `automation_health` | "Automations running here" boxes | Doc per job id: `total, ok, failed, window ("recent" or "all"), last4[{at, ok, note, url}], issues[{status ("now", "recent" or "old"), what, fix, count, first_at, last_at}]` |
+| `automation_health_meta/last` | "Automations running here" boxes | `checkedAt` |
+| `story_plans` | Stories | Doc per Monday date: `week, at, based_on, days[{kind ("nurture", "list" or "call"), title, why, frames[{shot, text, sticker}]}]` (7 days, Monday first; put `<fill in ...>` in a frame's text where a real number or quote belongs) |
+| `story_log` | Stories | Doc per date: `posted, at` |
+| `settings/story_links` | Stories | `links[{label, url, note}]` |
+| `settings/links` | Header | `links[{label, url}]` |
 
 ### Idea Symposium placeholders
 
