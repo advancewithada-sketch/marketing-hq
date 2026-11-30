@@ -1737,15 +1737,15 @@ M.SAMPLE=function(){var S=baseSample?baseSample():{settings:{}},st=S.settings,no
     {name:"Automation health check",when:"every morning",tab:"sync",job:"health",days:"0123456",times:["06:00"],does:"Reads each job's run history and notes what failed and how to fix it"});
   st.sync_schedule={tasks:T};
   var OK={sheet:"2 new, 1 updated",picks:"Scores refreshed",hooks:"Trending on Google refreshed: 5 searches, 2 rising",board:"2 videos moved to Scheduled",trends:"2 new ideas from posts you shared",weekly:"Weekly log written",dms:"Wrote 4 DM scripts for people due today",outlines:"1 business outline added",podcasts:"1 podcast outline and 2 shows added",events:"3 new events",jobs:"1 new role",outreach:"Today's read written",prospects:"Added 40 businesses and 10 podcasts",stories:"Next week's plan written",health:"Checked 16 automations"};
-  var feed={},n=0,hash=function(i){return ((i*2654435761)>>>0)%100};
-  T.forEach(function(t,ti){if(!t.times||t.job==="comments")return;var sl=slots(t,now-7*864e5,now-12*MIN);
+  var feed={},n=0,baseFeed=S.sync_feed||{},hash=function(i){return ((i*2654435761)>>>0)%100};
+  Object.keys(baseFeed).forEach(function(k){if(baseFeed[k].job==="nudge")feed[k]=baseFeed[k]});
+  T.forEach(function(t,ti){if(!t.times||t.job==="comments"||t.job==="nudge")return;var sl=slots(t,now-7*864e5,now-12*MIN);
     sl.forEach(function(due,si){var i=ti*97+si,last=si===sl.length-1,ago=(now-due)/864e5,e={by:t.name,job:t.job,status:"ok",summary:OK[t.job]||"Done",detail:"",changed:[{n:1+hash(i)%4,what:"items updated"}]};
       if(t.job==="trends"&&hash(i)>30)return;
       if(t.job==="jobs"&&ago>2.5&&ago<3.6)return;
       if(t.job==="board"&&last){e.status="warning";e.summary="1 video moved to Posted, not confirmed on YouTube"}
       if(t.job==="dms"&&ago>0.55&&ago<0.8){e.status="error";e.summary="Couldn't open Instagram: not signed in. Wrote 0 scripts"}
       if(t.job==="prospects"&&ago>4&&ago<6){e.summary="Added 34 businesses and 6 podcasts. The directory search timed out after 40"}
-      if(t.job==="nudge"){e.summary="Pivot: send Client A the revised proposal. Client B is at 7h of a 6h cap.";e.detail="Client A 4h of 10h · Client B 7h of 6h (over) · Your business 9h of 15h · Overdue: Client A, send the revised proposal (15 days) · Pivot: Client A proposal, then stop for the day";e.changed=[]}
       e.at=at(due+(1+hash(i)%6)*MIN);feed["r"+(n++)]=e})});
   S.sync_feed=feed;
   var fl=M.list(feed).sort(function(a,b){return String(b.at).localeCompare(String(a.at))});
