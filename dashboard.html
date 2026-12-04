@@ -1901,7 +1901,7 @@ function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 /* Demo only: open in setup view (an empty board) unless the visitor switched to sample data. */
 var viewNow=null;M.view=function(){return viewNow||(get("mhq.view")==="sample"?"sample":"setup")};
 M.setView=function(v){viewNow=v;set("mhq.view",v);var db=M.S&&M.S.db;
-  if(M.S.demo&&db&&db._reset){db._reset(v==="sample"&&M.SAMPLE?M.SAMPLE():{});var b=document.getElementById("demoBanner");if(b)b.dataset.v="";M.render();window.scrollTo(0,0);M.toast(v==="sample"?"Showing sample data":"Back to setup view")}
+  if(M.S.demo&&db&&db._reset){db._reset(v==="sample"&&M.SAMPLE?M.SAMPLE():{});var b=document.getElementById("demoBanner");if(b)b.dataset.v="";M.render();window.scrollTo(0,0);M.toast(v==="sample"?"Showing sample data":"Switched to setup view")}
   else{try{location.reload()}catch(e){}}};
 
 var LINK="[your Marketing HQ link]";
@@ -2240,7 +2240,7 @@ M.onHeader(function(){
   /* the banner: setup view vs sample view */
   var bar=document.getElementById("demoBanner");if(bar&&M.S.demo){var v=M.view();bar.className="setupbar";
     var html=setupOff()?(v==="setup"?'<span><b>Your board.</b> Setup is done. Switch to Sample data any time to see a filled-in example.</span><span class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true">Your board</button><button type="button" data-sview="sample" aria-pressed="false">Sample data</button></span>':'<span><b>Sample data.</b> A filled-in example. Nothing here is saved.</span><span class="seg" role="group" aria-label="View"><button type="button" data-sview="setup" aria-pressed="false">Your board</button><button type="button" aria-pressed="true">Sample data</button></span>'):v==="setup"?'<span><b>Setup view.</b> This is your board before anything is connected. Follow the bar below, or click any <span class="sbtn-demo">dashed blue button</span> to set up that part.</span><span class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true">Setup</button><button type="button" data-sview="sample" aria-pressed="false">Sample data</button></span>':
-      '<span><b>Sample data.</b> Click any <span class="sbtn-demo">dashed blue button</span> to set up your board the way that works for you: your brands, your platforms, your week.</span><span class="seg" role="group" aria-label="View"><button type="button" data-sview="setup" aria-pressed="false">Setup</button><button type="button" aria-pressed="true">Sample data</button></span>';
+      '<span><b>Sample data.</b> Click any <span class="sbtn-demo">dashed blue button</span> to switch to setup and set that part up the way that works for you: your brands, your platforms, your week.</span><span class="seg" role="group" aria-label="View"><button type="button" data-sview="setup" aria-pressed="false">Setup</button><button type="button" aria-pressed="true">Sample data</button></span>';
     var bk=v+(setupOff()?"-off":"");if(bar.dataset.v!==bk){bar.innerHTML=html;bar.dataset.v=bk}}
   /* the progress bar, under the header */
   var pg=document.getElementById("setupProg");if(!pg){pg=document.createElement("section");pg.id="setupProg";pg.className="sprog";pg.setAttribute("aria-label","Setup progress");var nav=document.querySelector("nav.tabs");if(nav)nav.parentNode.insertBefore(pg,nav)}
@@ -2289,18 +2289,26 @@ function linksModal(){var links=(((M.docv("settings/links")||{}).links)||[]).sli
   show()}
 
 
-/* One click handler for every setup button on the page. */
+/* One click handler for every setup button on the page.
+   On the sample board, a setup button first switches to setup view, then opens what was clicked. */
+var SETUP_SEL="[data-stage],[data-next],[data-wiz],[data-setupall],[data-links],[data-quiz]";
+function act(k,v){
+  if(k==="stage"){var p=v.split(".");if(p[1]==="custom")customQuiz(p[0]);else stageModal(p[0],p[1]);return}
+  if(k==="next"){goStep(v);return}
+  if(k==="wiz"){wizard(v,false);return}
+  if(k==="setupall"){if(hideProg){hideProg=false;set("mhq.hideprog","")}var fin=done("connect")&&!guidedOrder().filter(function(x){return !secDone(x)}).length;if(fin)openQuiz("plan");else runGuided();return}
+  if(k==="links"){linksModal();return}
+  if(k==="quiz"){if(hideProg){hideProg=false;set("mhq.hideprog","")}openQuiz(quizAns()?"plan":"");return}}
+function setupAction(el){var d=el.dataset;if(d.stage)return ["stage",d.stage];if(d.next)return ["next",d.next];if(d.wiz)return ["wiz",d.wiz];
+  if(el.hasAttribute("data-setupall"))return ["setupall",""];if(el.hasAttribute("data-links"))return ["links",""];if(el.hasAttribute("data-quiz"))return ["quiz",""];return null}
 document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;
   if(t.closest("#modal")&&!t.closest("[data-stage],[data-next],[data-wiz]"))return;
-  var sg=t.closest("[data-stage]");if(sg){var p=sg.dataset.stage.split(".");if(p[1]==="custom")customQuiz(p[0]);else stageModal(p[0],p[1]);return}
-  var nx=t.closest("[data-next]");if(nx){goStep(nx.dataset.next);return}
-  var wz=t.closest("[data-wiz]");if(wz){wizard(wz.dataset.wiz,false);return}
+  var se=t.closest(SETUP_SEL);if(se){var a=setupAction(se);if(!a)return;e.preventDefault();
+    if(M.S.demo&&M.view()==="sample"){var tab=M.tab;M.setView("setup");setTimeout(function(){if(M.tab!==tab)M.show(tab);act(a[0],a[1])},150);return}
+    act(a[0],a[1]);return}
   if(t.closest("[data-finish]")){ST.finished=true;save();window.scrollTo(0,0);M.toast("Setup guides hidden. Bring them back from Start here.");return}
   if(t.closest("[data-unfinish]")){delete ST.finished;save();M.toast("Setup guides are back");return}
-  if(t.closest("[data-setupall]")){if(hideProg){hideProg=false;set("mhq.hideprog","")}var fin=done("connect")&&!guidedOrder().filter(function(x){return !secDone(x)}).length;if(fin)openQuiz("plan");else runGuided();return}
-  if(t.closest("[data-hideprog]")){hideProg=true;set("mhq.hideprog","1");M.render();M.toast("Hidden. The Step 1 button brings back your plan.");return}
-  if(t.closest("[data-links]")){linksModal();return}
-  var q=t.closest("[data-quiz]");if(q){if(hideProg){hideProg=false;set("mhq.hideprog","")}openQuiz(quizAns()?"plan":"");return}
+  if(t.closest("[data-hideprog]")){hideProg=true;set("mhq.hideprog","1");M.render();M.toast("Hidden. The Set up my board button brings it back.");return}
   var v=t.closest("[data-sview]");if(v){M.setView(v.dataset.sview);return}
   var g=t.closest("[data-sgoto]");if(g){history.replaceState(null,"","#"+g.dataset.sgoto);M.show(g.dataset.sgoto);return}});
 })();
