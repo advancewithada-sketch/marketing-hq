@@ -1400,7 +1400,7 @@ var START={
  story:["A plan for each day's Stories: what to film, the words on screen and the sticker, moving people to your list and to a call.","Stories are where people who already follow you decide to get closer. A plan beats posting whatever happened.","Post Monday's sequence and tick Posted."],
  sync:["Proof your agents ran. Every scheduled agent reports here, and your workday nudge is pinned at the top.","An agent that fails quietly is worse than no agent. This is where you'd see it.","List your scheduled agents in settings/sync_schedule, so a missed run shows up."]
 };
-var MINE={"cal": "Here is what I sell and where I post: [describe]. I can publish [number] pieces a week. Plan my next 2 weeks of content: for each piece give a title, the type (video, carousel, post, email or blog), the platform and a date. Mix teaching, stories and one clear offer.", "tasks": "Here are the pieces on my calendar this week: [list]. Break each one into 3 to 5 small steps I can tick off (like outline, record, edit, caption, schedule), with how long each step should take.", "ideas": "Here are 3 posts I saved this week that did well for other people: [paste links or describe them]. For each, tell me how I could make my own version for my business ([describe]), what to film and the first line to say. Don't copy their words.", "sym": "Here is my idea list: [paste]. Group the ideas into 3 to 5 topics, flag any two that make the same point, and pick the 3 I should film first, with the one question I'd answer on camera for each.", "cmt": "Here are comments I haven't answered yet: [paste]. Draft a short reply to each, in a warm, plain voice. Where someone asks a real question, also give me one content idea that answers it for everyone.", "sch": "I want more clients from outreach but I only have [minutes] a day. Set me a daily goal (messages, follow-ups, comments) I can keep up even on my busiest day, and a weekly target, and tell me which one matters most.", "drf": "Here is an outreach email I need to send: [paste]. Make it sound like me ([describe how you talk]), cut it to under 120 words, and end on one easy question. Keep anything true; don't add claims.", "dms": "I want to get to know [type of person] on [LinkedIn / Instagram]. Give me a 3-step warm-up (what to comment, when to DM, what to say) that doesn't feel salesy, and a first DM under 50 words.", "pod": "My business: [describe]. What I can talk about: [topics]. Suggest 10 kinds of podcasts whose listeners would hire me, how to find them, and write a 100-word pitch I can adapt for each show.", "ag": "My best clients have been [describe]. Give me 5 niches that look like them, what each niche usually struggles with that I can fix, and one line I could open an email with for each.", "net": "I'm in [city] and my clients are [describe]. What kinds of in-person events should I go to, where do I find them, and what should I say in my first 30 seconds at each?", "job": "Here is a role I found: [paste]. Check honestly whether I fit, using my background: [paste]. Tell me the gaps, whether to apply, and a 3-sentence intro if I should.", "ugc": "I make [type of content] for brands. Help me set simple rates: one video, three videos, and usage rights for 3 months. Explain each number in one line so I can say it out loud on a call.", "sync": "I want these jobs to run on a schedule for my marketing: [list]. For each, suggest the best time of day and how often, and tell me what a 'it ran fine' report should say so I can tell at a glance."};
+var MINE={};
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 M.startCard=function(tab){var s=document.getElementById("ox-"+tab),c=START[tab];if(!s||!c)return;
@@ -1788,43 +1788,78 @@ M.SAMPLE=function(){var S=baseSample?baseSample():{settings:{}},st=S.settings,no
 })();
 </script>
 <style>
-/* ---------- setup layer: every empty part shows how to set it up ---------- */
+/* ---------- setup layer v2: a setup bar, three action buttons per section, a quiz per section ---------- */
 .setupbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;background:var(--accent-soft);color:var(--ink);border-bottom:1px solid var(--line);font-size:13px;padding:8px 16px;text-align:center}
 .setupbar b{font-weight:600}
 .setupbar .seg button{font-size:12px;padding:4px 10px}
-.btn.quiz{border-color:var(--accent);color:var(--accent);font-weight:600}
-.btn.quiz::before{content:"\2713";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:10px;margin-right:6px}
+.setupbar .sbtn-demo{display:inline-block;border:1.5px dashed var(--accent);border-radius:999px;padding:0 8px;color:var(--accent);font-weight:600;background:var(--panel)}
+/* the one look every setup button shares: dashed accent outline + a small "Set up" tag */
+.sbtn{position:relative;display:inline-flex;align-items:center;gap:6px;border:1.5px dashed var(--accent)!important;background:var(--panel);color:var(--accent);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:transform .1s ease-out,background-color .15s}
+.sbtn:hover{background:var(--accent-soft)}.sbtn:active{transform:scale(.97)}
+.sbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sbtn .tag{font-size:9px;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 6px}
+.sbtn.done{border-style:solid!important;color:var(--ok);border-color:var(--ok)!important}
+.sbtn.done .tag{background:var(--ok)}
+.sbtn.solid{background:var(--accent);color:var(--accent-ink)}.sbtn.solid .tag{background:var(--accent-ink);color:var(--accent)}
+/* setup progress bar */
+.sprog{border:1px solid var(--line);background:var(--panel);border-radius:var(--r2);padding:12px 16px;margin:10px 0 4px;display:grid;gap:10px}
+.sprog .sp-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;justify-content:space-between}
+.sprog .sp-t{font-weight:600;font-size:14px}
+.sprog .sp-s{font-size:13px;color:var(--muted)}
+.sprog .sp-s.ok{color:var(--ok);font-weight:600}.sprog .sp-s.warn{color:var(--warn);font-weight:600}
+.sprog .track{position:relative;height:12px;border-radius:999px;background:var(--line);overflow:visible}
+.sprog .fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--accent);transition:width .3s ease}
+.sprog .minm{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px dashed var(--ink)}
+.sprog .minm span{position:absolute;top:-18px;left:4px;font-size:11px;font-weight:600;white-space:nowrap;color:var(--ink)}
+.sprog .musts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
+.sprog .musts .k{font-weight:600;color:var(--muted);margin-right:2px}
+.sprog .must{border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
+.sprog .must.ok{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.sprog .must.ok::before{content:"\2713  "}
+.sprog .must.no::before{content:"\25CB  ";color:var(--bad)}
+.sprog .must.no{border-color:var(--bad);color:var(--ink)}
+.sprog .sp-hide{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.sprog .fill{transition:none}}
+/* section setup: three stages */
 .setup{border:1.5px dashed var(--accent);border-radius:var(--r2);background:linear-gradient(180deg,var(--accent-soft),var(--panel) 70%);padding:16px 18px;display:grid;gap:12px;margin:0 0 14px}
 .setup .su-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .setup .su-k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
 .setup h3{margin:0;font-size:18px;line-height:1.25}
 .setup p{margin:0;font-size:14px;line-height:1.55;color:var(--muted);max-width:68ch}
-.setup .su-ghost{display:grid;gap:6px;opacity:.55;pointer-events:none}
-.setup .su-ghost i{display:block;height:12px;border-radius:6px;background:var(--line)}
-.setup .su-ghost i:nth-child(2){width:78%}.setup .su-ghost i:nth-child(3){width:52%}
-.setup ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px;line-height:1.5}
-.setup .su-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.setup .su-need{font-size:12px;color:var(--muted)}
-.setup .su-need b{color:var(--ink);font-weight:600}
+.setup .su-need{font-size:12px;color:var(--muted)}.setup .su-need b{color:var(--ink);font-weight:600}
 .setup.rec{border-style:solid;box-shadow:0 0 0 3px var(--accent-soft)}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.stages{grid-template-columns:1fr}}
+.stage{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:12px;display:grid;gap:6px;align-content:start}
+.stage .n{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.stage.isdone{border-color:var(--ok)}.stage.isdone .n{color:var(--ok)}
+.stage b{font-size:15px}
+.stage .ben{font-size:13px;color:var(--muted);line-height:1.5}
+.stage .sbtn{justify-self:start;margin-top:4px}
+.sacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:12px;color:var(--muted)}
+.sacts .k{font-weight:600;margin-right:2px}
 .chip.setupchip{background:var(--panel);border:1px dashed var(--accent);color:var(--accent)}
 .synclive.live.notset{background:var(--panel)}
 .synclive .su-cov{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;padding:0 12px 8px}
 .synclive .su-cov i{height:20px;border:1px dashed var(--line2);border-radius:5px}
 .synclive .su-body{padding:4px 12px 12px;display:grid;gap:8px;font-size:13px;color:var(--muted);line-height:1.5}
 .synclive .su-body b{color:var(--ink)}
+.linkbar .lk-why{font-size:12px;color:var(--muted)}
 .tabs [data-tab].recd::after{content:"Start";margin-left:6px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 6px;vertical-align:1px}
-.pmodal pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;max-height:50vh;overflow:auto}
+.pmodal pre,.quiz pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;max-height:40vh;overflow:auto}
 .pmodal ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px;line-height:1.5}
+.pmodal .ben{border-left:3px solid var(--accent);padding:6px 10px;background:var(--accent-soft);border-radius:0 8px 8px 0;font-size:13px}
 .quiz .qprog{height:4px;border-radius:999px;background:var(--line);overflow:hidden}.quiz .qprog i{display:block;height:100%;background:var(--accent);transition:width .25s ease}
 .quiz .opts{display:flex;flex-wrap:wrap;gap:8px}
 .quiz .opt{border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;transition:transform .1s ease-out}
 .quiz .opt:active{transform:scale(.97)}
 .quiz .opt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.quiz .qnav{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.quiz input.qtext{width:100%;font-size:16px}
+.quiz .qnav{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
 .quiz .plan{display:grid;gap:12px}
 .quiz .plan h4{margin:0 0 4px;font-size:14px}
 .quiz .plan ul,.quiz .plan ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px;line-height:1.5}
+.lkrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:6px;align-items:center}
 @media (prefers-reduced-motion:reduce){.quiz .qprog i{transition:none}}
 </style>
 <script>
@@ -1841,7 +1876,6 @@ var FEED="At the end of every run, add one report to the \"sync_feed\" collectio
 function agentPrompt(does,when,where,extra){
   return "I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nSet up a scheduled task in Claude that "+does+" "+when+".\n\nIt writes into the dashboard's "+where+".\n"+(extra?"\n"+extra+"\n":"")+"\n"+FEED+"\n\nI've never set up a scheduled task before. Walk me through it one step at a time and wait for me to say \"done\" after each step."}
 
-/* What each section needs. cols: the lists that, when empty, mean "not set up yet". */
 var SETUP={
  cal:{name:"Calendar",cols:["items","sym_days"],empty:"Nothing planned yet",
   why:"Every post, video and email you publish, on one calendar with its steps. Once a few pieces are on it, you'll see a slow week coming.",
@@ -1920,61 +1954,131 @@ var SETUP={
   steps:["Set up any one section with its prompt (Calendar or Comments is a good first).","Make sure its prompt ends with the sync-feed step (they all do).","After its first run, the hour strip turns green."],
   prompt:"I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nI have these scheduled tasks in Claude:\n[list them, or ask me]\n\nAdd this step to the end of each one, so they report into the dashboard:\n\n\""+FEED+"\"\n\nThen run one task now, so I can see its first report in Syncs. Walk me through it one step at a time."}
 };
-M.SETUP=SETUP;
 
+M.SETUP=SETUP;
+/* Calendar's automation is a status check; its "fill" prompt is the plan prompt above. */
+var AUTO_CAL=agentPrompt("checks what I actually posted on [Instagram, YouTube, TikTok] and moves each calendar piece to Scheduled or Completed","every day at [9pm]","\"items\" collection: update the matching piece's status (scheduled or completed) and its link","Match pieces by date and title. Never post anything.");
+
+/* Which of the three stages each section has. */
+var STAGES={cal:["custom","fill","auto"],tasks:["fill"],ideas:["custom","fill","auto"],sym:["custom","fill","auto"],story:["custom","fill","auto"],cmt:["custom","fill","auto"],
+  sch:["custom","fill","auto"],drf:["custom","fill","auto"],dms:["custom","fill","auto"],pod:["custom","fill","auto"],ag:["custom","fill","auto"],net:["custom","fill","auto"],
+  job:["custom","fill","auto"],ugc:["custom","fill"],sync:["auto"]};
+var ORDER=["cal","tasks","sym","story","ideas","cmt","sch","drf","dms","pod","ag","net","job","ugc","sync"];
+var STAGE={custom:{t:"Make it yours",ben:"A short quiz that shapes this section around you: your brands, your platforms, your week. Not ours."},
+  fill:{t:"Fill it",ben:"Your real work in it from day one, so it's useful today, not someday."},
+  auto:{t:"Automate it",ben:"A scheduled task keeps it filled while you work. Syncs shows proof every time it runs."}};
+/* Must-dos: the minimum isn't reached without these, whatever the percentage says. */
+var MUST=[["connect","Connect your platforms"],["cal.custom","Make the Calendar yours"],["cal.fill","Put pieces on the Calendar"],["sync.auto","First automation reporting in Syncs"]];
+
+/* ---------- setup state: kept per browser, and on a real board in settings/setup too ---------- */
+var ST={};try{ST=JSON.parse(get("mhq.setup")||"{}")||{}}catch(e){ST={}}
+function save(){set("mhq.setup",JSON.stringify(ST));if(M.S&&M.S.db&&!M.S.demo)M.safe(M.W.set("settings/setup",{steps:ST,updated:new Date().toISOString()}));M.render()}
+M.onBoot&&M.onBoot(function(){M.watchDoc("settings/setup")});
+function merged(){var d=M.docv("settings/setup");return Object.assign({},(d&&d.steps)||{},ST)}
 function isEmpty(tab){var s=SETUP[tab];if(!s)return false;s.cols.forEach(function(c){M.watchCol(c)});return s.cols.every(function(c){return !Object.keys(M.col(c)).length})}
 M.notSetUp=isEmpty;
+function sampleView(){return M.S.demo&&M.view()==="sample"}
+function quizAns(){try{return JSON.parse(get("mhq.quiz")||"null")}catch(e){return null}}
+function done(key){var m=merged();if(key==="connect")return !!quizAns()||!!m.connect;
+  if(key==="links")return !!m.links||(!sampleView()&&!!(((M.docv("settings/links")||{}).links||[]).length));
+  var p=key.split("."),tab=p[0],st=p[1];if(m[key])return true;
+  if(sampleView())return false;
+  if(st==="fill")return !isEmpty(tab==="tasks"?"cal":tab);
+  if(st==="auto"&&tab==="sync")return !isEmpty("sync");
+  return false}
+function allSteps(){var L=["connect","links"];ORDER.forEach(function(t){STAGES[t].forEach(function(s){L.push(t+"."+s)})});return L}
+function minSteps(){var L=MUST.map(function(m){return m[0]}),q=quizAns();((q&&q.plan)||[]).forEach(function(t){(STAGES[t]||[]).forEach(function(s){var k=t+"."+s;if(L.indexOf(k)<0)L.push(k)})});return L}
+M.setupDone=done;
 
 function rec(){var q=quizAns();return (q&&q.plan)||[]}
-function setupHTML(tab){var s=SETUP[tab],r=rec().indexOf(tab)>=0;
-  return '<div class="setup'+(r?" rec":"")+'" aria-label="Set up '+esc(s.name)+'"><div class="su-top"><span class="chip setupchip">Not set up yet</span>'+(r?'<span class="chip acc">Your quiz says: start here</span>':"")+'<span class="su-k">Set up '+esc(s.name)+'</span></div>'+
-   '<h3>'+esc(s.empty)+'</h3><p>'+esc(s.why)+'</p>'+
-   '<div class="su-ghost" aria-hidden="true"><i></i><i></i><i></i></div>'+
-   '<p class="su-need">What it needs: '+s.need+'</p>'+
-   '<ol>'+s.steps.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+'</ol>'+
-   '<div class="su-act"><button type="button" class="btn primary" data-sprompt="'+tab+'">Get the setup prompt</button>'+
-   (s.manual==="Add piece"?'<button type="button" class="btn" data-sadd>+ Add a piece by hand</button>':"")+
-   (s.goto?'<button type="button" class="btn" data-sgoto="'+s.goto+'">Go to '+esc(SETUP[s.goto].name)+'</button>':"")+
-   (M.S.demo?'<button type="button" class="lnk" data-sview="sample">See it filled in with sample data</button>':"")+"</div></div>"}
 
-function promptModal(title,intro,steps,prompt){
-  M.openModal('<div class="pmodal" style="display:grid;gap:12px"><div class="mhead"><h3 id="mTitle">'+esc(title)+'</h3><button class="iconbtn" data-close type="button" aria-label="Close">&times;</button></div>'+
-   '<p class="small muted" style="margin:0">'+intro+'</p>'+(steps&&steps.length?'<ol>'+steps.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ol>':"")+
-   '<pre id="pmText"></pre><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" id="pmCopy">Copy prompt</button><button type="button" class="btn" data-close>Close</button></div></div>',
-   function(m){m.querySelector("#pmText").textContent=prompt;m.querySelector("#pmCopy").addEventListener("click",function(){M.copy(prompt)});
-     m.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",M.closeModal)})})}
-function openSetupPrompt(tab){var s=SETUP[tab];
-  promptModal("Set up "+s.name,"Copy this, paste it into Claude, and change anything in [brackets]. Claude walks you through the rest.",
-   ["Copy the prompt below.","Open Claude and paste it into a new chat.","Fill in the [brackets] and answer Claude's questions."],s.prompt)}
 
-/* Section setup panels: shown at the top of any section with no data yet; replaces the Start here card there. */
+/* ---------- "Make it yours": a short quiz per section ---------- */
+var BRANDS={k:"brands",t:"How many brands or accounts does this cover?",type:"one",o:["One brand","Two brands","Three or more"]};
+var BRANDNAMES={k:"names",t:"What are they called?",h:"Comma between each, like: The Optimized CEO, The Optimized Dreamer",type:"text",when:function(a){return a.brands&&a.brands!=="One brand"}};
+var PLAT={k:"platforms",t:"Which platforms?",type:"many",o:["Instagram","TikTok","YouTube","LinkedIn","Facebook","Pinterest","Threads","X","Substack"]};
+var SQ={
+ cal:[BRANDS,BRANDNAMES,{k:"types",t:"What do you make?",h:"Pick all that apply. These become your content types.",type:"many",o:["Short videos","Long videos","Carousels","Single posts","Stories","Emails","Blog posts","Podcast episodes"]},
+   {k:"who",t:"Who does the work?",type:"one",o:["Just me","Me and an assistant","A small team"]},
+   {k:"days",t:"Which days do you post?",type:"many",o:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]}],
+ sym:[BRANDS,BRANDNAMES,{k:"topics",t:"What are your 3 main topics?",h:"Comma between each.",type:"text"},{k:"source",t:"Where do you jot ideas down?",type:"one",o:["Google Sheets","Excel","Notion","A notes app"]},{k:"picks",t:"How many videos should it pick for you each week?",type:"one",o:["3","5","7"]}],
+ story:[BRANDS,BRANDNAMES,{k:"goal",t:"What should your Stories do most?",type:"one",o:["Start DM conversations","Grow my email list","Book calls","A mix of all three"]},{k:"days",t:"How many days a week will you post Stories?",type:"one",o:["3","5","7"]},{k:"freebie",t:"What free thing will you link to?",h:"A guide, a quiz, a checklist. Its name is enough.",type:"text"}],
+ ideas:[{k:"where",t:"Where do you save posts you like?",type:"one",o:["A Slack channel","An email folder","A notes app","Instagram saved posts"]},{k:"count",t:"How many trend ideas a week?",type:"one",o:["3","5","10"]}],
+ cmt:[PLAT,{k:"reply",t:"How fast do you want to reply?",type:"one",o:["Same day","Within 24 hours","Within 2 days"]},{k:"keywords",t:"Any comment keywords you use?",h:"Like GUIDE or LINK. Leave blank if none.",type:"text",optional:true}],
+ sch:[{k:"channels",t:"Where do you reach out?",type:"many",o:["Email","LinkedIn","Instagram","Phone"]},{k:"daily",t:"What daily goal can you keep on your busiest day?",type:"one",o:["3 a day","5 a day","10 a day","20 a day"]}],
+ drf:[{k:"ideal",t:"Describe your ideal client in one line.",type:"text"},{k:"tone",t:"How should drafts sound?",type:"one",o:["Warm and casual","Direct and brief","Polished and formal"]}],
+ dms:[{k:"platforms",t:"Where do you warm people up?",type:"many",o:["LinkedIn","Instagram","TikTok","X"]},{k:"perday",t:"How many people a day?",type:"one",o:["3","5","10"]}],
+ pod:[{k:"topics",t:"What can you talk about on a show?",h:"Comma between each.",type:"text"},{k:"size",t:"What size of show?",type:"one",o:["Small and growing","Mid-size","Any size"]}],
+ ag:[{k:"niches",t:"Which 2 or 3 niches do you want to work with?",type:"text"},{k:"area",t:"Where?",h:"A city, a country, or remote.",type:"text"}],
+ net:[{k:"city",t:"Which city are you in?",type:"text"},{k:"kinds",t:"What kinds of rooms?",type:"many",o:["Mixers","Workshops","Conferences","Industry meetups","Coworking events"]}],
+ job:[{k:"roles",t:"Which roles do you want?",h:"Like: fractional COO, operations manager.",type:"text"},{k:"kind",t:"What kind of work?",type:"many",o:["Part-time","Fractional","Contract","Full-time"]}],
+ ugc:[{k:"types",t:"What do you make for brands?",type:"text"},{k:"rates",t:"Do you have rates yet?",type:"one",o:["Yes, I have rates","No, I need help with rates"]}]
+};
+function sqFor(tab,a){return (SQ[tab]||[]).filter(function(q){return !q.when||q.when(a)})}
+function customPrompt(tab,a){var s=SETUP[tab],L=sqFor(tab,a).map(function(q){var v=a[q.k];return "- "+q.t+" "+(Array.isArray(v)?v.join(", "):(v||"(skipped)"))}).join("\n");
+  return "I'm making the "+s.name+" section of my Marketing HQ fit how I work: "+LINK+"\n\nMy answers:\n"+L+"\n\nChange the section's settings, labels and filters to match"+(a.names?" (one colour and filter per brand: "+a.names+")":"")+", and update the scheduled task that fills it so it follows these answers. Show me what you'll change before you change it."}
+function customQuiz(tab){var a=(merged()[tab+".custom"])||{},i=0,s=SETUP[tab];
+  if(typeof a!=="object")a={};
+  function body(){var Q=sqFor(tab,a);if(i>=Q.length){
+      return '<div class="quiz" style="display:grid;gap:12px"><div class="mhead"><h3 id="mTitle">'+esc(s.name)+': made yours</h3><button class="iconbtn" data-close type="button" aria-label="Close">&times;</button></div><div class="qprog"><i style="width:100%"></i></div>'+
+       '<p class="small muted" style="margin:0">Saved. Paste this into Claude and it reshapes the section and its task to your answers.</p><pre id="cqPrompt"></pre>'+
+       '<div class="qnav"><button type="button" class="btn" data-cqredo>Change my answers</button><span style="display:flex;gap:8px"><button type="button" class="btn primary" data-cqcopy>Copy prompt</button><button type="button" class="btn" data-close>Done</button></span></div></div>'}
+    var q=Q[i],v=a[q.k];
+    var field=q.type==="text"?'<input class="qtext" type="text" id="cqText" value="'+esc(v||"")+'" placeholder="Type here">':
+      '<div class="opts">'+q.o.map(function(o){var on=q.type==="one"?v===o:(v||[]).indexOf(o)>=0;return '<button type="button" class="opt" data-cqo="'+esc(o)+'" aria-pressed="'+on+'">'+esc(o)+"</button>"}).join("")+"</div>";
+    return '<div class="quiz" style="display:grid;gap:12px"><div class="mhead"><h3 id="mTitle">Make '+esc(s.name)+' yours</h3><button class="iconbtn" data-close type="button" aria-label="Close">&times;</button></div>'+
+     '<div class="qprog"><i style="width:'+Math.round((i+1)/(Q.length+1)*100)+'%"></i></div><div><b style="font-size:17px">'+esc(q.t)+'</b><p class="small muted" style="margin:4px 0 0">Question '+(i+1)+" of "+Q.length+(q.h?". "+esc(q.h):"")+"</p></div>"+field+
+     '<div class="qnav"><button type="button" class="btn" data-cqback'+(i?"":" disabled")+'>Back</button><button type="button" class="btn primary" data-cqnext>'+(i===Q.length-1?"Finish":"Next")+"</button></div></div>"}
+  function show(){M.openModal(body(),function(m){m.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",function(){M.closeModal();M.render()})});
+    var pre=m.querySelector("#cqPrompt");if(pre)pre.textContent=customPrompt(tab,a);var tx=m.querySelector("#cqText");if(tx)tx.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();next()}})})}
+  function next(){var Q=sqFor(tab,a),q=Q[i];if(q.type==="text"){var tx=document.getElementById("cqText");a[q.k]=tx?tx.value.trim():""}
+    var v=a[q.k];if(!q.optional&&(!v||(Array.isArray(v)&&!v.length))){M.toast("Pick or type an answer first");return}
+    i++;if(i>=Q.length){ST[tab+".custom"]=a;save()}show()}
+  show();
+  document.getElementById("modal").onclick=function(e){var t=e.target,Q=sqFor(tab,a);
+    var o=t.closest("[data-cqo]");if(o){var q=Q[i],val=o.dataset.cqo;if(q.type==="one")a[q.k]=val;else{var L=(a[q.k]||[]).slice(),j=L.indexOf(val);if(j>=0)L.splice(j,1);else L.push(val);a[q.k]=L}show();return}
+    if(t.closest("[data-cqback]")){if(i>0)i--;show();return}
+    if(t.closest("[data-cqnext]")){next();return}
+    if(t.closest("[data-cqredo]")){i=0;show();return}
+    if(t.closest("[data-cqcopy]")){M.copy(customPrompt(tab,a));return}}}
+M.customQuiz=customQuiz;
+
+/* ---------- prompt modals for "Fill it" and "Automate it" ---------- */
+function fillPrompt(tab){var s=SETUP[tab];if(tab==="cal"||tab==="ugc"||tab==="tasks")return s.prompt;
+  return "I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nHere are some "+s.name.toLowerCase()+" entries I already have:\n[paste a list, a sheet link or notes]\n\nAdd each one to the dashboard's \""+s.cols[0]+"\" collection, using the fields that section already uses. Show me the list before you add anything, and never guess details I didn't give you."}
+function autoPrompt(tab){return tab==="cal"?AUTO_CAL:SETUP[tab].prompt}
+function stageModal(tab,st){var s=SETUP[tab],key=tab+"."+st,isDone=done(key),P=st==="fill"?fillPrompt(tab):autoPrompt(tab);
+  var steps=st==="fill"?(tab==="cal"?["Press + Add piece for one thing you're publishing, or","copy the prompt and paste in your plan, so Claude adds it for you."]:["Add a few by hand in this tab, or","copy the prompt and paste in what you already have."]):
+    ["Copy the prompt and paste it into Claude.","Fill in the [brackets]. Claude sets up the scheduled task with you, one step at a time.","When it has run once, its report shows in Syncs."];
+  M.openModal('<div class="pmodal" style="display:grid;gap:12px"><div class="mhead"><h3 id="mTitle">'+esc(STAGE[st].t)+": "+esc(s.name)+'</h3><button class="iconbtn" data-close type="button" aria-label="Close">&times;</button></div>'+
+   '<div class="ben"><b>Why:</b> '+esc(STAGE[st].ben)+'</div><p class="su-need small" style="margin:0">What it needs: '+s.need+'</p>'+
+   '<ol>'+steps.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+'</ol><pre id="pmText"></pre>'+
+   '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between"><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" id="pmCopy">Copy prompt</button>'+(st==="fill"&&tab==="cal"?'<button type="button" class="btn" id="pmAdd">+ Add piece</button>':"")+'</span>'+
+   '<button type="button" class="btn" id="pmDone">'+(isDone?"Done ✓ (undo)":"Mark as done")+"</button></div></div>",
+   function(m){m.querySelector("#pmText").textContent=P;m.querySelector("#pmCopy").addEventListener("click",function(){M.copy(P)});
+    m.querySelector("[data-close]").addEventListener("click",M.closeModal);
+    var ad=m.querySelector("#pmAdd");if(ad)ad.addEventListener("click",function(){M.closeModal();var ab=document.getElementById("addBtn");if(ab)ab.click()});
+    m.querySelector("#pmDone").addEventListener("click",function(){if(ST[key])delete ST[key];else ST[key]=true;save();M.closeModal()})})}
+M.stageModal=stageModal;
+
+/* ---------- section rendering ---------- */
+function stageBtn(tab,st,solid){var d=done(tab+"."+st);return '<button type="button" class="sbtn'+(d?" done":solid?" solid":"")+'" data-stage="'+tab+"."+st+'"><span class="tag">'+(d?"Done":"Set up")+"</span>"+esc(STAGE[st].t)+(d?" ✓":"")+"</button>"}
+function setupHTML(tab){var s=SETUP[tab],r=rec().indexOf(tab)>=0,first=null;
+  STAGES[tab].forEach(function(st){if(!first&&!done(tab+"."+st))first=st});
+  return '<div class="setup'+(r?" rec":"")+'" aria-label="Set up '+esc(s.name)+'"><div class="su-top"><span class="chip setupchip">Not set up yet</span>'+(r?'<span class="chip acc">Your quiz says: start here</span>':"")+'<span class="su-k">Set up '+esc(s.name)+"</span></div>"+
+   "<h3>"+esc(s.empty)+"</h3><p>"+esc(s.why)+'</p><p class="su-need">What it needs: '+s.need+"</p>"+
+   '<div class="stages">'+STAGES[tab].map(function(st,i){var d=done(tab+"."+st);return '<div class="stage'+(d?" isdone":"")+'"><span class="n">Step '+(i+1)+(d?" · done":"")+"</span><b>"+esc(STAGE[st].t)+'</b><span class="ben">'+esc(STAGE[st].ben)+"</span>"+stageBtn(tab,st,st===first)+"</div>"}).join("")+"</div>"+
+   (s.goto?'<p class="small" style="margin:0"><button type="button" class="lnk" data-sgoto="'+s.goto+'">Go to '+esc(SETUP[s.goto].name)+"</button></p>":"")+
+   (M.S.demo?'<p class="small" style="margin:0"><button type="button" class="lnk" data-sview="sample">See it filled in with sample data</button></p>':"")+"</div>"}
+function actsHTML(tab){return '<div class="sacts" aria-label="Set up this section"><span class="k">Set up this section:</span>'+STAGES[tab].map(function(st){return stageBtn(tab,st)}).join("")+"</div>"}
 var baseStart=M.startCard;
 M.startCard=function(tab){var sec=document.getElementById("ox-"+tab);if(!sec)return;
-  var have=sec.querySelector(":scope > .setup");
-  if(SETUP[tab]&&isEmpty(tab)){var sc=sec.querySelector(":scope > .starthere");if(sc)sc.remove();
-    var html=setupHTML(tab);if(have){if(have.dataset.h!==html){have.outerHTML=html;sec.querySelector(":scope > .setup").dataset.h=html}}
-    else{var d=document.createElement("div");d.innerHTML=html;var el=d.firstChild;el.dataset.h=html;sec.insertBefore(el,sec.firstChild)}
-    return}
-  if(have)have.remove();if(baseStart)baseStart(tab)};
-
-/* Header sync panel: a designed "not connected" state with the prompt button. */
-M.onHeader(function(){if(!isEmpty("sync"))return;var box=document.getElementById("syncLive");if(!box)return;
-  box.classList.add("live","notset");
-  box.innerHTML='<div class="sl-top"><span><span class="eyebrow">Syncs</span> <span class="chip setupchip">Not connected</span></span><a href="#sync">What is this?</a></div>'+
-   '<div class="su-cov" aria-hidden="true">'+new Array(13).join("<i></i>")+'</div>'+
-   '<div class="su-body"><span><b>No agent has synced yet.</b> Each scheduled task reports here after it runs, and this strip turns green hour by hour.</span>'+
-   '<span><button type="button" class="btn primary" data-sprompt="sync">Get the prompt</button> <button type="button" class="lnk" data-quiz>Not sure where to start? Take the quiz</button></span></div>';
-  var pill=document.getElementById("syncPill");if(pill){pill.hidden=false;document.getElementById("syncPillDot").className="dot";document.getElementById("syncPillT").textContent="Not connected yet"}});
-
-/* Header: quiz button; setup bar with the sample switch (demo only). */
-M.onHeader(function(){var row=document.getElementById("addBtn")&&document.getElementById("addBtn").parentNode;
-  if(row&&!document.getElementById("quizBtn")){var b=document.createElement("button");b.type="button";b.className="btn quiz";b.id="quizBtn";b.setAttribute("data-quiz","");b.textContent="Connect my platforms";row.insertBefore(b,row.firstChild)}
-  var q=quizAns(),qb=document.getElementById("quizBtn");if(qb)qb.textContent=q?"My setup plan":"Connect my platforms";
-  var bar=document.getElementById("demoBanner");if(bar&&M.S.demo){var v=M.view();bar.className="setupbar";
-    var html=v==="setup"?'<span><b>Setup view.</b> This is your board before anything is connected. Every empty part shows how to set it up.</span><span class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true">Setup</button><button type="button" data-sview="sample" aria-pressed="false">Sample data</button></span>':
-      '<span><b>Sample data.</b> This is what a finished board looks like. Nothing here is saved.</span><span class="seg" role="group" aria-label="View"><button type="button" data-sview="setup" aria-pressed="false">Setup</button><button type="button" aria-pressed="true">Sample data</button></span>';
-    if(bar.dataset.v!==v){bar.innerHTML=html;bar.dataset.v=v}}
-  var plan=rec();document.querySelectorAll("nav.tabs [data-tab]").forEach(function(t){t.classList.toggle("recd",plan.indexOf(t.dataset.tab)>=0&&isEmpty(t.dataset.tab))})});
+  sec.querySelectorAll(":scope > .setup, :scope > .sacts").forEach(function(x){x.remove()});
+  if(!SETUP[tab]){if(baseStart)baseStart(tab);return}
+  var empty=isEmpty(tab==="tasks"?"cal":tab)&&isEmpty(tab),d=document.createElement("div");
+  if(empty&&!sampleView()){var sc=sec.querySelector(":scope > .starthere");if(sc)sc.remove();d.innerHTML=setupHTML(tab)}
+  else{if(baseStart)baseStart(tab);d.innerHTML=actsHTML(tab)}
+  sec.insertBefore(d.firstChild,sec.firstChild)};
 
 /* ---------- the quiz ---------- */
 var Q=[
@@ -1986,7 +2090,6 @@ var Q=[
 ];
 var GOALTABS={content:["cal","sym","story"],clients:["sch","drf","dms"],comments:["cmt"],podcasts:["pod"],events:["net"],jobs:["job"],ugc:["ugc"]};
 var BROWSER={Instagram:"Instagram (and Facebook): Claude reads them through Meta Business Suite in its browser, signed in as you",TikTok:"TikTok: Claude reads TikTok Studio in its browser, signed in as you",YouTube:"YouTube: Claude reads YouTube Studio in its browser, signed in as you",LinkedIn:"LinkedIn: Claude reads it in its browser, signed in as you",Facebook:"Facebook: through Meta Business Suite in Claude's browser",Pinterest:"Pinterest: in Claude's browser, signed in as you",Threads:"Threads: in Claude's browser, signed in as you",X:"X: in Claude's browser, signed in as you",Substack:"Substack: Claude reads your posts from your Substack's public feed",Blog:"Your blog: Claude reads your site's RSS feed (most sites have one at /feed or /rss)"};
-function quizAns(){try{return JSON.parse(get("mhq.quiz")||"null")}catch(e){return null}}
 function buildPlan(a){var plan=[];(a.goals||[]).forEach(function(g){(GOALTABS[g]||[]).forEach(function(t){if(plan.indexOf(t)<0)plan.push(t)})});
   if(!plan.length)plan=["cal"];if(plan.indexOf("sync")<0)plan.push("sync");
   var lim=a.time==="lt2"?2:a.time==="2to5"?3:a.time==="5to10"?4:6;a.plan=plan.slice(0,lim).concat(plan.indexOf("sync")>=lim?["sync"]:[]);return a}
@@ -2021,22 +2124,90 @@ function openQuiz(start){var a=quizAns()||{},i=0;var show=function(){
      show();return}
    if(t.closest("[data-qback]")){if(i>0)i--;show();return}
    if(t.closest("[data-qnext]")){var q2=Q[i],val=a[q2.k];if(!val||(Array.isArray(val)&&!val.length)){M.toast("Pick at least one");return}
-     i++;if(i===Q.length){buildPlan(a);set("mhq.quiz",JSON.stringify(a));M.render()}show();return}
+     i++;if(i===Q.length){buildPlan(a);set("mhq.quiz",JSON.stringify(a));ST.connect=true;save()}show();return}
    if(t.closest("[data-qredo]")){i=0;show();return}
    if(t.closest("[data-qcopy]")){M.copy(bigPrompt(a));return}
    var g=t.closest("[data-qgo]");if(g){M.closeModal();modal.onclick=null;history.replaceState(null,"","#"+g.dataset.qgo);M.show(g.dataset.qgo);return}};
 }
 M.openQuiz=openQuiz;
 
+/* ---------- header: setup bar, progress, sync panel, quick links, quiz button ---------- */
+var hideProg=get("mhq.hideprog")==="1";
+function progHTML(){var all=allSteps(),dn=all.filter(done).length,mins=minSteps(),minPct=Math.round(mins.length/all.length*100),pct=Math.round(dn/all.length*100);
+  var mustLeft=MUST.filter(function(m){return !done(m[0])}),minDone=mins.filter(done).length,reached=!mustLeft.length&&minDone===mins.length;
+  var nextKey=(mustLeft[0]&&mustLeft[0][0])||mins.filter(function(k){return !done(k)})[0]||all.filter(function(k){return !done(k)})[0];
+  var status=reached?'<span class="sp-s ok">Recommended minimum reached. Everything past the line is a bonus.</span>':
+    (pct>=minPct&&mustLeft.length?'<span class="sp-s warn">Past the line, but '+mustLeft.length+' must-do'+(mustLeft.length===1?"":"s")+" left. The minimum isn't reached without "+(mustLeft.length===1?"it":"them")+".</span>":
+    '<span class="sp-s">'+dn+" of "+all.length+" steps done. Recommended minimum: "+mins.length+" steps, including every must-do.</span>");
+  return '<div class="sp-row"><span class="sp-t">Your setup: '+pct+'%</span>'+status+'<span style="display:flex;gap:8px;align-items:center">'+(nextKey?'<button type="button" class="sbtn solid" data-next="'+nextKey+'"><span class="tag">Next</span>'+esc(label(nextKey))+"</button>":"")+'<button type="button" class="sp-hide" data-hideprog>Hide</button></span></div>'+
+   '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" aria-label="Setup progress"><div class="fill" style="width:'+pct+'%"></div><div class="minm" style="left:'+minPct+'%"><span>Minimum</span></div></div>'+
+   '<div class="musts"><span class="k">Must-dos:</span>'+MUST.map(function(m){var d=done(m[0]);return '<button type="button" class="must '+(d?"ok":"no")+'" data-next="'+m[0]+'">'+esc(m[1])+"</button>"}).join("")+"</div>"}
+function label(key){if(key==="connect")return "Connect your platforms";if(key==="links")return "Add your quick links";var p=key.split(".");return STAGE[p[1]].t+": "+SETUP[p[0]].name}
+function goStep(key){if(key==="connect"){openQuiz(quizAns()?"plan":"");return}if(key==="links"){linksModal();return}
+  var p=key.split("."),tab=p[0];history.replaceState(null,"","#"+tab);M.show(tab);
+  setTimeout(function(){if(p[1]==="custom")customQuiz(tab);else stageModal(tab,p[1])},60)}
+
+M.onHeader(function(){
+  /* the banner: setup view vs sample view */
+  var bar=document.getElementById("demoBanner");if(bar&&M.S.demo){var v=M.view();bar.className="setupbar";
+    var html=v==="setup"?'<span><b>Setup view.</b> This is your board before anything is connected. Follow the bar below, or click any <span class="sbtn-demo">dashed blue button</span> to set up that part.</span><span class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true">Setup</button><button type="button" data-sview="sample" aria-pressed="false">Sample data</button></span>':
+      '<span><b>Sample data.</b> Click any <span class="sbtn-demo">dashed blue button</span> to set up your board the way that works for you: your brands, your platforms, your week.</span><span class="seg" role="group" aria-label="View"><button type="button" data-sview="setup" aria-pressed="false">Setup</button><button type="button" aria-pressed="true">Sample data</button></span>';
+    if(bar.dataset.v!==v){bar.innerHTML=html;bar.dataset.v=v}}
+  /* the progress bar, under the header */
+  var pg=document.getElementById("setupProg");if(!pg){pg=document.createElement("section");pg.id="setupProg";pg.className="sprog";pg.setAttribute("aria-label","Setup progress");var nav=document.querySelector("nav.tabs");if(nav)nav.parentNode.insertBefore(pg,nav)}
+  pg.hidden=hideProg;if(!hideProg)pg.innerHTML=progHTML();
+  /* quiz button = the first action */
+  var row=document.getElementById("addBtn")&&document.getElementById("addBtn").parentNode;
+  if(row&&!document.getElementById("quizBtn")){var b=document.createElement("button");b.type="button";b.id="quizBtn";b.setAttribute("data-quiz","");row.insertBefore(b,row.firstChild)}
+  var qb=document.getElementById("quizBtn");if(qb){var cd=done("connect");qb.className="sbtn"+(cd?" done":" solid");qb.innerHTML='<span class="tag">'+(cd?"Done":"Step 1")+"</span>"+(cd?"My setup plan":"Connect my platforms")}
+  var ab=document.getElementById("addBtn");if(ab){ab.classList.add("sbtn");if(!ab.querySelector(".tag"))ab.insertAdjacentHTML("afterbegin",'<span class="tag">Set up</span>')}
+  /* the tabs your quiz recommends */
+  var plan=rec();document.querySelectorAll("nav.tabs [data-tab]").forEach(function(t){t.classList.toggle("recd",plan.indexOf(t.dataset.tab)>=0&&!(STAGES[t.dataset.tab]||[]).every(function(s){return done(t.dataset.tab+"."+s)}))});
+  /* quick links: why they're there, and how to add yours */
+  var lb=document.getElementById("linkBar"),links=((M.docv("settings/links")||{}).links||[]);
+  if(!lb){lb=document.createElement("div");lb.className="linkbar";lb.id="linkBar";var ku=document.getElementById("keepup");if(ku&&ku.parentNode)ku.parentNode.insertBefore(lb,ku.nextSibling)}
+  if(!links.length){lb.hidden=false;lb.innerHTML='<span class="lk-k">Jump to</span><button type="button" class="sbtn" data-links><span class="tag">Set up</span>Add your quick links</button><span class="lk-why">The tools you open every day, one click from your board.</span>'}
+  else if(!lb.querySelector("[data-links]")){lb.insertAdjacentHTML("beforeend",'<button type="button" class="sbtn'+(done("links")?" done":"")+'" data-links><span class="tag">'+(done("links")?"Done":"Set up")+"</span>Make these yours</button>")}
+});
+
+/* Header sync panel: a designed "not connected" state with the prompt button. */
+M.onHeader(function(){if(!isEmpty("sync"))return;var box=document.getElementById("syncLive");if(!box)return;
+  box.classList.add("live","notset");
+  box.innerHTML='<div class="sl-top"><span><span class="eyebrow">Syncs</span> <span class="chip setupchip">Not connected</span></span><a href="#sync">What is this?</a></div>'+
+   '<div class="su-cov" aria-hidden="true">'+new Array(13).join("<i></i>")+'</div>'+
+   '<div class="su-body"><span><b>No agent has synced yet.</b> Each scheduled task reports here after it runs, and this strip turns green hour by hour. It’s your proof the work happened.</span>'+
+   '<span style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">'+stageBtn("sync","auto",true)+'<button type="button" class="lnk" data-quiz>Not sure where to start? Take the quiz</button></span></div>';
+  var pill=document.getElementById("syncPill");if(pill){pill.hidden=false;document.getElementById("syncPillDot").className="dot";document.getElementById("syncPillT").textContent="Not connected yet"}});
+
+/* Quick links modal: add them right here. */
+function linksModal(){var links=(((M.docv("settings/links")||{}).links)||[]).slice();if(!links.length)links=[{label:"",url:""},{label:"",url:""},{label:"",url:""}];
+  function rows(){return links.map(function(l,i){return '<div class="lkrow"><input type="text" data-li="'+i+'" data-f="label" placeholder="Name, like Client portal" value="'+esc(l.label||"")+'"><input type="url" data-li="'+i+'" data-f="url" placeholder="https://" value="'+esc(l.url||"")+'"><button type="button" class="iconbtn" data-lrm="'+i+'" aria-label="Remove">&times;</button></div>'}).join("")}
+  function show(){M.openModal('<div class="pmodal" style="display:grid;gap:12px"><div class="mhead"><h3 id="mTitle">Your quick links</h3><button class="iconbtn" data-close type="button" aria-label="Close">&times;</button></div>'+
+    '<div class="ben"><b>Why:</b> the tools you open every day (your client portal, design queue, brand kit, booking page) sit one click from your board, so the board becomes where your day starts.</div>'+
+    '<div id="lkRows" style="display:grid;gap:6px">'+rows()+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between"><button type="button" class="btn" data-ladd>+ Another link</button><span style="display:flex;gap:8px"><button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn primary" data-lsave>Save links</button></span></div>'+
+    (M.S.demo?'<p class="small muted" style="margin:0">On this demo, links last until you reload. On your own board they save.</p>':"")+"</div>",
+    function(m){m.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",M.closeModal)});
+     m.addEventListener("input",function(e){var t=e.target;if(t.dataset.li!=null)links[+t.dataset.li][t.dataset.f]=t.value});
+     m.querySelector("[data-ladd]").addEventListener("click",function(){links.push({label:"",url:""});show()});
+     m.querySelectorAll("[data-lrm]").forEach(function(b){b.addEventListener("click",function(){links.splice(+b.dataset.lrm,1);show()})});
+     m.querySelector("[data-lsave]").addEventListener("click",function(){var L=links.filter(function(l){return l.label&&/^https?:\/\//.test(l.url||"")});
+       if(!L.length){M.toast("Add a name and a link that starts with https://");return}
+       M.safe(M.W.set("settings/links",{links:L}));ST.links=true;save();M.closeModal();M.toast("Links saved")})})}
+  show()}
+
+
 /* One click handler for every setup button on the page. */
 document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;
-  if(t.closest("#modal")&&!t.closest("[data-sprompt]"))return;
-  var p=t.closest("[data-sprompt]");if(p){openSetupPrompt(p.dataset.sprompt);return}
-  var q=t.closest("[data-quiz]");if(q){openQuiz(quizAns()?"plan":"");return}
+  if(t.closest("#modal")&&!t.closest("[data-stage],[data-next]"))return;
+  var sg=t.closest("[data-stage]");if(sg){var p=sg.dataset.stage.split(".");if(p[1]==="custom")customQuiz(p[0]);else stageModal(p[0],p[1]);return}
+  var nx=t.closest("[data-next]");if(nx){goStep(nx.dataset.next);return}
+  if(t.closest("[data-hideprog]")){hideProg=true;set("mhq.hideprog","1");M.render();M.toast("Hidden. The Step 1 button brings back your plan.");return}
+  if(t.closest("[data-links]")){linksModal();return}
+  var q=t.closest("[data-quiz]");if(q){if(hideProg){hideProg=false;set("mhq.hideprog","")}openQuiz(quizAns()?"plan":"");return}
   var v=t.closest("[data-sview]");if(v){set("mhq.view",v.dataset.sview);location.reload();return}
-  var g=t.closest("[data-sgoto]");if(g){history.replaceState(null,"","#"+g.dataset.sgoto);M.show(g.dataset.sgoto);return}
-  if(t.closest("[data-sadd]")){var ab=document.getElementById("addBtn");if(ab)ab.click();return}});
+  var g=t.closest("[data-sgoto]");if(g){history.replaceState(null,"","#"+g.dataset.sgoto);M.show(g.dataset.sgoto);return}});
 })();
+
 </script>
 <script>window.MHQ.boot();</script>
 </body>

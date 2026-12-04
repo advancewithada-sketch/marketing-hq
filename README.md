@@ -12,6 +12,10 @@ It is a single file, [`dashboard.html`](dashboard.html). No build step, no serve
 
 **Opened locally (setup view).** Open `dashboard.html` in a browser. It opens in **setup view**: the board as it looks before anything is connected, where every empty part shows what it needs and a **Get the setup prompt** button. Switch to **Sample data** in the top bar to see a finished board with clearly fictional data. Nothing is saved either way.
 
+**Setup bar.** Across the top: how much of the board is set up, a **Minimum** line, and four **must-dos** (connect your platforms, make the Calendar yours, put pieces on it, get one automation reporting in Syncs). The minimum only counts as reached when every must-do is done, whatever the percentage says. **Next** always points at the most important step left.
+
+**Three action buttons per section.** Every setup button has the same dashed blue outline. Each section has **Make it yours** (a short quiz: your brands, platforms, days, goals, which returns a prompt that reshapes the section), **Fill it** (add by hand, or a prompt that adds what you already have) and **Automate it** (the scheduled-task prompt, which reports to Syncs). Each says why it's there and what you gain.
+
 **Connect my platforms.** The button at the top runs a two-minute quiz (what you want help with, where you post, your email tool, where your to-dos live, how much time you have) and returns a setup plan: which parts to switch on first, what Claude needs to reach, and one prompt to paste into Claude that sets them up in order. The same setup panels and prompts show on a real board for any section that has no data yet.
 
 ## The sections
