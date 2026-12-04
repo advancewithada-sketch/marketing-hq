@@ -382,7 +382,7 @@ function demoDb(seed){
     get:function(){return Promise.resolve(colSnap(c))},
     onSnapshot:function(n){var f=function(){n(colSnap(c))};ls.push(f);setTimeout(f,0);return function(){var i=ls.indexOf(f);if(i>=0)ls.splice(i,1)}},
     where:function(){return api},orderBy:function(){return api},limit:function(){return api}};return api}
-  return {collection:colApi,doc:function(p){var s=split(p);return docApi(s[0],s[1])},_dump:function(){return clone(store)}};
+  return {collection:colApi,doc:function(p){var s=split(p);return docApi(s[0],s[1])},_dump:function(){return clone(store)},_reset:function(seed){store=clone(seed||{});fire()}};
 }
 
 /* ---------- tabs ---------- */
@@ -1880,7 +1880,10 @@ function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 
 /* Demo only: open in setup view (an empty board) unless the visitor switched to sample data. */
-M.view=function(){return get("mhq.view")==="sample"?"sample":"setup"};
+var viewNow=null;M.view=function(){return viewNow||(get("mhq.view")==="sample"?"sample":"setup")};
+M.setView=function(v){viewNow=v;set("mhq.view",v);var db=M.S&&M.S.db;
+  if(M.S.demo&&db&&db._reset){db._reset(v==="sample"&&M.SAMPLE?M.SAMPLE():{});var b=document.getElementById("demoBanner");if(b)b.dataset.v="";M.render();window.scrollTo(0,0);M.toast(v==="sample"?"Showing sample data":"Back to setup view")}
+  else{try{location.reload()}catch(e){}}};
 
 var LINK="[your Marketing HQ link]";
 var FEED="At the end of every run, add one report to the \"sync_feed\" collection: at (the time), job, by (this task's name), status (ok, warning or error), summary (one plain line), detail. That's how Marketing HQ shows the run worked.";
@@ -2217,7 +2220,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest)retur
   if(t.closest("[data-hideprog]")){hideProg=true;set("mhq.hideprog","1");M.render();M.toast("Hidden. The Step 1 button brings back your plan.");return}
   if(t.closest("[data-links]")){linksModal();return}
   var q=t.closest("[data-quiz]");if(q){if(hideProg){hideProg=false;set("mhq.hideprog","")}openQuiz(quizAns()?"plan":"");return}
-  var v=t.closest("[data-sview]");if(v){set("mhq.view",v.dataset.sview);location.reload();return}
+  var v=t.closest("[data-sview]");if(v){M.setView(v.dataset.sview);return}
   var g=t.closest("[data-sgoto]");if(g){history.replaceState(null,"","#"+g.dataset.sgoto);M.show(g.dataset.sgoto);return}});
 })();
 
