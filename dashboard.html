@@ -243,11 +243,9 @@ footer.foot{border-top:1px solid var(--line);margin-top:28px;padding:16px 0 28px
     <button type="button" role="tab" data-tab="tasks" aria-selected="false">Tasks <span class="cnt" id="taskCnt" hidden></span></button>
     <button type="button" role="tab" data-tab="ideas" aria-selected="false">Trend ideas <span class="cnt" id="ideaCnt" hidden></span></button>
     <button type="button" role="tab" data-tab="sym" aria-selected="false">Idea Symposium</button>
-    <button type="button" role="tab" data-tab="story" aria-selected="false">Stories</button>
     <button type="button" role="tab" data-tab="cmt" aria-selected="false">Comments <span class="cnt" id="cmtCnt" hidden></span></button>
     <span class="tabsep" aria-hidden="true">Outreach</span>
     <button type="button" role="tab" data-tab="sch" aria-selected="false">Outreach tracker</button>
-    <button type="button" role="tab" data-tab="drf" aria-selected="false">Outreach email drafts</button>
     <button type="button" role="tab" data-tab="dms" aria-selected="false">Social media outreach</button>
     <button type="button" role="tab" data-tab="pod" aria-selected="false">Podcast bank</button>
     <button type="button" role="tab" data-tab="ag" aria-selected="false">Businesses bank</button>
@@ -595,9 +593,7 @@ M.copyText=function(txt,btn){var lab=btn.textContent,done=function(){btn.textCon
 function startHere(){
   return '<div class="sechead"><span class="eyebrow">Start here</span><h2>How to use The Optimized Marketing HQ</h2><p>One page for your marketing: what\u2019s planned, what\u2019s done, and what needs you. Five steps, then it\u2019s yours.</p></div>'+
    '<div class="grid2"><div class="panel"><h3>Five easy steps</h3><ol class="steps5">'+SH_GUIDE.map(function(g){return '<li><b>'+esc(g[0])+'</b><span>'+g[1]+'</span></li>'}).join("")+'</ol></div>'+
-   '<div class="panel"><h3>How to read this page</h3><dl class="readl">'+SH_READ.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join("")+'</dl></div></div>'+
-   '<div class="panel"><h3>Prompts to make it yours</h3><p class="muted small">Copy one, paste it into Claude (or any AI chat you use), and answer its questions. Change anything in [brackets] first. Each one ends with something you can put straight into the dashboard.</p><div class="prompts">'+
-   SH_PROMPTS.map(function(x,i){return '<details class="prompt"'+(i===0?' open':'')+'><summary><b>'+esc(x[0])+'</b><span class="muted small">'+esc(x[1])+'</span></summary><pre>'+esc(x[2])+'</pre><button type="button" class="btn" data-copyp="'+i+'">Copy prompt</button></details>'}).join("")+'</div></div>'}
+   '<div class="panel"><h3>How to read this page</h3><dl class="readl">'+SH_READ.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join("")+'</dl></div></div>'}
 function renderPlaybook(){
   var rh=[["Mon","Approve","60 min. Everything in Ready for review, in one pass."],["Tue","Record","90 min. Videos for the week."],["Wed","Write","60 to 90 min. Blog post or newsletter."],["Thu","Pick","45 min. Next week's graph, news story or case study."],["Fri","Live","One live session. The recording feeds next week's clips."]];
   var wl=M.list(M.col("weekly_log")).sort(function(a,b){return String(b.week_start||b.id).localeCompare(String(a.week_start||a.id))});
@@ -1051,7 +1047,7 @@ function people(){return M.list(M.col("people"))}
 function personCard(p){var due=!CLOSED[p.stage]&&p.next&&p.next<=M.today();
   return '<div class="person"><div class="row" style="justify-content:space-between"><h4>'+esc(p.name)+(p.biz?' <span class="muted small">· '+esc(p.biz)+"</span>":"")+'</h4><span class="chip '+(due?"warn":CLOSED[p.stage]?"":"acc")+'">'+esc(p.stage||"Following")+"</span></div>"+
    '<div class="small muted">'+esc(p.platform||"")+(p.niche?" · "+esc(p.niche):"")+(p.found?" · found via "+esc(p.found):"")+(p.next&&!CLOSED[p.stage]?" · next touch "+esc(M.fmt(p.next)):"")+" "+M.link(p.link,"profile")+"</div>"+
-   (p.note?'<div class="small">'+esc(p.note)+"</div>":"")+(p.dm_script?'<details><summary class="small"><b>Suggested DM</b></summary><div class="copybox">'+esc(p.dm_script)+'</div><button class="lnk small" type="button" data-dmcopy="'+esc(p.id)+'">Copy</button></details>':"")+
+   (p.note?'<div class="small">'+esc(p.note)+"</div>":"")+
    '<div class="row">'+ACTS.map(function(a){return '<button class="b" type="button" data-act="'+esc(p.id)+"|"+a[0]+'">'+esc(a[1])+"</button>"}).join("")+"</div>"+
    ((p.log||[]).length?'<details><summary class="small muted">History ('+p.log.length+')</summary><ul class="small">'+p.log.slice().reverse().map(function(l){return "<li>"+esc(M.fmt(l.date))+" · "+esc(l.what)+"</li>"}).join("")+"</ul></details>":"")+"</div>"}
 function renderDms(){var P=people(),tk=M.today(),due=P.filter(function(p){return !CLOSED[p.stage]&&p.next&&p.next<=tk}).sort(function(a,b){return String(a.next).localeCompare(String(b.next))});
@@ -1275,9 +1271,6 @@ M.SAMPLE=function(){
     {name:"Trend shortlist",when:"every hour",tab:"ideas",job:"trends",quiet:true,does:"Turns the posts you share into filmable ideas"},
     {name:"Weekly log",when:"Sundays",tab:"pb",job:"weekly",does:"Writes how the week went"},
     {name:"Comment check",when:"when you ask",tab:"cmt",job:"comments",quiet:true,does:"Refreshes the comment list"},
-    {name:"DM script writer",when:"four times a day",tab:"dms",job:"dms",does:"Writes suggested DMs for people who are due"},
-    {name:"Outreach email outlines",when:"weekdays, morning",tabs:["drf","ag"],job:"outlines",does:"Adds one business outline a weekday"},
-    {name:"Podcast pitch outlines",when:"weekdays, morning",tabs:["drf","pod"],job:"podcasts",does:"Adds new shows and pitch outlines"},
     {name:"Networking scan",when:"Mondays",tab:"net",job:"events",does:"Adds new rooms and events"},
     {name:"Job scan",when:"every morning",tab:"job",job:"jobs",does:"Adds new part-time and fractional roles"},
     {name:"Workday Nudge",when:"weekdays, 1pm and 5pm",tab:"sync",job:"nudge",does:"Hours against each client cap, overdue action items and one pivot. Optional: only runs when a time-tracking app like Timing is connected."},
@@ -1778,7 +1771,6 @@ M.SAMPLE=function(){var S=baseSample?baseSample():{settings:{}},st=S.settings,no
   var T=(st.sync_schedule&&st.sync_schedule.tasks)||[];
   T.forEach(function(t){var x=TIMES[t.job];if(x){t.days=x[0];t.times=x[1]}});
   T.push({name:"Daily prospect list",when:"weekdays, 5am",tabs:["ag","pod"],job:"prospects",days:"12345",times:["05:00"],does:"Finds new businesses and podcasts with a published way to reach them and adds them to the banks"},
-    {name:"Weekly Stories plan",when:"Sundays, 4:15pm",tab:"story",job:"stories",days:"0",times:["16:15"],does:"Writes next week's seven story days from your newest post, the idea bank and comment questions"},
     {name:"Automation health check",when:"every morning",tab:"sync",job:"health",days:"0123456",times:["06:00"],does:"Reads each job's run history and notes what failed and how to fix it"});
   st.sync_schedule={tasks:T};
   var OK={sheet:"2 new, 1 updated",picks:"Scores refreshed",hooks:"Trending on Google refreshed: 5 searches, 2 rising",board:"2 videos moved to Scheduled",trends:"2 new ideas from posts you shared",weekly:"Weekly log written",dms:"Wrote 4 DM scripts for people due today",outlines:"1 business outline added",podcasts:"1 podcast outline and 2 shows added",events:"3 new events",jobs:"1 new role",outreach:"Today's read written",prospects:"Added 40 businesses and 10 podcasts",stories:"Next week's plan written",health:"Checked 16 automations"};
@@ -1921,6 +1913,7 @@ span.sitem{cursor:default}
 .obs.done .obn{background:var(--ok);border-color:var(--ok);color:#fff}.obs.done .obst{color:var(--ok)}
 .obsecs{display:flex;flex-wrap:wrap;gap:6px}.obsec{font:inherit;font-size:12.5px;border:1px dashed var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:3px 10px;cursor:pointer}.obsec.ok{border-style:solid;border-color:var(--ok);color:var(--ok)}
 .sbtn.sd-mark{border-style:solid}
+.obtop{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.obtop .mascot{flex:1 1 420px;min-width:0}.obdone{flex:0 0 auto}
 .obfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .obstep.compact{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 14px}.obk{font-weight:700;font-size:13px}
 .obgo{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:6px 14px 6px 6px;cursor:pointer}.obgo .obn{width:24px;height:24px;font-size:13px;border:0;background:#fff;color:var(--accent);grid-row:auto}
@@ -2032,7 +2025,7 @@ var INDUSTRIES=[
  ["podcast","Podcasters","M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4"],
  ["education","Course creators","M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"]];
 var IND_TABS={agency:["cal","sch","drf","ag"],coach:["cal","story","pod","dms"],contractor:["cal","cmt","ag","net"],creator:["cal","sym","story","ugc"],services:["cal","drf","net","pod"],
-  wellness:["cal","cmt","story"],realestate:["cal","story","net","dms"],ecommerce:["cal","cmt","story","ugc"],nonprofit:["cal","cmt","net","story"],podcast:["cal","pod","sym"],education:["cal","sym","story","cmt"]};
+  wellness:["cal","cmt","story"],realestate:["cal","story","net","dms"],ecommerce:["cal","cmt","story","ugc"],nonprofit:["cal","cmt","net","story"],podcast:["cal","pod","sym"],education:["cal","sym","story","cmt"]};Object.keys(IND_TABS).forEach(function(k){IND_TABS[k]=[].concat(IND_TABS[k]).filter(function(t){return ["drf","story"].indexOf(t)<0})});
 function indName(k){var x=INDUSTRIES.filter(function(i){return i[0]===k})[0];return x?x[1]:""}
 function industry(){var q=quizAns();return (q&&q.industry)||get("mhq.industry")||""}
 function indLine(){if(typeof obA==="function"&&ST&&obA(1).biz)return s1Line();return indLine0()}
@@ -2092,13 +2085,13 @@ var SETUP={
  dms:{name:"Social media outreach",cols:["people"],empty:"Nobody on your warm-up list yet",
   why:"Everyone you're getting to know on LinkedIn and Instagram, and who's due a message today.",
   need:"<b>LinkedIn</b> and/or <b>Instagram</b>.",
-  steps:["Add five people you'd love to get to know.","Copy the prompt to get DM scripts for whoever's due.","Tick each step as you go: the dates move for you."],
-  prompt:agentPrompt("writes a short, friendly DM for each person on my warm-up list who's due a message today, based on their recent posts","every weekday at [8am]","\"people\" collection: update each person's dm_script and next date","Never send messages. I send them myself.")},
+  steps:["Add five people you'd love to get to know.","Copy the prompt to see who's due a message each day.","Write and send your own DMs, then tick the step: the dates move for you."],
+  prompt:agentPrompt("checks my warm-up list and moves each person's next date along, so I can see who's due a message today","every weekday at [8am]","\"people\" collection: update each person's next date only","Never write or send messages. I write and send them myself.")},
  pod:{name:"Podcast bank",cols:["added_shows","pitches"],empty:"No shows in your bank yet",
   why:"Podcasts worth pitching, with why you fit and how to pitch each one.",
   need:"<b>Your topics</b> and <b>your email</b> for sending pitches yourself.",
-  steps:["Add three shows your clients actually listen to.","Copy the prompt to find one new show a weekday.","Pitch from the notes, then mark it Pitched."],
-  prompt:agentPrompt("finds one podcast whose listeners would hire me ([describe your business]) and writes a short pitch angle based on a recent episode","every weekday at [7am]","\"added_shows\" collection: show, host, link, why I fit, angle, how to pitch, status \"to_pitch\"","Only use a booking email if the show publishes one. Never send pitches.")},
+  steps:["Add three shows your clients actually listen to.","Copy the prompt to find one new show a weekday.","Write your own pitch, send it, then mark it Pitched."],
+  prompt:agentPrompt("finds one podcast whose listeners would hire me ([describe your business])","every weekday at [7am]","\"added_shows\" collection: show, host, link, why I fit, how to pitch (form or published email), status \"to_pitch\"","Never write or send pitches. I write and send them myself.")},
  ag:{name:"Businesses bank",cols:["targets","niche_targets"],empty:"No businesses in your bank yet",
   why:"Companies worth reaching out to, grouped by niche, with notes you can use in a first email.",
   need:"<b>Your ideal client</b> (from the quiz).",
@@ -2134,7 +2127,8 @@ var AUTO_CAL=agentPrompt("checks what I actually posted on [Instagram, YouTube, 
 var STAGES={cal:["custom","fill","auto"],tasks:["fill"],ideas:["custom","fill","auto"],sym:["custom","fill","auto"],story:["custom","fill","auto"],cmt:["custom","fill","auto"],
   sch:["custom","fill","auto"],drf:["custom","fill","auto"],dms:["custom","fill","auto"],pod:["custom","fill","auto"],ag:["custom","fill","auto"],net:["custom","fill","auto"],
   job:["custom","fill","auto"],ugc:["custom","fill"],sync:["auto"]};
-var ORDER=["cal","tasks","sym","story","ideas","cmt","sch","drf","dms","pod","ag","net","job","ugc","sync"];
+var NOAI=["drf","story"];delete STAGES.drf;delete STAGES.story;
+var ORDER=["cal","tasks","sym","story","ideas","cmt","sch","drf","dms","pod","ag","net","job","ugc","sync"];ORDER=ORDER.filter(function(t){return NOAI.indexOf(t)<0});
 var STAGE={custom:{t:"Make it yours",ben:"A short quiz that shapes this section around you: your brands, your platforms, your week. Not ours."},
   fill:{t:"Fill it",ben:"Your real work in it from day one, so it's useful today, not someday."},
   auto:{t:"Automate it",ben:"A scheduled task keeps it filled while you work. Syncs shows proof every time it runs."}};
@@ -2307,7 +2301,7 @@ var Q=[
  {k:"tools",t:"Where do your ideas and to-dos live right now?",h:"Pick all that apply. The Optimized Marketing HQ can sit on top of them.",multi:99,o:[["Google Sheets or Docs","Google Sheets or Docs"],["Notion","Notion"],["Asana","Asana"],["ClickUp","ClickUp"],["Trello","Trello"],["Monday","Monday"],["Slack","Slack"],["Notes app","A notes app"],["Paper","Paper"]]},
  {k:"time",t:"How much time can you give marketing each week?",h:"Be honest: the plan fits the time.",multi:1,o:[["lt2","Under 2 hours"],["2to5","2 to 5 hours"],["5to10","5 to 10 hours"],["10plus","More than 10 hours"]]}
 ];
-var GOALTABS={content:["cal","sym","story"],clients:["sch","drf","dms"],comments:["cmt"],podcasts:["pod"],events:["net"],jobs:["job"],ugc:["ugc"]};
+var GOALTABS={content:["cal","sym","story"],clients:["sch","drf","dms"],comments:["cmt"],podcasts:["pod"],events:["net"],jobs:["job"],ugc:["ugc"]};Object.keys(GOALTABS).forEach(function(k){GOALTABS[k]=[].concat(GOALTABS[k]).filter(function(t){return ["drf","story"].indexOf(t)<0})});
 var BROWSER={Instagram:"Instagram (and Facebook): Claude reads them through Meta Business Suite in its browser, signed in as you",TikTok:"TikTok: Claude reads TikTok Studio in its browser, signed in as you",YouTube:"YouTube: Claude reads YouTube Studio in its browser, signed in as you",LinkedIn:"LinkedIn: Claude reads it in its browser, signed in as you",Facebook:"Facebook: through Meta Business Suite in Claude's browser",Pinterest:"Pinterest: in Claude's browser, signed in as you",Threads:"Threads: in Claude's browser, signed in as you",X:"X: in Claude's browser, signed in as you",Substack:"Substack: Claude reads your posts from your Substack's public feed",Blog:"Your blog: Claude reads your site's RSS feed (most sites have one at /feed or /rss)"};
 function buildPlan(a){var plan=[];(a.goals||[]).forEach(function(g){(GOALTABS[g]||[]).forEach(function(t){if(plan.indexOf(t)<0)plan.push(t)})});
   (IND_TABS[a.industry]||[]).forEach(function(t){if(plan.indexOf(t)<0)plan.push(t)});
@@ -2451,10 +2445,10 @@ var TZS=["America/Toronto","America/New_York","America/Chicago","America/Denver"
 function myTZ(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Toronto"}catch(e){return "America/Toronto"}}
 var OWNS=["Everything","Planning","Filming","Editing","Captions","Posting","Comments","Outreach","Emails","Podcast pitching","Events"];
 var COLORS=["Blue","Yellow","Green","Pink","Purple","Orange","Teal","Red"];
-var GOALS=[["content","Post content consistently","Calendar, Tasks, Idea Symposium, Stories"],["trends","Never run out of ideas","Trend ideas, Idea Symposium"],["comments","Answer comments and keyword DMs faster","Comments"],
- ["clients","Get clients through outreach","Outreach tracker, Outreach email drafts, Social media outreach, Businesses bank"],["podcasts","Get booked on podcasts","Podcast bank"],["events","Show up at the right events","Networking calendar"],
+var GOALS=[["content","Post content consistently","Calendar, Tasks, Idea Symposium"],["trends","Never run out of ideas","Trend ideas, Idea Symposium"],["comments","Answer comments and keyword DMs faster","Comments"],
+ ["clients","Get clients through outreach","Outreach tracker, Social media outreach, Businesses bank"],["podcasts","Get booked on podcasts","Podcast bank"],["events","Show up at the right events","Networking calendar"],
  ["jobs","Find part-time or fractional roles","Jobs tracker"],["ugc","Land brand deals (UGC)","UGC"]];
-var GOALTABS2={content:["cal","tasks","sym","story"],trends:["ideas","sym"],comments:["cmt"],clients:["sch","drf","dms","ag"],podcasts:["pod"],events:["net"],jobs:["job"],ugc:["ugc"]};
+var GOALTABS2={content:["cal","tasks","sym","story"],trends:["ideas","sym"],comments:["cmt"],clients:["sch","drf","dms","ag"],podcasts:["pod"],events:["net"],jobs:["job"],ugc:["ugc"]};Object.keys(GOALTABS2).forEach(function(k){GOALTABS2[k]=[].concat(GOALTABS2[k]).filter(function(t){return ["drf","story"].indexOf(t)<0})});
 function brandNames(){var a=obA(1);if(a.brands==="2+")return listOf(a.brandlist).map(function(r){return (r.name||"").trim()}).filter(Boolean);return [(a.biz||"").trim()||"My business"]}
 function teamNames(){return listOf(obA(1).team).map(function(r){return (r.name||"").trim()}).filter(Boolean)}
 function S1(){return [
@@ -2530,7 +2524,7 @@ var SECS=[["cal","Calendar","Every piece you publish, by day, with its steps and
  ["sym","Idea Symposium","A bank for your own ideas, scored, with weekly picks, lanes and the video calendar"],["story","Stories","A seven-day Stories plan with frames, stickers and links"],["cmt","Comments","Every comment that needs a reply, across platforms"],
  ["sch","Outreach tracker","Weekly outreach goals and daily follows, comments and DMs"],["drf","Outreach email drafts","Pitch and follow-up emails written for you to send"],["dms","Social media outreach","People you're warming up, from first follow to client"],
  ["pod","Podcast bank","Shows to pitch, with odds and pitch status"],["ag","Businesses bank","Businesses to pitch, grouped by niche"],["net","Networking calendar","Events worth going to, checked against your rules"],
- ["job","Jobs tracker","Part-time and fractional roles, with a fit check"],["ugc","UGC","Spec videos, brand pipeline, deals and your rates"]];
+ ["job","Jobs tracker","Part-time and fractional roles, with a fit check"],["ugc","UGC","Spec videos, brand pipeline, deals and your rates"]];SECS=SECS.filter(function(x){return ["drf","story"].indexOf(x[0])<0});
 var CTYPES=["Education carousel","Case study carousel","News carousel","Trend static","Graph static","Trend reel","Education video","Storytelling video","LinkedIn post","Blog post","Blog excerpt","Newsletter","Live session"];
 var CPLATS=["Instagram","LinkedIn","Instagram + TikTok","YouTube","Blog","Newsletter","Live"];
 var DAYS7=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
@@ -2595,8 +2589,6 @@ function S3(a){var ns=a?obSecs(a).length:0;return [
  /* Social media outreach */
  {sec:"Social media outreach",k:"dms_plats",t:"Where do you warm people up?",type:"many",when:function(a){return on(a,"dms")},o:[["LinkedIn","LinkedIn"],["Instagram","Instagram"]],p:"Platforms:"},
  {sec:"Social media outreach",k:"dms_niches",t:"Which kinds of people are you looking for?",type:"many",when:function(a){return on(a,"dms")},o:NICHES0.map(function(x){return [x,x]}),p:"Niches:"},
- {sec:"Social media outreach",k:"dms_style",t:"How should suggested DMs sound?",type:"one",when:function(a){return on(a,"dms")},o:[["friendly","Friendly, no pitch until they reply"],["curious","Curious, asks about their business"],["direct","Direct, mentions the offer early"]],p:"DM style:"},
- {sec:"Social media outreach",k:"dms_example",t:"Paste a DM you've sent that worked.",h:"Optional. Suggestions will match its length and tone.",type:"area",optional:true,when:function(a){return on(a,"dms")},p:"Example DM (match its tone and length, don't copy it):"},
  /* Podcast bank */
  {sec:"Podcast bank",k:"pod_topics",t:"What can you talk about as a guest?",h:"Comma between each.",type:"text",when:function(a){return on(a,"pod")},p:"Guest topics:"},
  {sec:"Podcast bank",k:"pod_size",t:"Which shows?",type:"one",when:function(a){return on(a,"pod")},o:[["small","Small and growing","Easier to book"],["mid","Mid-size"],["any","Any size"]],p:"Show size:"},
@@ -2645,7 +2637,7 @@ var AUTOS=[
  {job:"jobs",name:"Job scan",tabs:["job"],does:"Finds new roles and checks the fit",days:"Every day",times:"08:30"},
  {job:"weekly",name:"Weekly log",tabs:["pb"],does:"Writes the week's summary: hours, pieces planned and done",days:"Sundays",times:"18:00"},
  {job:"nudge",name:"Workday Nudge",tabs:["sync"],does:"Optional: only runs when a time-tracking app like Timing is connected",days:"Weekdays",times:"13:00, 17:00"},
- {job:"health",name:"Automation health check",tabs:["sync"],does:"Checks every automation's runs and writes what failed and how to fix it",days:"Every day",times:"06:00"}];
+ {job:"health",name:"Automation health check",tabs:["sync"],does:"Checks every automation's runs and writes what failed and how to fix it",days:"Every day",times:"06:00"}];AUTOS=AUTOS.filter(function(x){return ["outlines","dms","podcasts","stories"].indexOf(x.job)<0});
 var DAYOPTS=["Every day","Weekdays","Mondays","Tuesdays","Wednesdays","Thursdays","Fridays","Saturdays","Sundays"];
 function autoRec(){var s3=obA(3),L=[];AUTOS.forEach(function(x){if(x.job==="health"||x.job==="weekly")L.push(x.job);else if(x.job==="nudge"){if(obA(2).timing==="yes")L.push(x.job)}else if(x.tabs.some(function(t){return on(s3,t)}))L.push(x.job)});return L}
 function autoBy(j){return AUTOS.filter(function(x){return x.job===j})[0]}
@@ -2709,14 +2701,14 @@ function sectionQuiz(tab,onDone){var nm=(SECS.filter(function(s){return s[0]===t
 
 /* ---------- the numbered setup steps: the only onboarding on the page ---------- */
 function stepperHTML(){var nx=obNext(),dn=[1,2,3,4].filter(obDone).length,compact=!!merged().heroHidden,SK=useKeys(),sm=SK.filter(secMarked).length,allm=sm===SK.length;
-  var lf=obLeft(),tt=obTotal();var txt=!nx?(allm?"Every step and section is done. Press Done and the setup markers disappear.":"The four steps are done. Check each section, then press Mark this section done. When every section is marked, the setup markers disappear."):nx===1?"Setup is four steps, done in order, and takes under 2 hours. Step 1 is about your business, and every later step reuses those answers.":
+  var lf=obLeft(),tt=obTotal();var hype="Every marketing agent you run reports to this one page, so you stop opening five tools to find out what happened this week. Your own sheets stay the source, every automation proves it ran in Syncs, and nothing is written, posted or sent for you. Setup is four steps and takes under 2 hours.";var txt=!nx?(allm?"Every step and section is done. Press Done and the setup markers disappear.":"The four steps are done. Check each section, then press Mark this section done. When every section is marked, the setup markers disappear."):nx===1?"Setup is four steps, done in order, and takes under 2 hours. Step 1 is about your business, and every later step reuses those answers.":
    nx===2?"Step 2 connects your accounts. Claude only reads them. It never posts, comments or sends anything.":nx===3?(merged().s3done&&secPending().length?"Step 3 continues with "+SETUP[secPending()[0]].name+". Fill it from your own sheet, then mark it done. When every section you picked is done, step 4 opens.":"Step 3 sets up each section you'll use and fills it from your own sheet. Tabs you don't pick stay out of the way."):"Last step: choose which automations run and when. Each one reports to Syncs after every run.";
-  if(compact&&(nx||!allm))return '<section class="obstep compact" aria-label="Setup"><span class="obk">Setup: '+dn+' of 4 steps, '+sm+" of "+SK.length+' sections</span>'+(nx?'<button type="button" class="obgo" data-obstep="'+nx+'"><span class="obn">'+nx+"</span>"+esc(OBSTEPS[nx-1][1])+'</button>':"")+'<button type="button" class="lnk" data-heroshow>Show all steps</button></section>';
-  return '<section class="obstep" aria-label="Set up your board">'+mascot(txt,"m-sm m-intro")+
+  if(compact&&(nx||!allm))return '<section class="obstep compact" aria-label="Setup"><span class="obk">Setup: '+dn+' of 4 steps, '+sm+" of "+SK.length+' sections</span>'+(nx?'<button type="button" class="obgo" data-obstep="'+nx+'"><span class="obn">'+nx+"</span>"+esc(OBSTEPS[nx-1][1])+'</button>':"")+'<button type="button" class="lnk" data-heroshow>Show all steps</button><button type="button" class="lnk" data-finish style="margin-left:auto">I\u2019m done with setup. Hide all setup markers</button></section>';
+  return '<section class="obstep" aria-label="Set up your board"><div class="obtop">'+mascot(nx===1&&!dn?hype:txt,"m-sm m-intro")+'<button type="button" class="sbtn solid sd-done obdone" data-finish><span class="tag">Done</span>I\u2019m done with setup. Hide all setup markers</button></div>'+
    '<ol class="obsteps">'+OBSTEPS.map(function(s){var d=obDone(s[0]),cur=s[0]===nx,st=d?"done":cur?"next":"todo",pend=s[0]===3&&!d&&merged().s3done,NS=obSecs(obA(3)).length,ND=NS-secPending().length;
      return '<li class="obs '+st+'"><button type="button" data-obstep="'+s[0]+'" aria-current="'+(cur?"step":"false")+'"><span class="obn">'+(d?"✓":s[0])+'</span><span class="obt"><b>'+esc(s[1])+"</b><small>"+esc(s[2])+'</small><small class="obmin">About '+fmtMin(obMins(s[0]))+'</small></span><span class="obst">'+(d?"Done · change":pend?"Continue \u00b7 "+ND+" of "+NS+" sections done":cur?"Start":"Step "+s[0])+"</span></button>"+(pend||d&&s[0]===3?'<button type="button" class="lnk obedit" data-s3edit>Change which sections</button>':"")+"</li>"}).join("")+"</ol>"+
    '<div class="obfoot"><span class="small muted">'+dn+" of 4 steps done \u00b7 "+sm+" of "+SK.length+" sections marked done"+(nx?" \u00b7 about "+fmtMin(lf)+" left"+(tt>OB_CAP?" (over the 2-hour limit: pick fewer sections in step 3)":""):"")+"</span>"+
-   (nx||!allm?'<button type="button" class="lnk" data-herohide>Hide</button>':'<button type="button" class="sbtn solid sd-done" data-finish><span class="tag">Done</span>Hide the setup markers</button>')+"</div>"+
+   (nx||!allm?'<button type="button" class="lnk" data-herohide>Hide</button>':"")+"</div>"+
    (!nx&&!allm?'<div class="obsecs">'+SK.map(function(k){var m=secMarked(k);return '<button type="button" class="obsec'+(m?" ok":"")+'" data-sgoto="'+k+'">'+(m?"\u2713 ":"\u25CB ")+esc(SETUP[k].name)+"</button>"}).join("")+"</div>":"")+"</section>"}
 
 
