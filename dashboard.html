@@ -227,7 +227,7 @@ footer.foot{border-top:1px solid var(--line);margin-top:28px;padding:16px 0 28px
   <header class="top">
     <div>
       <span class="eyebrow" id="brandLine">Your business · Content ops</span>
-      <h1>Marketing <em>HQ</em> <a class="syncpill" id="syncPill" href="#sync" hidden><span class="dot" id="syncPillDot"></span><span id="syncPillT"></span></a></h1>
+      <h1><span id="boardName">Marketing <em>HQ</em></span> <a class="syncpill" id="syncPill" href="#sync" hidden><span class="dot" id="syncPillDot"></span><span id="syncPillT"></span></a></h1>
       <a class="keepup" id="keepup" href="#statpie"><span class="muted small">Keeping up</span> <b id="kuPct">-</b> <span class="muted small" id="kuSub">Loading</span></a>
     </div>
     <div class="topright">
@@ -1252,7 +1252,7 @@ M.SAMPLE=function(){
     {name:"Podcast pitch outlines",when:"weekdays, morning",tabs:["drf","pod"],job:"podcasts",does:"Adds new shows and pitch outlines"},
     {name:"Networking scan",when:"Mondays",tab:"net",job:"events",does:"Adds new rooms and events"},
     {name:"Job scan",when:"every morning",tab:"job",job:"jobs",does:"Adds new part-time and fractional roles"},
-    {name:"Workday Nudge",when:"weekdays, 1pm and 5pm",tab:"sync",job:"nudge",does:"Hours against each client cap, overdue action items and one pivot"},
+    {name:"Workday Nudge",when:"weekdays, 1pm and 5pm",tab:"sync",job:"nudge",does:"Hours against each client cap, overdue action items and one pivot. Optional: only runs when a time-tracking app like Timing is connected."},
     {name:"Outreach daily read",when:"every morning",tab:"sch",job:"outreach",does:"Writes the Today's read box"}]};
   st.post_times={"Education carousel":"9:00am","Storytelling video":"10:00am","Newsletter":"7:00am"};
   /* content calendar */
@@ -1653,7 +1653,7 @@ function header(){var box=$("syncLive");if(!box)return;var all=feed();
   var c=coverage(all),nudge=all.filter(isNudge)[0],posts=all.filter(function(e){return !isNudge(e)});box.classList.add("live");
   box.innerHTML='<div class="sl-top"><span><span class="eyebrow">Syncs</span> <b>'+c.ful+" of "+c.tot+'</b> <span class="muted">complete · last 12h</span></span><a href="#sync">Full feed</a></div>'+
     '<div class="cov" role="group" aria-label="Scheduled runs by hour, last 12 hours">'+c.H.map(cell).join("")+"</div>"+
-    (nudge?'<div class="sl-nudge'+(ndOpen?" open":"")+'" role="button" tabindex="0" aria-expanded="'+ndOpen+'" data-nudge title="Tap to show or hide the full nudge"><b>Workday nudge</b>'+esc(nudge.summary||"")+(ndOpen&&nudge.detail?'<span class="d">'+esc(nudge.detail)+"</span>":"")+"</div>":"")+
+    (nudge?'<div class="sl-nudge'+(ndOpen?" open":"")+'" role="button" tabindex="0" aria-expanded="'+ndOpen+'" data-nudge title="Tap to show or hide the full nudge"><b>Workday nudge</b>'+esc(nudge.summary||"")+'<span class="optl">Optional: only runs when a time-tracking app like Timing is connected.</span>'+(ndOpen&&nudge.detail?'<span class="d">'+esc(nudge.detail)+"</span>":"")+"</div>":"")+
     '<div class="sl-feed">'+posts.slice(0,30).map(function(e){var v=verdict(e);return '<button type="button" class="sl-run'+(v.full?"":" bad")+'" data-run="'+esc(e.id)+'" title="'+esc((v.full?"Complete run. ":"Not complete: "+v.why.join(" ")+" ")+(e.summary||""))+'"><span class="m"><span class="dot '+(v.full?"ok":e.status==="error"?"bad":"warn")+'"></span><b>'+esc(label(e))+"</b><em>"+esc(M.when(e.at))+'</em></span><span class="t">'+esc(e.summary||"")+"</span></button>"}).join("")+"</div>";
   var miss=0;c.H.forEach(function(b){b.exp.forEach(function(x){if(!x.silent&&((x.run&&!x.v.full)||(!x.run&&!x.pending)))miss++})});
   var pd=$("syncPillDot"),pt=$("syncPillT");if(pd&&pt){pd.className="dot "+(miss?"bad":"ok");pt.textContent=miss?miss+" run"+(miss===1?"":"s")+" not complete":"Syncs ok"}
@@ -1864,6 +1864,37 @@ span.sitem{cursor:default}
 @media (prefers-reduced-motion:reduce){.sp-fin .sd-done{animation:none}}
 .setup-off #quizBtn,.setup-off .linkbar [data-links],.setup-off .linkbar .lk-why{display:none!important}
 .sd-back{margin:0 0 10px}
+.optl{display:block;font-size:11px;color:var(--muted);margin-top:4px;font-weight:500}
+.mascot{display:flex;align-items:flex-end;gap:8px;min-width:0}
+.mascot .m-oct{flex:none;width:44px;height:44px;display:block;animation:octbob 3.2s ease-in-out infinite}
+.mascot .oct{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.15))}
+.mascot .bubble{position:relative;background:var(--panel);border:1.5px solid var(--ink);border-radius:16px;padding:8px 12px;font-size:13px;line-height:1.45;color:var(--ink);max-width:46ch;box-shadow:3px 3px 0 var(--ink)}
+.mascot .bubble::before{content:"";position:absolute;left:-9px;bottom:10px;width:14px;height:14px;background:var(--panel);border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg) skew(8deg,8deg)}
+.mascot .bubble b{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.mascot.m-sm .m-oct{width:32px;height:32px}.mascot.m-sm .bubble{font-size:12.5px;padding:6px 10px;box-shadow:2px 2px 0 var(--ink)}
+.mascot.m-band{flex-basis:100%}
+.sprog .mascot.m-bar{margin-bottom:2px}
+@keyframes octbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.mascot .m-oct{animation:none}}
+.hero-setup{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(18px,3vw,34px);margin:14px 0 6px}
+@media (max-width:860px){.hero-setup{grid-template-columns:1fr}}
+.hero-setup .hs-q{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:17px;color:var(--muted);margin:0 0 10px}
+.hero-setup h2{font-size:clamp(30px,4.4vw,48px);line-height:1.02;letter-spacing:-.02em;margin:0 0 12px;font-weight:800;text-wrap:balance}
+.hero-setup p{margin:0;font-size:16px;line-height:1.6;max-width:56ch}
+.hero-setup .hs-act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.hs-fig{display:grid;gap:10px;justify-items:center}
+.hs-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;width:100%}
+.hs-col{display:grid;justify-items:center;gap:8px;text-align:center}
+.hs-col b{font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.hs-dots{display:grid;gap:5px;justify-content:center}
+.hs-dots.n1,.hs-dots.n2{grid-template-columns:repeat(2,12px)}.hs-dots.n1{grid-template-columns:12px}
+.hs-dots.n6{grid-template-columns:repeat(3,12px)}.hs-dots.n12{grid-template-columns:repeat(4,12px)}
+.hs-dots i{width:12px;height:12px;border-radius:50%;background:var(--ink);display:block}
+.hs-bar{display:inline-block;width:56px;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--accent) 0 34%,#F2C94C 34% 67%,var(--ok) 67%)}
+.hs-brace{width:86%;height:12px;border:2px solid var(--ink);border-top:0}
+.hs-key{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;display:flex;gap:8px;align-items:center;margin:0}
+.hs-key .hs-bar{width:34px}
+.mascot.m-hero{margin-top:6px}
 .wizk{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .tabs [data-tab].ss-none::before,.tabs [data-tab].ss-part::before,.tabs [data-tab].ss-done::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;box-sizing:border-box}
 .tabs [data-tab].ss-none::before{border:1.5px dashed var(--accent)}
@@ -2108,10 +2139,10 @@ function statusHTML(tab,emptyView){var s=SETUP[tab],n=STAGES[tab].length,d=secCo
   var chip=state==="done"?'<span class="chip ok">Set up \u2713</span>':state==="part"?'<span class="chip warn">Partly set up \u00b7 '+d+" of "+n+"</span>":'<span class="chip setupchip">Not set up yet</span>';
   var btn=state==="done"?'<button type="button" class="lnk" data-wiz="'+tab+'">Change this setup</button>':'<button type="button" class="sbtn'+(isNext?" solid nextup":"")+'" data-wiz="'+tab+'"><span class="tag">Set up</span>'+(state==="part"?"Finish setting up ":"Set up ")+esc(s.name)+"</button>";
   var items='<span class="sitems" aria-label="What this section needs">'+STAGES[tab].map(function(st){return stageBtn(tab,st)}).join("")+"</span>";
-  if(emptyView)return '<div class="setup st-'+state+'" aria-label="Set up '+esc(s.name)+'"><div class="su-top">'+chip+'<span class="su-k">'+esc(s.name)+"</span></div><h3>"+esc(s.empty)+"</h3><p>"+esc(s.why)+'</p><p class="su-need">What it needs: '+s.need+'</p><div class="su-act">'+btn+items+"</div>"+
+  if(emptyView)return '<div class="setup st-'+state+'" aria-label="Set up '+esc(s.name)+'"><div class="su-top">'+chip+'<span class="su-k">'+esc(s.name)+"</span></div><h3>"+esc(s.empty)+"</h3><p>"+esc(s.why)+'</p>'+(TIPS[tab]?mascot(TIPS[tab],"m-sm"):"")+'<p class="su-need">What it needs: '+s.need+'</p><div class="su-act">'+btn+items+"</div>"+
     (s.goto?'<p class="small" style="margin:0"><button type="button" class="lnk" data-sgoto="'+s.goto+'">Go to '+esc(SETUP[s.goto].name)+"</button></p>":"")+
     (M.S.demo?'<p class="small" style="margin:0"><button type="button" class="lnk" data-sview="sample">See it filled in with sample data</button></p>':"")+"</div>";
-  return '<div class="sband st-'+state+'" aria-label="'+esc(s.name)+' setup">'+chip+items+'<span class="sb-act">'+btn+"</span></div>"}
+  return '<div class="sband st-'+state+'" aria-label="'+esc(s.name)+' setup">'+chip+items+'<span class="sb-act">'+btn+"</span>"+(state!=="done"&&TIPS[tab]?mascot(TIPS[tab],"m-sm m-band"):"")+"</div>"}
 function setupHTML(tab){return statusHTML(tab,true)}
 function actsHTML(tab){return statusHTML(tab,false)}
 
@@ -2153,6 +2184,7 @@ M.startCard=function(tab){var sec=document.getElementById("ox-"+tab);if(!sec)ret
 
 /* ---------- the quiz ---------- */
 var Q=[
+ {k:"names",t:"First, what do you want to call your board?",h:"It goes at the top of the page. Your business name works, or anything you like. You can leave it as Marketing HQ.",type:"names"},
  {k:"goals",t:"What should Marketing HQ help with first?",h:"Pick up to three.",multi:3,o:[["content","Post content consistently"],["clients","Get clients through outreach"],["comments","Answer comments faster"],["podcasts","Get booked on podcasts"],["events","Show up at the right events"],["jobs","Find part-time or fractional roles"],["ugc","Brand deals (UGC)"]]},
  {k:"platforms",t:"Where do you post?",h:"Pick all that apply.",multi:99,o:[["Instagram","Instagram"],["TikTok","TikTok"],["YouTube","YouTube"],["LinkedIn","LinkedIn"],["Facebook","Facebook"],["Pinterest","Pinterest"],["Threads","Threads"],["X","X"],["Substack","Substack"],["Blog","A blog on my website"]]},
  {k:"email",t:"Where does your email list live?",h:"Pick one.",multi:1,o:[["ActiveCampaign","ActiveCampaign"],["Mailchimp","Mailchimp"],["Kit","Kit"],["Flodesk","Flodesk"],["MailerLite","MailerLite"],["Beehiiv","Beehiiv"],["Substack","Substack"],["none","No list yet"]]},
@@ -2174,6 +2206,13 @@ function bigPrompt(a){var names=a.plan.map(function(t){return SETUP[t].name});
    "Help me switch on these parts, in this order, one at a time: "+names.join(", ")+".\n\n"+
    "For each one:\n1. Check which of my accounts and tools you can reach, and tell me exactly what to connect if one is missing.\n2. Set up the scheduled task for it, writing into the dashboard.\n3. Make every task end by adding a report to the dashboard's \"sync_feed\" collection (at, job, by, status, summary, detail).\n4. Run it once so I can see it work, then move to the next part.\n\nNever post, send or reply anything for me. Ask before anything that costs money. Wait for me to say \"done\" after each step."}
 function quizStep(a,i){var q=Q[i],sel=a[q.k]||(q.multi===1?null:[]);
+  if(q.type==="names"){var nm=a.names||{};return '<div class="quiz" style="display:grid;gap:14px"><div class="mhead"><h3 id="mTitle">Set up my board</h3><button class="iconbtn" data-close type="button" aria-label="Close">&times;</button></div>'+
+   '<div class="qprog" aria-hidden="true"><i style="width:'+Math.round((i+1)/(Q.length+1)*100)+'%"></i></div>'+mascot("Let\u2019s make it yours before we wire anything up. What should your board be called?")+
+   '<div><b style="font-size:17px">'+esc(q.t)+'</b><p class="small muted" style="margin:4px 0 0">Question '+(i+1)+" of "+Q.length+". "+esc(q.h)+'</p></div>'+
+   '<label class="fld">Board name<input type="text" class="qtext" id="qBoard" placeholder="Marketing HQ" value="'+esc(nm.board||"")+'"></label>'+
+   '<label class="fld">Business name (shows above it)<input type="text" class="qtext" id="qBiz" placeholder="Your business" value="'+esc(nm.biz||"")+'"></label>'+
+   '<div class="opts" aria-label="Ideas">'+["Growth Desk","Content HQ","The Board"].map(function(x){return '<button type="button" class="opt" data-qname="'+esc(x)+'">'+esc(x)+"</button>"}).join("")+"</div>"+
+   '<div class="qnav"><button type="button" class="btn" data-qback disabled>Back</button><button type="button" class="btn primary" data-qnext>Next</button></div></div>'}
   var opts=q.o.map(function(o){var on=q.multi===1?sel===o[0]:sel.indexOf(o[0])>=0;return '<button type="button" class="opt" data-qo="'+esc(o[0])+'" aria-pressed="'+on+'">'+esc(o[1])+"</button>"}).join("");
   return '<div class="quiz" style="display:grid;gap:14px"><div class="mhead"><h3 id="mTitle">Connect my platforms</h3><button class="iconbtn" data-close type="button" aria-label="Close">&times;</button></div>'+
    '<div class="qprog" aria-hidden="true"><i style="width:'+Math.round((i+1)/(Q.length+1)*100)+'%"></i></div>'+
@@ -2194,7 +2233,10 @@ function openQuiz(start){var a=quizAns()||{},i=0;var show=function(){
      if(q.multi===1)a[q.k]=v;else{var L=a[q.k]||[];var j=L.indexOf(v);if(j>=0)L.splice(j,1);else if(L.length<q.multi)L.push(v);else{M.toast("Pick up to "+q.multi);return}a[q.k]=L}
      show();return}
    if(t.closest("[data-qback]")){if(i>0)i--;show();return}
-   if(t.closest("[data-qnext]")){var q2=Q[i],val=a[q2.k];if(!val||(Array.isArray(val)&&!val.length)){M.toast("Pick at least one");return}
+   var qn=t.closest("[data-qname]");if(qn){var bi=document.getElementById("qBoard");if(bi)bi.value=qn.dataset.qname;return}
+   if(t.closest("[data-qnext]")){var q2=Q[i];
+     if(q2.type==="names"){var bb=document.getElementById("qBoard"),bz=document.getElementById("qBiz");a.names={board:bb?bb.value.trim():"",biz:bz?bz.value.trim():""};set("mhq.names",JSON.stringify(a.names));applyNames();i++;show();return}
+     var val=a[q2.k];if(!val||(Array.isArray(val)&&!val.length)){M.toast("Pick at least one");return}
      i++;if(i===Q.length){buildPlan(a);set("mhq.quiz",JSON.stringify(a));ST.connect=true;save()}show();return}
    if(t.closest("[data-qredo]")){i=0;show();return}
    if(t.closest("[data-qcopy]")){M.copy(bigPrompt(a));return}
@@ -2202,6 +2244,48 @@ function openQuiz(start){var a=quizAns()||{},i=0;var show=function(){
    var g=t.closest("[data-qgo]");if(g){M.closeModal();modal.onclick=null;history.replaceState(null,"","#"+g.dataset.qgo);M.show(g.dataset.qgo);return}};
 }
 M.openQuiz=openQuiz;
+
+/* names and mascot */
+/* ---------- the board's own name (from the first quiz question) ---------- */
+function boardNames(){try{return JSON.parse(get("mhq.names")||"null")||{}}catch(e){return {}}}
+function applyNames(){var n=boardNames(),el=document.getElementById("boardName"),bl=document.getElementById("brandLine");
+  if(el){var b=(n.board||"").trim();if(!b)el.innerHTML="Marketing <em>HQ</em>";else{var w=b.split(/\s+/);el.innerHTML=w.length>1?esc(w.slice(0,-1).join(" "))+" <em>"+esc(w[w.length-1])+"</em>":esc(b)}}
+  if(bl)bl.textContent=((n.biz||"").trim()||"Your business")+" · Content ops";
+  if(n.board)document.title=n.board}
+M.onHeader(applyNames);
+
+/* ---------- the mascot: a little octahedron that talks in speech bubbles ---------- */
+var OCT='<svg class="oct" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 44 24 24 45 4 24Z" fill="var(--accent)"/><path d="M24 3 30 24 24 45 18 24Z" fill="var(--accent-ink)" opacity=".22"/><path d="M4 24h40" stroke="var(--accent-ink)" stroke-opacity=".35" stroke-width="1.5"/><circle cx="19" cy="20" r="2.6" fill="#fff"/><circle cx="29" cy="20" r="2.6" fill="#fff"/><circle cx="19.6" cy="20.4" r="1.2" fill="#111"/><circle cx="29.6" cy="20.4" r="1.2" fill="#111"/><path d="M20.5 27.5q3.5 3 7 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+function mascot(text,cls){return '<div class="mascot'+(cls?" "+cls:"")+'"><span class="m-oct" title="Octi">'+OCT+'</span><div class="bubble"><b>Octi</b>'+esc(text)+"</div></div>"}
+M.mascot=mascot;
+var TIPS={cal:"Three pieces with real dates beat a perfect plan that lives in your head.",
+ tasks:"This tab fills itself from the Calendar. Tick one step a day and you’re already ahead.",
+ ideas:"Saving posts is research. Leaving them in your saved folder forever is not.",
+ sym:"Your ideas stay in your own sheet. I only copy them in, so they’re always yours.",
+ story:"One sticker a day. A poll and a link on the same day split the taps.",
+ cmt:"Reply on day one and people keep talking. By day seven they’ve forgotten they asked.",
+ sch:"Pick a daily number you can hit on your worst day. Steady beats one big Monday.",
+ drf:"Editing a draft is a lot easier than staring at a blank email. I’ll have one waiting.",
+ dms:"Warm up first, ask later. Five people a day adds up fast.",
+ pod:"A pitch that names one of their episodes gets read. A generic one gets archived.",
+ ag:"A short list you actually work beats a long one you never open.",
+ net:"Showing up in the right room counts as outreach too.",
+ job:"One list instead of twelve open tabs, with an honest fit check on every role.",
+ ugc:"Know your rates before a brand asks. The call gets a lot calmer.",
+ sync:"If an automation fails quietly, you’d never know. Here, you would."};
+M.TIPS=TIPS;
+
+/* ---------- the intro: what this board is, said with some confidence ---------- */
+function heroHTML(){var dots=function(n){var h="";for(var i=0;i<n;i++)h+="<i></i>";return h};
+  return '<section class="hero-setup" aria-label="About this board"><div class="hs-copy"><p class="hs-q">Stop checking five tools to find out what happened this week.</p>'+
+   '<h2>Starts with you.<br>Grows with your team.</h2>'+
+   '<p>Your calendar, ideas, comments, outreach and the proof that every automation ran, on one page. You decide what gets made and sent. The agents keep the lists full, and every run reports in, so nothing fails quietly.</p>'+
+   '<div class="hs-act"><button type="button" class="sbtn solid" data-setupall><span class="tag">Start</span>Set up my board</button><button type="button" class="lnk" data-herohide>Hide this intro</button></div></div>'+
+   '<div class="hs-fig" aria-hidden="true"><div class="hs-cols">'+[["Just you",1],["You + an assistant",2],["A small team",6],["A growing team",12]].map(function(c){return '<div class="hs-col"><div class="hs-dots n'+c[1]+'">'+dots(c[1])+'</div><span class="hs-bar"></span><b>'+c[0]+"</b></div>"}).join("")+
+   '</div><div class="hs-brace"></div><p class="hs-key"><span class="hs-bar"></span> = the same board at every size</p>'+mascot("Hi, I’m Octi. Press the big button and I’ll walk you through every part, one at a time.","m-hero")+"</div></section>"}
+M.onHeader(function(){var off=setupOff(),hid=!!merged().heroHidden,ex=document.getElementById("heroSetup");
+  if(off||hid||(M.S.demo&&M.view()==="sample")){if(ex)ex.remove();return}
+  if(!ex){var w=document.querySelector(".wrap");var hdr=document.querySelector("header.top");if(!w||!hdr)return;var d=document.createElement("div");d.id="heroSetup";d.innerHTML=heroHTML();hdr.parentNode.insertBefore(d,hdr)}});
 
 /* ---------- walk-through: one section's steps in a row, or every recommended section in order ---------- */
 function goTab(t){history.replaceState(null,"","#"+t);M.show(t)}
@@ -2223,14 +2307,15 @@ M.wizard=wizard;M.runGuided=runGuided;
 var hideProg=get("mhq.hideprog")==="1";
 function nextKey(){var mustLeft=MUST.filter(function(m){return !done(m[0])}),mins=minSteps(),all=allSteps();return (mustLeft[0]&&mustLeft[0][0])||mins.filter(function(k){return !done(k)})[0]||all.filter(function(k){return !done(k)})[0]||null}
 function progHTML(){var all=allSteps(),dn=all.filter(done).length;
-  if(dn===all.length)return '<div class="sp-row sp-fin"><span class="sp-t">Your setup: 100%</span><span class="sp-s ok">Everything is set up. Your board is ready.</span><button type="button" class="sbtn solid sd-done" data-finish><span class="tag">Done</span>I\u2019m done: hide the setup guides</button></div><div class="track"><div class="fill" style="width:100%"></div></div>';
+  if(dn===all.length)return '<div class="sp-row sp-fin"><span class="sp-t">Your setup: 100%</span><span class="sp-s ok">Everything is set up. Your board is ready.</span>'+mascot("All set up. I\u2019ll get out of your way now.","m-sm")+'<button type="button" class="sbtn solid sd-done" data-finish><span class="tag">Done</span>I\u2019m done: hide the setup guides</button></div><div class="track"><div class="fill" style="width:100%"></div></div>';
   var dn0=dn,mins=minSteps(),minPct=Math.round(mins.length/all.length*100),pct=Math.round(dn/all.length*100);
   var mustLeft=MUST.filter(function(m){return !done(m[0])}),minDone=mins.filter(done).length,reached=!mustLeft.length&&minDone===mins.length;
   var nextKey=(mustLeft[0]&&mustLeft[0][0])||mins.filter(function(k){return !done(k)})[0]||all.filter(function(k){return !done(k)})[0];
   var status=reached?'<span class="sp-s ok">Recommended minimum reached. Everything past the line is a bonus.</span>':
     (pct>=minPct&&mustLeft.length?'<span class="sp-s warn">Past the line, but '+mustLeft.length+' must-do'+(mustLeft.length===1?"":"s")+" left. The minimum isn't reached without "+(mustLeft.length===1?"it":"them")+".</span>":
     '<span class="sp-s">'+dn+" of "+all.length+" steps done. Recommended minimum: "+mins.length+" steps, including every must-do.</span>");
-  return '<div class="sp-row"><span class="sp-t">Your setup: '+pct+'%</span>'+status+'<span style="display:flex;gap:8px;align-items:center">'+(nextKey?'<button type="button" class="sbtn solid" data-next="'+nextKey+'"><span class="tag">Next</span>'+esc(label(nextKey))+"</button>":"")+'<button type="button" class="sp-hide" data-hideprog>Hide</button></span></div>'+
+  var mline=reached?"Minimum done. Everything past the line is extra credit.":mustLeft.length&&pct>=minPct?"Lots done, but the must-dos come first. Every one of them.":dn===0?"Start with the big button. I\u2019ll do the walking.":"Nice. Keep going: the next step is right there.";
+  return mascot(mline,"m-sm m-bar")+'<div class="sp-row"><span class="sp-t">Your setup: '+pct+'%</span>'+status+'<span style="display:flex;gap:8px;align-items:center">'+(nextKey?'<button type="button" class="sbtn solid" data-next="'+nextKey+'"><span class="tag">Next</span>'+esc(label(nextKey))+"</button>":"")+'<button type="button" class="sp-hide" data-hideprog>Hide</button></span></div>'+
    '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" aria-label="Setup progress"><div class="fill" style="width:'+pct+'%"></div><div class="minm" style="left:'+minPct+'%"><span>Minimum</span></div></div>'+
    '<div class="musts"><span class="k">Must-dos:</span>'+MUST.map(function(m){var d=done(m[0]);return '<button type="button" class="must '+(d?"ok":"no")+'" data-next="'+m[0]+'">'+esc(m[1])+"</button>"}).join("")+"</div>"}
 function label(key){if(key==="connect")return "Set up my board";if(key==="links")return "Add your quick links";var p=key.split(".");return STAGE[p[1]].t+": "+SETUP[p[0]].name}
@@ -2268,7 +2353,7 @@ M.onHeader(function(){if(!isEmpty("sync")||setupOff())return;var box=document.ge
   if(done("sync.auto")){box.innerHTML='<div class="sl-top"><span><span class="eyebrow">Syncs</span> <span class="chip">Waiting for the first report</span></span><a href="#sync">Full feed</a></div><div class="su-cov" aria-hidden="true">'+new Array(13).join("<i></i>")+'</div><div class="su-body"><span>Your automation is set up. Its first report shows here after it runs.</span></div>';return}
   box.innerHTML='<div class="sl-top"><span><span class="eyebrow">Syncs</span> <span class="chip setupchip">Not connected</span></span><a href="#sync">What is this?</a></div>'+
    '<div class="su-cov" aria-hidden="true">'+new Array(13).join("<i></i>")+'</div>'+
-   '<div class="su-body"><span><b>No agent has synced yet.</b> Each scheduled task reports here after it runs, and this strip turns green hour by hour. It’s your proof the work happened.</span>'+
+   '<div class="su-body"><span><b>No agent has synced yet.</b> Each scheduled task reports here after it runs, and this strip turns green hour by hour. It’s your proof the work happened.</span><span class="optl">Workday Nudge: Optional: only runs when a time-tracking app like Timing is connected.</span>'+
    '<span style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">'+'<button type="button" class="sbtn solid'+(nextTab()==="sync"?" nextup":"")+'" data-wiz="sync"><span class="tag">Set up</span>Set up Syncs</button>'+'<button type="button" class="lnk" data-quiz>Not sure where to start? Take the quiz</button></span></div>';
   var pill=document.getElementById("syncPill");if(pill){pill.hidden=false;document.getElementById("syncPillDot").className="dot";document.getElementById("syncPillT").textContent="Not connected yet"}});
 
@@ -2306,6 +2391,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest)retur
   var se=t.closest(SETUP_SEL);if(se){var a=setupAction(se);if(!a)return;e.preventDefault();
     if(M.S.demo&&M.view()==="sample"){var tab=M.tab;M.setView("setup");setTimeout(function(){if(M.tab!==tab)M.show(tab);act(a[0],a[1])},150);return}
     act(a[0],a[1]);return}
+  if(t.closest("[data-herohide]")){ST.heroHidden=true;save();var hx=document.getElementById("heroSetup");if(hx)hx.remove();return}
   if(t.closest("[data-finish]")){ST.finished=true;save();window.scrollTo(0,0);M.toast("Setup guides hidden. Bring them back from Start here.");return}
   if(t.closest("[data-unfinish]")){delete ST.finished;save();M.toast("Setup guides are back");return}
   if(t.closest("[data-hideprog]")){hideProg=true;set("mhq.hideprog","1");M.render();M.toast("Hidden. The Set up my board button brings it back.");return}
