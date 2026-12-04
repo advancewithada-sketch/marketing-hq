@@ -247,11 +247,8 @@ footer.foot{border-top:1px solid var(--line);margin-top:28px;padding:16px 0 28px
     <span class="tabsep" aria-hidden="true">Outreach</span>
     <button type="button" role="tab" data-tab="sch" aria-selected="false">Outreach tracker</button>
     <button type="button" role="tab" data-tab="dms" aria-selected="false">Social media outreach</button>
-    <button type="button" role="tab" data-tab="pod" aria-selected="false">Podcast bank</button>
-    <button type="button" role="tab" data-tab="ag" aria-selected="false">Businesses bank</button>
     <button type="button" role="tab" data-tab="net" aria-selected="false">Networking calendar</button>
     <button type="button" role="tab" data-tab="job" aria-selected="false">Jobs tracker</button>
-    <button type="button" role="tab" data-tab="ugc" aria-selected="false">UGC</button>
     <span class="tabsep" aria-hidden="true">System</span>
     <button type="button" role="tab" data-tab="sync" aria-selected="false">Syncs</button>
   </nav>
@@ -1770,8 +1767,8 @@ M.SAMPLE=function(){var S=baseSample?baseSample():{settings:{}},st=S.settings,no
   var TIMES={sheet:["0123456",["07:30","19:30"]],picks:["0123456",["22:00"]],hooks:["0",["09:00"]],board:["0123456",["06:50","21:50"]],trends:["0123456",hourly],weekly:["0",["18:00"]],dms:["0123456",["06:35","11:35","16:35","21:35"]],outlines:["12345",["07:00"]],podcasts:["12345",["07:10"]],events:["1",["08:00"]],jobs:["0123456",["08:30"]],nudge:["12345",["13:00","17:00"]],outreach:["0123456",["07:45"]]};
   var T=(st.sync_schedule&&st.sync_schedule.tasks)||[];
   T.forEach(function(t){var x=TIMES[t.job];if(x){t.days=x[0];t.times=x[1]}});
-  T.push({name:"Daily prospect list",when:"weekdays, 5am",tabs:["ag","pod"],job:"prospects",days:"12345",times:["05:00"],does:"Finds new businesses and podcasts with a published way to reach them and adds them to the banks"},
-    {name:"Automation health check",when:"every morning",tab:"sync",job:"health",days:"0123456",times:["06:00"],does:"Reads each job's run history and notes what failed and how to fix it"});
+  T=T.filter(function(t){return ["dms","outlines","podcasts","stories","prospects"].indexOf(t.job)<0});
+  T.push({name:"Automation health check",when:"every morning",tab:"sync",job:"health",days:"0123456",times:["06:00"],does:"Reads each job's run history and notes what failed and how to fix it"});
   st.sync_schedule={tasks:T};
   var OK={sheet:"2 new, 1 updated",picks:"Scores refreshed",hooks:"Trending on Google refreshed: 5 searches, 2 rising",board:"2 videos moved to Scheduled",trends:"2 new ideas from posts you shared",weekly:"Weekly log written",dms:"Wrote 4 DM scripts for people due today",outlines:"1 business outline added",podcasts:"1 podcast outline and 2 shows added",events:"3 new events",jobs:"1 new role",outreach:"Today's read written",prospects:"Added 40 businesses and 10 podcasts",stories:"Next week's plan written",health:"Checked 16 automations"};
   var feed={},n=0,baseFeed=S.sync_feed||{},hash=function(i){return ((i*2654435761)>>>0)%100};
@@ -2025,7 +2022,7 @@ var INDUSTRIES=[
  ["podcast","Podcasters","M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4"],
  ["education","Course creators","M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"]];
 var IND_TABS={agency:["cal","sch","drf","ag"],coach:["cal","story","pod","dms"],contractor:["cal","cmt","ag","net"],creator:["cal","sym","story","ugc"],services:["cal","drf","net","pod"],
-  wellness:["cal","cmt","story"],realestate:["cal","story","net","dms"],ecommerce:["cal","cmt","story","ugc"],nonprofit:["cal","cmt","net","story"],podcast:["cal","pod","sym"],education:["cal","sym","story","cmt"]};Object.keys(IND_TABS).forEach(function(k){IND_TABS[k]=[].concat(IND_TABS[k]).filter(function(t){return ["drf","story"].indexOf(t)<0})});
+  wellness:["cal","cmt","story"],realestate:["cal","story","net","dms"],ecommerce:["cal","cmt","story","ugc"],nonprofit:["cal","cmt","net","story"],podcast:["cal","pod","sym"],education:["cal","sym","story","cmt"]};Object.keys(IND_TABS).forEach(function(k){IND_TABS[k]=[].concat(IND_TABS[k]).filter(function(t){return ["drf","story","pod","ag","ugc"].indexOf(t)<0})});
 function indName(k){var x=INDUSTRIES.filter(function(i){return i[0]===k})[0];return x?x[1]:""}
 function industry(){var q=quizAns();return (q&&q.industry)||get("mhq.industry")||""}
 function indLine(){if(typeof obA==="function"&&ST&&obA(1).biz)return s1Line();return indLine0()}
@@ -2127,7 +2124,7 @@ var AUTO_CAL=agentPrompt("checks what I actually posted on [Instagram, YouTube, 
 var STAGES={cal:["custom","fill","auto"],tasks:["fill"],ideas:["custom","fill","auto"],sym:["custom","fill","auto"],story:["custom","fill","auto"],cmt:["custom","fill","auto"],
   sch:["custom","fill","auto"],drf:["custom","fill","auto"],dms:["custom","fill","auto"],pod:["custom","fill","auto"],ag:["custom","fill","auto"],net:["custom","fill","auto"],
   job:["custom","fill","auto"],ugc:["custom","fill"],sync:["auto"]};
-var NOAI=["drf","story"];delete STAGES.drf;delete STAGES.story;
+var NOAI=["drf","story","pod","ag","ugc"];NOAI.forEach(function(t){delete STAGES[t]});
 var ORDER=["cal","tasks","sym","story","ideas","cmt","sch","drf","dms","pod","ag","net","job","ugc","sync"];ORDER=ORDER.filter(function(t){return NOAI.indexOf(t)<0});
 var STAGE={custom:{t:"Make it yours",ben:"A short quiz that shapes this section around you: your brands, your platforms, your week. Not ours."},
   fill:{t:"Fill it",ben:"Your real work in it from day one, so it's useful today, not someday."},
@@ -2295,13 +2292,13 @@ M.startCard=function(tab){var sec=document.getElementById("ox-"+tab);if(!sec)ret
 var Q=[
  {k:"names",t:"First, what do you want to call your board?",h:"It goes at the top of the page. Your business name works, or anything you like. You can leave it as The Optimized Marketing HQ.",type:"names"},
  {k:"industry",t:"What kind of business is this for?",h:"Pick the closest. Your plan and every prompt will fit it.",multi:1,o:INDUSTRIES.map(function(x){return [x[0],x[1]]}).concat([["other","Something else"]])},
- {k:"goals",t:"What should The Optimized Marketing HQ help with first?",h:"Pick up to three.",multi:3,o:[["content","Post content consistently"],["clients","Get clients through outreach"],["comments","Answer comments faster"],["podcasts","Get booked on podcasts"],["events","Show up at the right events"],["jobs","Find part-time or fractional roles"],["ugc","Brand deals (UGC)"]]},
+ {k:"goals",t:"What should The Optimized Marketing HQ help with first?",h:"Pick up to three.",multi:3,o:[["content","Post content consistently"],["clients","Get clients through outreach"],["comments","Answer comments faster"],["events","Show up at the right events"],["jobs","Find part-time or fractional roles"]]},
  {k:"platforms",t:"Where do you post?",h:"Pick all that apply.",multi:99,o:[["Instagram","Instagram"],["TikTok","TikTok"],["YouTube","YouTube"],["LinkedIn","LinkedIn"],["Facebook","Facebook"],["Pinterest","Pinterest"],["Threads","Threads"],["X","X"],["Substack","Substack"],["Blog","A blog on my website"]]},
  {k:"email",t:"Where does your email list live?",h:"Pick one.",multi:1,o:[["ActiveCampaign","ActiveCampaign"],["Mailchimp","Mailchimp"],["Kit","Kit"],["Flodesk","Flodesk"],["MailerLite","MailerLite"],["Beehiiv","Beehiiv"],["Substack","Substack"],["none","No list yet"]]},
  {k:"tools",t:"Where do your ideas and to-dos live right now?",h:"Pick all that apply. The Optimized Marketing HQ can sit on top of them.",multi:99,o:[["Google Sheets or Docs","Google Sheets or Docs"],["Notion","Notion"],["Asana","Asana"],["ClickUp","ClickUp"],["Trello","Trello"],["Monday","Monday"],["Slack","Slack"],["Notes app","A notes app"],["Paper","Paper"]]},
  {k:"time",t:"How much time can you give marketing each week?",h:"Be honest: the plan fits the time.",multi:1,o:[["lt2","Under 2 hours"],["2to5","2 to 5 hours"],["5to10","5 to 10 hours"],["10plus","More than 10 hours"]]}
 ];
-var GOALTABS={content:["cal","sym","story"],clients:["sch","drf","dms"],comments:["cmt"],podcasts:["pod"],events:["net"],jobs:["job"],ugc:["ugc"]};Object.keys(GOALTABS).forEach(function(k){GOALTABS[k]=[].concat(GOALTABS[k]).filter(function(t){return ["drf","story"].indexOf(t)<0})});
+var GOALTABS={content:["cal","sym","story"],clients:["sch","drf","dms"],comments:["cmt"],podcasts:["pod"],events:["net"],jobs:["job"],ugc:["ugc"]};Object.keys(GOALTABS).forEach(function(k){GOALTABS[k]=[].concat(GOALTABS[k]).filter(function(t){return ["drf","story","pod","ag","ugc"].indexOf(t)<0})});
 var BROWSER={Instagram:"Instagram (and Facebook): Claude reads them through Meta Business Suite in its browser, signed in as you",TikTok:"TikTok: Claude reads TikTok Studio in its browser, signed in as you",YouTube:"YouTube: Claude reads YouTube Studio in its browser, signed in as you",LinkedIn:"LinkedIn: Claude reads it in its browser, signed in as you",Facebook:"Facebook: through Meta Business Suite in Claude's browser",Pinterest:"Pinterest: in Claude's browser, signed in as you",Threads:"Threads: in Claude's browser, signed in as you",X:"X: in Claude's browser, signed in as you",Substack:"Substack: Claude reads your posts from your Substack's public feed",Blog:"Your blog: Claude reads your site's RSS feed (most sites have one at /feed or /rss)"};
 function buildPlan(a){var plan=[];(a.goals||[]).forEach(function(g){(GOALTABS[g]||[]).forEach(function(t){if(plan.indexOf(t)<0)plan.push(t)})});
   (IND_TABS[a.industry]||[]).forEach(function(t){if(plan.indexOf(t)<0)plan.push(t)});
@@ -2446,9 +2443,9 @@ function myTZ(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"Am
 var OWNS=["Everything","Planning","Filming","Editing","Captions","Posting","Comments","Outreach","Emails","Podcast pitching","Events"];
 var COLORS=["Blue","Yellow","Green","Pink","Purple","Orange","Teal","Red"];
 var GOALS=[["content","Post content consistently","Calendar, Tasks, Idea Symposium"],["trends","Never run out of ideas","Trend ideas, Idea Symposium"],["comments","Answer comments and keyword DMs faster","Comments"],
- ["clients","Get clients through outreach","Outreach tracker, Social media outreach, Businesses bank"],["podcasts","Get booked on podcasts","Podcast bank"],["events","Show up at the right events","Networking calendar"],
- ["jobs","Find part-time or fractional roles","Jobs tracker"],["ugc","Land brand deals (UGC)","UGC"]];
-var GOALTABS2={content:["cal","tasks","sym","story"],trends:["ideas","sym"],comments:["cmt"],clients:["sch","drf","dms","ag"],podcasts:["pod"],events:["net"],jobs:["job"],ugc:["ugc"]};Object.keys(GOALTABS2).forEach(function(k){GOALTABS2[k]=[].concat(GOALTABS2[k]).filter(function(t){return ["drf","story"].indexOf(t)<0})});
+ ["clients","Get clients through outreach","Outreach tracker, Social media outreach"],["events","Show up at the right events","Networking calendar"],
+ ["jobs","Find part-time or fractional roles","Jobs tracker"]];
+var GOALTABS2={content:["cal","tasks","sym","story"],trends:["ideas","sym"],comments:["cmt"],clients:["sch","drf","dms","ag"],podcasts:["pod"],events:["net"],jobs:["job"],ugc:["ugc"]};Object.keys(GOALTABS2).forEach(function(k){GOALTABS2[k]=[].concat(GOALTABS2[k]).filter(function(t){return ["drf","story","pod","ag","ugc"].indexOf(t)<0})});
 function brandNames(){var a=obA(1);if(a.brands==="2+")return listOf(a.brandlist).map(function(r){return (r.name||"").trim()}).filter(Boolean);return [(a.biz||"").trim()||"My business"]}
 function teamNames(){return listOf(obA(1).team).map(function(r){return (r.name||"").trim()}).filter(Boolean)}
 function S1(){return [
@@ -2524,7 +2521,7 @@ var SECS=[["cal","Calendar","Every piece you publish, by day, with its steps and
  ["sym","Idea Symposium","A bank for your own ideas, scored, with weekly picks, lanes and the video calendar"],["story","Stories","A seven-day Stories plan with frames, stickers and links"],["cmt","Comments","Every comment that needs a reply, across platforms"],
  ["sch","Outreach tracker","Weekly outreach goals and daily follows, comments and DMs"],["drf","Outreach email drafts","Pitch and follow-up emails written for you to send"],["dms","Social media outreach","People you're warming up, from first follow to client"],
  ["pod","Podcast bank","Shows to pitch, with odds and pitch status"],["ag","Businesses bank","Businesses to pitch, grouped by niche"],["net","Networking calendar","Events worth going to, checked against your rules"],
- ["job","Jobs tracker","Part-time and fractional roles, with a fit check"],["ugc","UGC","Spec videos, brand pipeline, deals and your rates"]];SECS=SECS.filter(function(x){return ["drf","story"].indexOf(x[0])<0});
+ ["job","Jobs tracker","Part-time and fractional roles, with a fit check"],["ugc","UGC","Spec videos, brand pipeline, deals and your rates"]];SECS=SECS.filter(function(x){return ["drf","story","pod","ag","ugc"].indexOf(x[0])<0});
 var CTYPES=["Education carousel","Case study carousel","News carousel","Trend static","Graph static","Trend reel","Education video","Storytelling video","LinkedIn post","Blog post","Blog excerpt","Newsletter","Live session"];
 var CPLATS=["Instagram","LinkedIn","Instagram + TikTok","YouTube","Blog","Newsletter","Live"];
 var DAYS7=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
@@ -2637,7 +2634,7 @@ var AUTOS=[
  {job:"jobs",name:"Job scan",tabs:["job"],does:"Finds new roles and checks the fit",days:"Every day",times:"08:30"},
  {job:"weekly",name:"Weekly log",tabs:["pb"],does:"Writes the week's summary: hours, pieces planned and done",days:"Sundays",times:"18:00"},
  {job:"nudge",name:"Workday Nudge",tabs:["sync"],does:"Optional: only runs when a time-tracking app like Timing is connected",days:"Weekdays",times:"13:00, 17:00"},
- {job:"health",name:"Automation health check",tabs:["sync"],does:"Checks every automation's runs and writes what failed and how to fix it",days:"Every day",times:"06:00"}];AUTOS=AUTOS.filter(function(x){return ["outlines","dms","podcasts","stories"].indexOf(x.job)<0});
+ {job:"health",name:"Automation health check",tabs:["sync"],does:"Checks every automation's runs and writes what failed and how to fix it",days:"Every day",times:"06:00"}];AUTOS=AUTOS.filter(function(x){return ["outlines","dms","podcasts","stories","prospects"].indexOf(x.job)<0});
 var DAYOPTS=["Every day","Weekdays","Mondays","Tuesdays","Wednesdays","Thursdays","Fridays","Saturdays","Sundays"];
 function autoRec(){var s3=obA(3),L=[];AUTOS.forEach(function(x){if(x.job==="health"||x.job==="weekly")L.push(x.job);else if(x.job==="nudge"){if(obA(2).timing==="yes")L.push(x.job)}else if(x.tabs.some(function(t){return on(s3,t)}))L.push(x.job)});return L}
 function autoBy(j){return AUTOS.filter(function(x){return x.job===j})[0]}
