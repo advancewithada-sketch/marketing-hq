@@ -1908,6 +1908,33 @@ span.sitem{cursor:default}
 .pb-spark{transform-box:fill-box;transform-origin:center;animation:pbspark 3s ease-in-out infinite}
 @keyframes pbspark{0%,70%,100%{opacity:0;transform:scale(.4)}80%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.mascot .m-oct,.mascot .oct,.pb-spark{animation:none}.pb-glint{display:none}}
+.obstep{display:grid;gap:12px;margin:14px 0 10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:14px 16px}
+.obsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.obsteps{grid-template-columns:1fr 1fr}}@media (max-width:520px){.obsteps{grid-template-columns:1fr}}
+.obs button{width:100%;height:100%;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:4px 10px;align-items:start;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;transition:border-color .15s,transform .12s ease-out}
+.obs button:hover{border-color:var(--accent)}.obs button:active{transform:scale(.98)}
+.obn{grid-row:1 / span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;border:2px solid var(--ink);background:var(--panel)}
+.obt{display:grid;gap:2px;min-width:0}.obt b{font-size:14px}.obt small{color:var(--muted);font-size:12px;line-height:1.4}
+.obst{grid-column:2;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.obs.next button{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.obs.next .obn{background:var(--accent);border-color:var(--accent);color:#fff}.obs.next .obst{color:var(--accent)}
+.obs.done .obn{background:var(--ok);border-color:var(--ok);color:#fff}.obs.done .obst{color:var(--ok)}
+.obfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.obstep.compact{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 14px}.obk{font-weight:700;font-size:13px}
+.obgo{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:6px 14px 6px 6px;cursor:pointer}.obgo .obn{width:24px;height:24px;font-size:13px;border:0;background:#fff;color:var(--accent);grid-row:auto}
+.obnum{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;margin-right:8px;vertical-align:2px}
+.obq .qt{font-size:17px;line-height:1.35}
+.qopts{display:flex;flex-wrap:wrap;gap:8px}.qopts.detailed{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.qopt{display:grid;gap:2px;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer}
+.qopt b{font-size:14px;font-weight:600}.qopt span{font-size:12px;color:var(--muted);line-height:1.4}
+.qopt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}.qopt[aria-pressed="true"] b::before{content:"\2713  ";color:var(--accent)}
+.qrows{display:grid;gap:8px}.qrow{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.qcell{display:grid;gap:3px;flex:1 1 140px;min-width:0;font-size:11.5px;font-weight:600;color:var(--muted)}
+.qcell input,.qcell select{font:inherit;font-size:14px;font-weight:400;color:var(--ink);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);min-width:0}
+.qcell input.ro{border-color:transparent;background:transparent;font-weight:600;padding-left:0}
+textarea.qtext{font:inherit;resize:vertical;min-height:84px}
+.qwhy{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted);border-left:3px solid var(--accent);padding:2px 0 2px 10px}
+.obsum summary{cursor:pointer;font-weight:600}.obsum ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:13px}.obsum li span{color:var(--muted)}
+.obpre{white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.55 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;max-height:34vh;overflow:auto}
 .hero-mini{display:grid;gap:10px;margin:14px 0 8px;max-width:760px}
 .hm-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-left:30px}
 .hm-pick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
@@ -2002,7 +2029,8 @@ var IND_TABS={agency:["cal","sch","drf","ag"],coach:["cal","story","pod","dms"],
   wellness:["cal","cmt","story"],realestate:["cal","story","net","dms"],ecommerce:["cal","cmt","story","ugc"],nonprofit:["cal","cmt","net","story"],podcast:["cal","pod","sym"],education:["cal","sym","story","cmt"]};
 function indName(k){var x=INDUSTRIES.filter(function(i){return i[0]===k})[0];return x?x[1]:""}
 function industry(){var q=quizAns();return (q&&q.industry)||get("mhq.industry")||""}
-function indLine(){var k=industry();return k?"My business: "+indName(k).toLowerCase()+" (a small team).\n\n":""}
+function indLine(){if(typeof obA==="function"&&ST&&obA(1).biz)return s1Line();return indLine0()}
+function indLine0(){var k=industry();return k?"My business: "+indName(k).toLowerCase()+" (a small team).\n\n":""}
 function icon(d){return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'}
 function industriesHTML(){var cur=industry();
   return '<section class="inds" aria-label="Industries"><h3>What kind of business is this for?</h3><div class="ind-row">'+
@@ -2116,7 +2144,7 @@ function isEmpty(tab){var s=SETUP[tab];if(!s)return false;s.cols.forEach(functio
 M.notSetUp=isEmpty;
 function sampleView(){return M.S.demo&&M.view()==="sample"}
 function quizAns(){try{return JSON.parse(get("mhq.quiz")||"null")}catch(e){return null}}
-function done(key){var m=merged();if(key==="connect")return !!quizAns()||!!m.connect;
+function done(key){var m=merged();if(key==="connect")return obDone(2)||!!m.connect;
   if(key==="links")return !!m.links||(!sampleView()&&!!(((M.docv("settings/links")||{}).links||[]).length));
   var p=key.split("."),tab=p[0],st=p[1];if(m[key])return true;
   if(sampleView())return false;
@@ -2322,6 +2350,345 @@ M.openQuiz=openQuiz;
 
 /* names and mascot */
 
+/* ================= Onboarding: four numbered steps, one place, detailed quizzes ================= */
+/* Question types: one | many | text | area | rows | time.
+   Options are [value, label, detail]. Questions can have h (help), why (why we ask), when(a) (show only if), optional, max, def(a) (default). */
+function OB(){if(!ST.ob||typeof ST.ob!=="object")ST.ob={};return ST.ob}
+function obA(n){var o=OB();if(!o["s"+n]||typeof o["s"+n]!=="object")o["s"+n]={};return o["s"+n]}
+function obDone(n){return !!merged()["s"+n+"done"]}
+function obNext(){for(var n=1;n<=4;n++)if(!obDone(n))return n;return 0}
+function obAll(){return obNext()===0}
+function listOf(v){return Array.isArray(v)?v:(v?[v]:[])}
+function optLabel(q,v){var o=(q.o||[]).filter(function(x){return x[0]===v})[0];return o?o[1]:v}
+function ansText(q,a){var v=a[q.k];
+  if(q.type==="rows")return listOf(v).filter(function(r){return q.f.some(function(f){return (r[f.k]||"").trim()})}).map(function(r){return q.f.map(function(f){return (r[f.k]||"").trim()?f.l+": "+r[f.k].trim():""}).filter(Boolean).join(", ")}).join(" | ")||"(none)";
+  if(q.type==="one")return v==="other"?(a[q.k+"_other"]||"Something else"):(v?optLabel(q,v):"(skipped)");
+  if(q.type==="many")return listOf(v).map(function(x){return x==="other"?(a[q.k+"_other"]||"Something else"):optLabel(q,x)}).join(", ")||"(none)";
+  return (v||"").toString().trim()||"(skipped)"}
+function shown(def,a){return def.filter(function(q){return !q.when||q.when(a)})}
+function answersBlock(def,a){return shown(def,a).filter(function(q){return !q.noPrompt}).map(function(q){return "- "+(q.p||q.t)+" "+ansText(q,a)}).join("\n")}
+
+function qField(q,a){var v=a[q.k];
+  if(q.type==="text")return '<input class="qtext" type="text" data-qf value="'+esc(v||(q.def?q.def(a):"")||"")+'" placeholder="'+esc(q.ph||"Type here")+'">';
+  if(q.type==="time")return '<input class="qtext" type="time" data-qf value="'+esc(v||q.dv||"09:00")+'" style="max-width:180px">';
+  if(q.type==="area")return '<textarea class="qtext" data-qf rows="4" placeholder="'+esc(q.ph||"Type here")+'">'+esc(v||"")+"</textarea>";
+  if(q.type==="rows"){var R=listOf(v);if(!R.length){R=(q.def?q.def(a):null)||[{}];a[q.k]=R}
+    return '<div class="qrows">'+R.map(function(r,i){return '<div class="qrow">'+q.f.map(function(f){return '<label class="qcell"><span>'+esc(f.l)+'</span>'+(f.ro?'<input type="text" value="'+esc(r[f.k]||"")+'" readonly tabindex="-1" class="ro">':(f.o||f.dyn)?'<select data-rk="'+f.k+'" data-ri="'+i+'"><option value="">Pick</option>'+(f.dyn?listOf(a[f.dyn]):f.o).map(function(x){return '<option'+(r[f.k]===x?" selected":"")+">"+esc(x)+"</option>"}).join("")+"</select>":'<input type="'+(f.t||"text")+'" data-rk="'+f.k+'" data-ri="'+i+'" value="'+esc(r[f.k]||"")+'" placeholder="'+esc(f.ph||"")+'">')+"</label>"}).join("")+
+      (R.length>1&&!q.fixed?'<button type="button" class="iconbtn" data-rrm="'+i+'" aria-label="Remove row">&times;</button>':"")+"</div>"}).join("")+
+      (q.fixed?"":'<button type="button" class="btn" data-radd>+ '+esc(q.add||"Add another")+"</button>")+"</div>"}
+  var sel=listOf(v);
+  var oth=(q.o||[]).some(function(o){return o[0]==="other"})&&sel.indexOf("other")>=0;
+  return '<div class="qopts'+(q.o.some(function(o){return o[2]})?" detailed":"")+'" role="group">'+q.o.map(function(o){var on=sel.indexOf(o[0])>=0;
+     return '<button type="button" class="qopt" data-qv="'+esc(o[0])+'" aria-pressed="'+on+'"><b>'+esc(o[1])+"</b>"+(o[2]?"<span>"+esc(o[2])+"</span>":"")+"</button>"}).join("")+"</div>"+
+   (oth?'<input class="qtext" type="text" data-qother value="'+esc(a[q.k+"_other"]||"")+'" placeholder="Tell me what it is">':"")}
+
+/* runQuiz: one question per screen, then a summary with the prompt (if any) and a "mark done" button. */
+function runQuiz(cfg){var a=cfg.a,i=cfg.startAt||0;
+  function Q(){return shown(cfg.def(a),a).map(function(q){if(q.dyn&&q.type!=="rows")q.o=q.dyn(a);if(a[q.k]==null&&q.def&&q.type!=="rows"&&q.type!=="text"){var d=q.def(a);if(d!=null&&d!=="")a[q.k]=d}return q})}
+  function head(sub){if(cfg.label)sub=sub.replace("Step "+cfg.n+" of 4",cfg.label);return '<div class="mhead"><h3 id="mTitle">'+(cfg.label?"":'<span class="obnum">'+cfg.n+'</span>')+esc(cfg.title)+'</h3><button class="iconbtn" data-close type="button" aria-label="Close">&times;</button></div>'+(sub?'<span class="wizk">'+esc(sub)+"</span>":"")}
+  function body(){var L=Q();
+    if(i>=L.length){var P=cfg.prompt?cfg.prompt(a):"";
+      return '<div class="quiz obq" style="display:grid;gap:12px">'+head("Step "+cfg.n+" of 4 · review")+'<div class="qprog"><i style="width:100%"></i></div>'+
+       (cfg.endNote?'<p class="small" style="margin:0">'+cfg.endNote(a)+"</p>":"")+
+       '<details class="obsum"><summary>Your answers ('+L.length+')</summary><ol>'+L.map(function(q,j){return '<li><button type="button" class="lnk" data-qjump="'+j+'">'+esc(q.t)+"</button><br><span>"+esc(ansText(q,a))+"</span></li>"}).join("")+"</ol></details>"+
+       (P?'<div><b>Paste this into Claude</b><p class="small muted" style="margin:2px 0 6px">It does exactly what your answers say and shows you every change before making it.</p><pre class="obpre" id="obPrompt"></pre></div>':"")+
+       '<div class="qnav"><button type="button" class="btn" data-qback>Back</button><span style="display:flex;gap:8px;flex-wrap:wrap">'+(P?'<button type="button" class="btn" data-qcp>Copy prompt</button>':"")+
+       '<button type="button" class="btn primary" data-qfin>'+esc(cfg.finLabel||"Mark step "+cfg.n+" done")+"</button></span></div></div>"}
+    var q=L[i];
+    return '<div class="quiz obq" style="display:grid;gap:12px">'+head("Step "+cfg.n+" of 4 · question "+(i+1)+" of "+L.length+(q.sec?" · "+q.sec:""))+
+     '<div class="qprog"><i style="width:'+Math.round((i+1)/(L.length+1)*100)+'%"></i></div>'+
+     '<div><b class="qt">'+esc(q.t)+"</b>"+(q.h?'<p class="small muted" style="margin:4px 0 0">'+esc(q.h)+"</p>":"")+"</div>"+qField(q,a)+
+     (q.why?'<p class="qwhy"><b>Why this matters:</b> '+esc(q.why)+"</p>":"")+
+     '<div class="qnav"><button type="button" class="btn" data-qback'+(i?"":" disabled")+'>Back</button><span style="display:flex;gap:8px">'+(q.optional?'<button type="button" class="btn" data-qskip>Skip</button>':"")+'<button type="button" class="btn primary" data-qnx>'+(i===L.length-1?"Review":"Next")+"</button></span></div></div>"}
+  function read(){var L=Q(),q=L[i];if(!q)return;var m=document.getElementById("modal");
+    var f=m.querySelector("[data-qf]");if(f)a[q.k]=f.value.trim();
+    var ot=m.querySelector("[data-qother]");if(ot)a[q.k+"_other"]=ot.value.trim();
+    m.querySelectorAll("[data-rk]").forEach(function(x){var R=listOf(a[q.k]);var r=R[+x.dataset.ri];if(r)r[x.dataset.rk]=x.value.trim()})}
+  function valid(){var q=Q()[i];if(!q||q.optional)return true;var v=a[q.k];
+    if(q.type==="rows")return listOf(v).some(function(r){return q.f.some(function(f){return (r[f.k]||"").trim()})});
+    if(Array.isArray(v))return v.length>0;return !!(v&&String(v).trim())}
+  function save1(){if(cfg.merge)cfg.merge(a);else OB()["s"+cfg.n]=a;ST.ob=OB();set("mhq.setup",JSON.stringify(ST));if(cfg.onSave)cfg.onSave(a)}
+  function show(){M.openModal(body(),function(m){var pre=m.querySelector("#obPrompt");if(pre)pre.textContent=cfg.prompt(a);
+     var f=m.querySelector("[data-qf]");if(f&&f.tagName==="INPUT")f.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go()}});
+     m.onclick=click})}
+  function go(){read();if(!valid()){M.toast("Answer this one first, or skip it if it says you can");return}i++;save1();show()}
+  function click(e){var t=e.target;
+    if(t.closest("[data-close]")){read();save1();M.closeModal();M.render();return}
+    var o=t.closest("[data-qv]");if(o){read();var q=Q()[i],v=o.dataset.qv;
+      if(q.type==="one")a[q.k]=v;else{var L=listOf(a[q.k]).slice(),j=L.indexOf(v);if(j>=0)L.splice(j,1);else{if(q.max&&L.length>=q.max){M.toast("Pick up to "+q.max);return}L.push(v)}a[q.k]=L}
+      show();return}
+    if(t.closest("[data-radd]")){read();var q2=Q()[i];a[q2.k]=listOf(a[q2.k]).concat([{}]);show();return}
+    var rr=t.closest("[data-rrm]");if(rr){read();var q3=Q()[i],R=listOf(a[q3.k]).slice();R.splice(+rr.dataset.rrm,1);a[q3.k]=R;show();return}
+    if(t.closest("[data-qback]")){read();if(i>0)i--;show();return}
+    if(t.closest("[data-qskip]")){i++;save1();show();return}
+    if(t.closest("[data-qnx]")){go();return}
+    var jp=t.closest("[data-qjump]");if(jp){i=+jp.dataset.qjump;show();return}
+    if(t.closest("[data-qcp]")){M.copy(cfg.prompt(a));return}
+    if(t.closest("[data-qfin]")){save1();if(cfg.doneKey)ST[cfg.doneKey]=true;else ST["s"+cfg.n+"done"]=true;save();M.closeModal();M.toast(cfg.doneKey?"Saved":"Step "+cfg.n+" done");if(cfg.after)cfg.after(a);return}}
+  show()}
+
+/* ---------- Step 1: About your business ---------- */
+var TZS=["America/Toronto","America/New_York","America/Chicago","America/Denver","America/Phoenix","America/Los_Angeles","America/Vancouver","America/Halifax","Europe/London","Europe/Dublin","Europe/Paris","Europe/Berlin","Africa/Lagos","Africa/Johannesburg","Asia/Dubai","Asia/Kolkata","Asia/Singapore","Australia/Sydney"];
+function myTZ(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Toronto"}catch(e){return "America/Toronto"}}
+var OWNS=["Everything","Planning","Filming","Editing","Captions","Posting","Comments","Outreach","Emails","Podcast pitching","Events"];
+var COLORS=["Blue","Yellow","Green","Pink","Purple","Orange","Teal","Red"];
+var GOALS=[["content","Post content consistently","Calendar, Tasks, Idea Symposium, Stories"],["trends","Never run out of ideas","Trend ideas, Idea Symposium"],["comments","Answer comments and keyword DMs faster","Comments"],
+ ["clients","Get clients through outreach","Outreach tracker, Outreach email drafts, Social media outreach, Businesses bank"],["podcasts","Get booked on podcasts","Podcast bank"],["events","Show up at the right events","Networking calendar"],
+ ["jobs","Find part-time or fractional roles","Jobs tracker"],["ugc","Land brand deals (UGC)","UGC"]];
+var GOALTABS2={content:["cal","tasks","sym","story"],trends:["ideas","sym"],comments:["cmt"],clients:["sch","drf","dms","ag"],podcasts:["pod"],events:["net"],jobs:["job"],ugc:["ugc"]};
+function brandNames(){var a=obA(1);if(a.brands==="2+")return listOf(a.brandlist).map(function(r){return (r.name||"").trim()}).filter(Boolean);return [(a.biz||"").trim()||"My business"]}
+function teamNames(){return listOf(obA(1).team).map(function(r){return (r.name||"").trim()}).filter(Boolean)}
+function S1(){return [
+ {k:"biz",t:"What's your business called?",type:"text",ph:"Your business name",why:"It goes above the board name and into every prompt, so Claude always knows whose board it's working on."},
+ {k:"board",t:"What should the board itself be called?",h:"It shows at the top of the page and in the browser tab. Leave it blank to keep Marketing HQ.",type:"text",ph:"Marketing HQ",optional:true,noPrompt:true,why:"Your whole team opens this page, so a clear name tells them it's the right board."},
+ {k:"industry",t:"What kind of business is it?",h:"Pick the closest one.",type:"one",o:INDUSTRIES.map(function(x){return [x[0],x[1]]}).concat([["other","Something else"]]),def:function(){return get("mhq.industry")||""},
+  why:"The setup plan, the sections step 3 recommends and the wording of every prompt change with it."},
+ {k:"offers",t:"What do you sell?",h:"One row per offer. The price can be a range.",type:"rows",f:[{k:"name",l:"Offer",ph:"1:1 coaching"},{k:"price",l:"Price",ph:"$2,000 / 3 months"},{k:"link",l:"Link (optional)",ph:"https://",t:"url"}],add:"Add an offer",
+  why:"Outreach emails, DMs, Stories links and podcast pitches all point people to an offer. Claude uses exactly these and never makes one up."},
+ {k:"client",t:"Who is your ideal client?",h:"Who they are, what they're stuck on, and where they spend time online.",type:"area",ph:"Service-business owners doing 6 figures who are buried in admin and live on LinkedIn and Instagram.",
+  why:"Trend ideas, the Businesses bank and every outreach draft are filtered against this."},
+ {k:"brands",t:"Does this board cover one brand or several?",type:"one",o:[["1","One brand","Everything goes under one name"],["2+","Two or more brands or accounts","Each gets its own colour and filter"]]},
+ {k:"brandlist",t:"List each brand, who it's for, and its colour on the board.",when:function(a){return a.brands==="2+"},type:"rows",f:[{k:"name",l:"Brand",ph:"Brand name"},{k:"who",l:"Who it's for",ph:"Founders who..."},{k:"color",l:"Colour",o:COLORS}],add:"Add a brand",
+  def:function(){return [{},{}]},why:"The Calendar, Idea Symposium lanes and Stories all filter by brand, so nothing gets made or posted for the wrong account."},
+ {k:"team",t:"Who works on the marketing?",h:"Include yourself. Add anyone who films, edits, posts, answers comments or does outreach.",type:"rows",f:[{k:"name",l:"Name",ph:"First name"},{k:"role",l:"Role",ph:"Owner, VA, editor"},{k:"owns",l:"Owns",o:OWNS}],add:"Add a person",
+  def:function(){return [{role:"Owner",owns:"Everything"}]},why:"Every calendar piece and every step gets an owner from this list. People see their own work, and two people never do the same job."},
+ {k:"tz",t:"Which time zone does the business run on?",h:"Everyone's schedules and automations use this one, even if the team is spread out.",type:"one",o:TZS.map(function(z){return [z,z.replace(/_/g," ")]}),def:myTZ,
+  why:"Scheduled tasks run on this clock and Syncs judges \"late\" by it. One time zone for everyone keeps the board consistent."},
+ {k:"hours",t:"How many hours a week go into marketing, across the whole team?",type:"one",o:[["lt2","Under 2 hours","Start with 2 sections"],["2to5","2 to 5 hours","3 sections"],["5to10","5 to 10 hours","4 sections"],["10plus","More than 10 hours","Up to 6 sections"]],
+  why:"Step 3 only recommends as many sections as your time can actually keep up with."},
+ {k:"goals",t:"What should this board help with first?",h:"Pick up to three. Step 3 recommends sections from these.",type:"many",max:3,o:GOALS}]}
+function s1Line(){var a=obA(1);if(!a.biz)return indLine0();
+  var L=["Business: "+a.biz+(a.industry?" ("+(a.industry==="other"?(a.industry_other||"other"):indName(a.industry).toLowerCase())+")":"")];
+  if(a.brands==="2+")L.push("Brands: "+listOf(a.brandlist).filter(function(r){return r.name}).map(function(r){return r.name+(r.who?" (for "+r.who+")":"")+(r.color?", colour "+r.color.toLowerCase():"")}).join("; "));
+  var tm=listOf(a.team).filter(function(r){return r.name});if(tm.length)L.push("Team: "+tm.map(function(r){return r.name+(r.role?" ("+r.role+(r.owns?", owns "+r.owns.toLowerCase():"")+")":"")}).join("; "));
+  if(a.tz)L.push("Time zone for every schedule: "+a.tz);
+  return "About my business (use exactly this, don't add to it):\n- "+L.join("\n- ")+"\n\n"}
+function s1Save(a){if(a.industry&&a.industry!=="other")set("mhq.industry",a.industry);
+  set("mhq.names",JSON.stringify({board:(a.board||"").trim(),biz:(a.biz||"").trim()}));applyNames();legacySync()}
+function s1Prompt(a){return window.MHQ.strict("I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nSave my business profile into the dashboard's \"settings/profile\" document, exactly as written below. Every other setup prompt and scheduled task will read it, so it has to match word for word.\n\n"+answersBlock(S1(),a)+
+  "\n\nStore it as: business, industry, offers (list of name, price, link), ideal_client, brands (list of name, for, colour), team (list of name, role, owns), timezone, weekly_hours, goals. Use the brand colours and team names above everywhere the board shows a brand or an owner.")}
+
+/* ---------- Step 2: Connect your platforms ---------- */
+var PLATS=[["Instagram","Instagram"],["Facebook","Facebook"],["TikTok","TikTok"],["YouTube","YouTube"],["LinkedIn","LinkedIn"],["Pinterest","Pinterest"],["Threads","Threads"],["X","X"],["Substack","Substack"],["Blog","A blog on my website"]];
+var HOW={Instagram:"Meta Business Suite, open in Claude's browser and signed in as you",Facebook:"Meta Business Suite, open in Claude's browser",TikTok:"TikTok Studio, open in Claude's browser and signed in as you",YouTube:"YouTube Studio, open in Claude's browser and signed in as you",
+ LinkedIn:"LinkedIn, open in Claude's browser and signed in as you",Pinterest:"Pinterest, open in Claude's browser",Threads:"Threads, open in Claude's browser",X:"X, open in Claude's browser",Substack:"your Substack's public feed (yourname.substack.com/feed)",Blog:"your site's RSS feed (usually /feed or /rss)"};
+function S2(){var a1=obA(1);return [
+ {k:"platforms",t:"Which platforms does the business post on?",h:"Pick all that apply.",type:"many",o:PLATS,why:"Claude only checks the platforms you list here. Anything not listed is ignored, so the board never reports on an account you don't use."},
+ {k:"handles",t:"Add each account's handle or link.",h:"One row per account. If you run several brands, add each brand's account.",type:"rows",
+  f:[{k:"platform",l:"Platform",o:PLATS.map(function(p){return p[0]})},{k:"handle",l:"Handle or link",ph:"@yourhandle"}].concat(a1.brands==="2+"?[{k:"brand",l:"Brand",o:brandNames()}]:[]).concat([{k:"login",l:"Who can log in",o:["Me only","Me and my team"]}]),
+  def:function(a){return listOf(a.platforms).map(function(p){return {platform:p}})},add:"Add an account",
+  why:"Claude matches posts, comments and stats to these exact accounts. A wrong or missing handle is the most common reason a section stays empty."},
+ {k:"access",t:"How should Claude read your accounts?",type:"one",o:[["browser","Claude's built-in browser, signed in as me","Best for Instagram, TikTok, YouTube and LinkedIn stats and comments"],["connectors","Connectors only","Fewer platforms, but no browser sign-in"],["unsure","I'm not sure","Claude walks you through the best option per platform"]],
+  why:"Most platforms don't let an app read comments or stats. Claude's browser does it the way you would, signed in as you."},
+ {k:"email",t:"Where does your email list live?",type:"one",o:[["ActiveCampaign","ActiveCampaign"],["Mailchimp","Mailchimp"],["Kit","Kit"],["Flodesk","Flodesk"],["MailerLite","MailerLite"],["Beehiiv","Beehiiv"],["Substack","Substack"],["none","No list yet"],["other","Something else"]]},
+ {k:"listname",t:"What's the list or tag new subscribers go into?",h:"Exactly as it's written in your email tool.",type:"text",ph:"Newsletter",optional:true,when:function(a){return a.email&&a.email!=="none"},why:"Stories and outreach count sign-ups by this list, so the name has to match your email tool exactly."},
+ {k:"ideas",t:"Where do your ideas and to-dos live today?",h:"Pick all that apply.",type:"many",o:[["sheets","Google Sheets or Docs"],["notion","Notion"],["asana","Asana"],["clickup","ClickUp"],["trello","Trello"],["monday","Monday"],["notes","A notes app"],["paper","Paper"],["other","Something else"]],
+  why:"The Idea Symposium reads from your own sheet or tool and copies ideas in. Your original stays where it is."},
+ {k:"idealink",t:"Paste the link to your main idea sheet or board.",type:"text",ph:"https://",optional:true,when:function(a){return listOf(a.ideas).some(function(x){return ["sheets","notion","asana","clickup","trello","monday"].indexOf(x)>=0})},why:"Claude reads this exact file. Without a link it has to guess, and the rules say it can't."},
+ {k:"slack",t:"Should automation alerts go to Slack?",type:"one",o:[["yes","Yes, to a Slack channel"],["email","No, email me instead"],["none","No alerts, I'll check the board"]],why:"When an automation fails, you hear about it the same day instead of finding an empty section a week later."},
+ {k:"slackch",t:"Which Slack channel?",type:"text",ph:"#marketing-alerts",when:function(a){return a.slack==="yes"}},
+ {k:"gcal",t:"Should events go on a Google Calendar?",type:"one",o:[["yes","Yes, my Google Calendar"],["no","No"]],when:function(){return listOf(obA(1).goals).indexOf("events")>=0}},
+ {k:"timing",t:"Does anyone track their time with an app like Timing?",h:"Optional. It's only used by the Workday Nudge.",type:"one",o:[["yes","Yes"],["no","No"]],why:"The Workday Nudge only runs when a time-tracking app is connected. Without one it stays off."},
+ {k:"links",t:"Which tools do you open every day?",h:"They become one-click links at the top of the board. Add as many as you like.",type:"rows",f:[{k:"label",l:"Name",ph:"Client portal"},{k:"url",l:"Link",ph:"https://",t:"url"}],add:"Add a link",optional:true,
+  why:"The board becomes where the day starts, because everything else is one click away."}]}
+function s2Prompt(a){var H=listOf(a.handles).filter(function(r){return r.platform&&r.handle});
+  var C=H.map(function(r){return "- "+r.platform+" ("+r.handle+(r.brand?", "+r.brand:"")+"): "+(a.access==="connectors"?"connect it under Settings, then Connectors, if it's listed; if not, tell me":"read it through "+(HOW[r.platform]||"Claude's browser"))});
+  if(a.email&&a.email!=="none")C.push("- "+(a.email==="other"?a.email_other:a.email)+(a.listname?" (list or tag: "+a.listname+")":"")+": add it under Settings, then Connectors. If it isn't listed, connect it through Zapier.");
+  listOf(a.ideas).forEach(function(x){if(x==="notes"||x==="paper")return;C.push("- "+({sheets:"Google Drive",notion:"Notion",asana:"Asana",clickup:"ClickUp",trello:"Trello",monday:"Monday",other:a.ideas_other||"My idea tool"}[x])+": add it under Settings, then Connectors"+(a.idealink?". The sheet to read is "+a.idealink:""))});
+  if(a.slack==="yes")C.push("- Slack: add it under Settings, then Connectors. Alerts go to "+(a.slackch||"[channel]"));
+  if(a.gcal==="yes")C.push("- Google Calendar: add it under Settings, then Connectors");
+  if(a.timing==="yes")C.push("- Timing (time tracking): connect it so the Workday Nudge can run");
+  var L=listOf(a.links).filter(function(r){return r.label&&/^https?:\/\//.test(r.url||"")});
+  return window.MHQ.strict("I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+s1Line()+
+   "Connect these, one at a time, in this order. After each one, prove you can reach it by reading one real thing (for example the latest post's date or the newest subscriber's sign-up date, never the content) and tell me what you read. Then wait for me to say \"next\".\n\n"+C.join("\n")+
+   "\n\nWhen everything is connected, save the list into the dashboard's \"settings/connections\" document as: platform, handle, brand, how (browser or connector), checked (date). "+
+   (L.length?"\n\nAlso save my quick links into \"settings/links\" as {links:[{label, url}]}, exactly these and in this order:\n"+L.map(function(r){return "- "+r.label+": "+r.url}).join("\n"):"")+
+   "\n\nNever post, comment, send, follow or reply from any account. Read only. If a sign-in or a code is needed, stop and let me do it.")}
+function s2Save(a){var L=listOf(a.links).filter(function(r){return r.label&&/^https?:\/\//.test(r.url||"")});if(L.length){M.safe(M.W.set("settings/links",{links:L.map(function(r){return {label:r.label,url:r.url}})}));ST.links=true}legacySync()}
+
+/* ---------- Step 3: Shape your sections ---------- */
+var SECS=[["cal","Calendar","Every piece you publish, by day, with its steps and owner"],["tasks","Tasks","The next step on every piece, due today or overdue"],["ideas","Trend ideas","Posts you share become ideas you can film"],
+ ["sym","Idea Symposium","Your idea bank, weekly picks, lanes and the video calendar"],["story","Stories","A seven-day Stories plan with frames, stickers and links"],["cmt","Comments","Every comment that needs a reply, across platforms"],
+ ["sch","Outreach tracker","Weekly outreach goals and daily follows, comments and DMs"],["drf","Outreach email drafts","Pitch and follow-up emails written for you to send"],["dms","Social media outreach","People you're warming up, from first follow to client"],
+ ["pod","Podcast bank","Shows to pitch, with odds and pitch status"],["ag","Businesses bank","Businesses to pitch, grouped by niche"],["net","Networking calendar","Events worth going to, checked against your rules"],
+ ["job","Jobs tracker","Part-time and fractional roles, with a fit check"],["ugc","UGC","Spec videos, brand pipeline, deals and your rates"]];
+var CTYPES=["Education carousel","Case study carousel","News carousel","Trend static","Graph static","Trend reel","Education video","Storytelling video","LinkedIn post","Blog post","Blog excerpt","Newsletter","Live session"];
+var CPLATS=["Instagram","LinkedIn","Instagram + TikTok","YouTube","Blog","Newsletter","Live"];
+var DAYS7=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+var NICHES0=["Agencies","Coaches","Creative studios","Health and wellness","Professional services","Other"];
+function recSections(){var a=obA(1),L=[];listOf(a.goals).forEach(function(g){(GOALTABS2[g]||[]).forEach(function(t){if(L.indexOf(t)<0)L.push(t)})});
+  (IND_TABS[a.industry]||[]).forEach(function(t){if(L.indexOf(t)<0)L.push(t)});if(L.indexOf("cal")<0)L.unshift("cal");
+  var lim={lt2:2,"2to5":3,"5to10":4,"10plus":6}[a.hours]||4;L=L.filter(function(t){return t!=="tasks"&&t!=="sync"}).slice(0,lim);if(L.indexOf("cal")>=0)L.splice(1,0,"tasks");return L}
+function on(a,t){return listOf(a.sections).indexOf(t)>=0}
+function teamOpts(){var T=teamNames();return T.length?T.map(function(n){return [n,n]}):[["You","Me"],["Assistant","My assistant"]]}
+function S3(){return [
+ {k:"sections",t:"Which sections do you want to use?",h:"Your goals and hours from step 1 picked these. Change them freely. Every other tab stays hidden from the plan until you turn it on.",type:"many",o:SECS,def:recSections,
+  why:"Fewer sections you keep up with beat a full board nobody updates. You can add more later from each tab."},
+ /* Calendar */
+ {sec:"Calendar",k:"cal_types",t:"Which kinds of pieces do you make?",h:"Only these show in the Type list and filter.",type:"many",o:CTYPES.map(function(x){return [x,x]}),when:function(a){return on(a,"cal")},p:"Calendar content types (the Type list shows exactly these):",
+  why:"Each type comes with its own steps (outline, design, review, schedule), so the Tasks tab knows what's next."},
+ {sec:"Calendar",k:"cal_plats",t:"Which platform labels do you need?",type:"many",o:CPLATS.map(function(x){return [x,x]}),when:function(a){return on(a,"cal")},p:"Calendar platform labels (exactly these):"},
+ {sec:"Calendar",k:"cal_optional",t:"Which of those are “nice to have” instead of must-post?",h:"Nice-to-have pieces don't count against your Keeping up score.",type:"many",optional:true,when:function(a){return on(a,"cal")},
+  o:[],dyn:function(a){return listOf(a.cal_types).map(function(x){return [x,x]})},p:"Nice-to-have types (everything else is must-post):",why:"Keeping up % only counts must-post pieces, so this keeps the score honest."},
+ {sec:"Calendar",k:"cal_times",t:"What time does each type usually go out?",h:"Shown on every piece, in your time zone.",type:"rows",optional:true,when:function(a){return on(a,"cal")},f:[{k:"type",l:"Type",dyn:"cal_types"},{k:"time",l:"Time",t:"time"}],add:"Add a time",p:"Posting times (settings/post_times):"},
+ {sec:"Calendar",k:"cal_review",t:"Does a piece need approval before it's scheduled?",type:"one",when:function(a){return on(a,"cal")},o:[["all","Yes, every piece goes to review, then approval"],["video","Only videos and carousels"],["none","No, the owner schedules it"]],p:"Approval before scheduling:",
+  why:"This sets the review and approve steps on each type, so nothing gets scheduled before the right person has seen it."},
+ {sec:"Calendar",k:"cal_approver",t:"Who approves?",type:"one",when:function(a){return on(a,"cal")&&a.cal_review!=="none"},o:[],dyn:teamOpts,p:"Approver:"},
+ {sec:"Calendar",k:"cal_owner",t:"Who owns a new piece unless someone else is picked?",type:"one",when:function(a){return on(a,"cal")},o:[],dyn:teamOpts,p:"Default owner for new pieces:"},
+ {sec:"Calendar",k:"cal_week",t:"How many must-post pieces a week?",type:"one",when:function(a){return on(a,"cal")},o:[["1-2","1 or 2"],["3-4","3 or 4"],["5-7","5 to 7"],["8+","8 or more"]],p:"Must-post pieces per week:"},
+ /* Trend ideas */
+ {sec:"Trend ideas",k:"ideas_from",t:"Where do you share posts you'd like to copy the format of?",type:"one",when:function(a){return on(a,"ideas")},o:[["slack","A Slack channel"],["email","An email folder or label"],["igsaved","Instagram saved posts"],["notes","A notes app"]],p:"Trend posts come from:"},
+ {sec:"Trend ideas",k:"ideas_where",t:"Name it exactly: the channel, folder, label or collection.",type:"text",ph:"#saved-posts",when:function(a){return on(a,"ideas")},p:"Exact place to read:"},
+ {sec:"Trend ideas",k:"ideas_formats",t:"What can a trend become?",type:"many",when:function(a){return on(a,"ideas")},o:[["Trend reel","Trend reel"],["Trend static","Trend static"],["News carousel","News carousel"],["Education carousel","Education carousel"],["Education video","Education video"]],p:"Formats a trend idea can use (only these):"},
+ {sec:"Trend ideas",k:"ideas_avoid",t:"Anything it should never suggest?",h:"Topics, sounds, formats or brands.",type:"area",optional:true,when:function(a){return on(a,"ideas")},p:"Never suggest:"},
+ /* Idea Symposium */
+ {sec:"Idea Symposium",k:"sym_lanes",t:"What are your content lanes?",h:"3 to 5 themes you always come back to, with words that signal each one.",type:"rows",when:function(a){return on(a,"sym")},f:[{k:"name",l:"Lane",ph:"Systems"},{k:"words",l:"Signal words, comma between",ph:"process, checklist, SOP"}],def:function(){return [{},{},{}]},add:"Add a lane",p:"Lanes (settings/sym_lanes):",
+  why:"Every idea gets tagged to a lane, and the weekly picks balance across them, so you don't post about one thing all month."},
+ {sec:"Idea Symposium",k:"sym_in",t:"What do you always talk about?",h:"These are the Charter's “in” rules. Add trigger words for each.",type:"rows",when:function(a){return on(a,"sym")},f:[{k:"text",l:"Topic",ph:"How small teams run their week"},{k:"words",l:"Trigger words",ph:"team, week, handoff"}],add:"Add a topic",p:"Charter, in:"},
+ {sec:"Idea Symposium",k:"sym_out",t:"What do you never talk about?",type:"rows",optional:true,when:function(a){return on(a,"sym")},f:[{k:"text",l:"Topic",ph:"Hustle and grind talk"},{k:"words",l:"Trigger words",ph:"hustle, grind, 5am"}],add:"Add a topic",p:"Charter, out:",why:"Ideas that hit these words drop to the bottom of the bank and never get picked."},
+ {sec:"Idea Symposium",k:"sym_targets",t:"How many of each a week?",type:"rows",fixed:true,when:function(a){return on(a,"sym")},f:[{k:"story",l:"Story videos",t:"number"},{k:"product",l:"Product videos",t:"number"},{k:"carousel",l:"Carousels",t:"number"}],def:function(){return [{story:"4",product:"2",carousel:"1"}]},p:"Weekly targets:"},
+ {sec:"Idea Symposium",k:"sym_pickday",t:"When should the week's picks arrive?",type:"one",when:function(a){return on(a,"sym")},o:[["Sun","Sunday night"],["Mon","Monday morning"],["Fri","Friday afternoon"]],p:"Weekly picks arrive:"},
+ {sec:"Idea Symposium",k:"sym_cols",t:"What columns does your idea sheet have?",h:"In order, as written in the sheet. Like: Title, Summary, Angles, Category, Tags.",type:"text",optional:true,when:function(a){return on(a,"sym")},p:"Idea sheet columns (map them exactly):",why:"The sync copies rows in by column. If the columns don't match, ideas come in jumbled."},
+ {sec:"Idea Symposium",k:"sym_products",t:"Anything you've built that videos should point to?",h:"Templates, courses, tools. Optional.",type:"rows",optional:true,when:function(a){return on(a,"sym")},f:[{k:"name",l:"Name"},{k:"replaces",l:"What it replaces",ph:"Hiring a VA"},{k:"price",l:"Price"},{k:"link",l:"Link",t:"url"}],add:"Add one",p:"What I built (settings/sym_products):"},
+ /* Stories */
+ {sec:"Stories",k:"story_mix",t:"What should each day's Stories do?",h:"Nurture builds trust. Mailing list and Free call ask for something.",type:"rows",fixed:true,when:function(a){return on(a,"story")},
+  f:[{k:"day",l:"Day",ro:true},{k:"kind",l:"Job",o:["Nurture","Mailing list","Free call","No Stories"]}],def:function(){return DAYS7.map(function(d,i){return {day:d,kind:["Nurture","Nurture","Mailing list","Nurture","Free call","Mailing list","Nurture"][i]}})},p:"Stories week:",
+  why:"Two asks a week is plenty. The rest of the week earns them."},
+ {sec:"Stories",k:"story_links",t:"Which links go on your link stickers?",type:"rows",when:function(a){return on(a,"story")},f:[{k:"label",l:"Name",ph:"Free guide"},{k:"url",l:"Link",t:"url",ph:"https://"},{k:"note",l:"When to use it",ph:"Mailing list days"}],add:"Add a link",p:"Link stickers (settings/story_links):"},
+ {sec:"Stories",k:"story_brand",t:"Which brand's Stories is this plan for?",type:"one",when:function(a){return on(a,"story")&&obA(1).brands==="2+"},o:[],dyn:function(){return brandNames().map(function(b){return [b,b]})},p:"Stories brand:"},
+ /* Comments */
+ {sec:"Comments",k:"cmt_plats",t:"Which platforms' comments should it collect?",type:"many",when:function(a){return on(a,"cmt")},o:[],dyn:function(){var P=listOf(obA(2).platforms);return (P.length?P:["Instagram","TikTok","YouTube","LinkedIn","Facebook"]).map(function(p){return [p,p]})},p:"Collect comments from:"},
+ {sec:"Comments",k:"cmt_keys",t:"Do you run comment keywords (like “GUIDE”) that send a DM automatically?",h:"One row per keyword. Leave empty if none.",type:"rows",optional:true,when:function(a){return on(a,"cmt")},f:[{k:"keyword",l:"Keyword",ph:"GUIDE"},{k:"platforms",l:"Platforms",ph:"instagram, tiktok"},{k:"status",l:"Status",o:["published","draft"]}],add:"Add a keyword",p:"Keyword automations:",
+  why:"Comments that are just a keyword get marked as handled by the automation, so nobody replies twice."},
+ {sec:"Comments",k:"cmt_who",t:"Who replies to comments?",type:"one",when:function(a){return on(a,"cmt")},o:[],dyn:teamOpts,p:"Replies to comments:"},
+ {sec:"Comments",k:"cmt_skip",t:"Which comments can be ignored?",type:"many",optional:true,when:function(a){return on(a,"cmt")},o:[["emoji","Emoji only"],["spam","Spam and bots"],["tags","Just tagging a friend"],["own","My own replies"]],p:"Ignore:"},
+ /* Outreach tracker */
+ {sec:"Outreach tracker",k:"sch_goals",t:"Weekly outreach goals",h:"Leave a number at 0 for anything you don't do.",type:"rows",fixed:true,when:function(a){return on(a,"sch")},f:[{k:"businesses",l:"Businesses pitched",t:"number"},{k:"podcasts",l:"Podcasts pitched",t:"number"},{k:"dms",l:"DMs sent",t:"number"},{k:"events",l:"Events attended",t:"number"},{k:"roles",l:"Roles applied",t:"number"}],
+  def:function(){return [{businesses:"5",podcasts:"5",dms:"5",events:"1",roles:"0"}]},p:"Weekly goals (settings/outreach_goals):",why:"The weekly % and the pace line are measured against these exact numbers."},
+ {sec:"Outreach tracker",k:"sch_daily",t:"Daily targets on your busiest day",type:"rows",fixed:true,when:function(a){return on(a,"sch")},f:[{k:"t_follows",l:"Follows",t:"number"},{k:"t_comments",l:"Comments",t:"number"},{k:"t_dms",l:"DMs",t:"number"}],def:function(){return [{t_follows:"5",t_comments:"5",t_dms:"3"}]},p:"Daily targets (settings/outreach_schedule):"},
+ /* Outreach email drafts */
+ {sec:"Outreach email drafts",k:"drf_offer",t:"Which offer do the emails pitch?",type:"one",when:function(a){return on(a,"drf")},o:[],dyn:function(){var O=listOf(obA(1).offers).filter(function(r){return r.name}).map(function(r){return [r.name,r.name]});return O.length?O:[["main","My main offer"]]},p:"Emails pitch:"},
+ {sec:"Outreach email drafts",k:"drf_tone",t:"How should the emails sound?",type:"one",when:function(a){return on(a,"drf")},o:[["warm","Warm and casual"],["direct","Direct and brief"],["formal","Polished and formal"]],p:"Tone:"},
+ {sec:"Outreach email drafts",k:"drf_len",t:"How long?",type:"one",when:function(a){return on(a,"drf")},o:[["short","Under 100 words"],["mid","100 to 150 words"],["long","Up to 200 words"]],p:"Length:"},
+ {sec:"Outreach email drafts",k:"drf_fu",t:"Follow-ups?",type:"one",when:function(a){return on(a,"drf")},o:[["1","One follow-up, 5 days later"],["2","Two follow-ups, 5 and 12 days later"],["0","No follow-ups"]],p:"Follow-ups:"},
+ {sec:"Outreach email drafts",k:"drf_sig",t:"How do you sign off?",h:"Exactly as it should appear, with your name and any link.",type:"area",when:function(a){return on(a,"drf")},p:"Sign-off (use exactly):"},
+ {sec:"Outreach email drafts",k:"drf_never",t:"Anything the emails must never say or promise?",type:"area",optional:true,when:function(a){return on(a,"drf")},p:"Never say:"},
+ /* Social media outreach */
+ {sec:"Social media outreach",k:"dms_plats",t:"Where do you warm people up?",type:"many",when:function(a){return on(a,"dms")},o:[["LinkedIn","LinkedIn"],["Instagram","Instagram"]],p:"Platforms:"},
+ {sec:"Social media outreach",k:"dms_niches",t:"Which kinds of people are you looking for?",type:"many",when:function(a){return on(a,"dms")},o:NICHES0.map(function(x){return [x,x]}),p:"Niches:"},
+ {sec:"Social media outreach",k:"dms_style",t:"How should suggested DMs sound?",type:"one",when:function(a){return on(a,"dms")},o:[["friendly","Friendly, no pitch until they reply"],["curious","Curious, asks about their business"],["direct","Direct, mentions the offer early"]],p:"DM style:"},
+ {sec:"Social media outreach",k:"dms_example",t:"Paste a DM you've sent that worked.",h:"Optional. Suggestions will match its length and tone.",type:"area",optional:true,when:function(a){return on(a,"dms")},p:"Example DM (match its tone and length, don't copy it):"},
+ /* Podcast bank */
+ {sec:"Podcast bank",k:"pod_topics",t:"What can you talk about as a guest?",h:"Comma between each.",type:"text",when:function(a){return on(a,"pod")},p:"Guest topics:"},
+ {sec:"Podcast bank",k:"pod_size",t:"Which shows?",type:"one",when:function(a){return on(a,"pod")},o:[["small","Small and growing","Easier to book"],["mid","Mid-size"],["any","Any size"]],p:"Show size:"},
+ {sec:"Podcast bank",k:"pod_route",t:"How do you want to pitch?",type:"one",when:function(a){return on(a,"pod")},o:[["formemail","Only shows with a guest form or an email"],["any","Any way, including DMs"]],p:"Pitch route:"},
+ {sec:"Podcast bank",k:"pod_recent",t:"Skip shows that haven't posted an episode in...",type:"one",when:function(a){return on(a,"pod")},o:[["30","30 days"],["60","60 days"],["90","90 days"]],p:"Skip shows inactive for (days):"},
+ /* Businesses bank */
+ {sec:"Businesses bank",k:"ag_niches",t:"Which kinds of businesses do you pitch?",h:"One row per niche.",type:"rows",when:function(a){return on(a,"ag")},f:[{k:"niche",l:"Niche",ph:"Marketing agencies"},{k:"size",l:"Size",o:["1-10 people","10-50 people","50+ people","Any"]}],add:"Add a niche",p:"Target niches:"},
+ {sec:"Businesses bank",k:"ag_area",t:"Where?",h:"A city, a country, or remote.",type:"text",when:function(a){return on(a,"ag")},p:"Area:"},
+ {sec:"Businesses bank",k:"ag_hiring",t:"Only businesses that are hiring for the work you do?",type:"one",when:function(a){return on(a,"ag")},o:[["yes","Yes, only those"],["prefer","Prefer them, but include others"],["no","No"]],p:"Hiring signal:"},
+ {sec:"Businesses bank",k:"ag_perday",t:"How many new businesses a weekday?",type:"one",when:function(a){return on(a,"ag")},o:[["3","3"],["5","5"],["10","10"]],p:"New businesses per weekday:"},
+ /* Networking */
+ {sec:"Networking calendar",k:"net_city",t:"Which city or area?",type:"text",when:function(a){return on(a,"net")},p:"City:"},
+ {sec:"Networking calendar",k:"net_kinds",t:"What kinds of events?",type:"many",when:function(a){return on(a,"net")},o:[["Mixers","Mixers"],["Workshops","Workshops"],["Conferences","Conferences"],["Industry meetups","Industry meetups"],["Coworking events","Coworking events"],["Online events","Online events"]],p:"Event types:"},
+ {sec:"Networking calendar",k:"net_price",t:"Price limit?",type:"one",when:function(a){return on(a,"net")},o:[["free","Free only"],["50","Up to $50"],["150","Up to $150"],["any","Any price"]],p:"Price limit:"},
+ {sec:"Networking calendar",k:"net_when",t:"When can you go?",type:"many",when:function(a){return on(a,"net")},o:[["weekday-day","Weekday daytime"],["weekday-eve","Weekday evenings"],["weekend","Weekends"]],p:"Available:"},
+ /* Jobs */
+ {sec:"Jobs tracker",k:"job_roles",t:"Which roles?",h:"Job titles, comma between each.",type:"text",ph:"Fractional COO, operations manager",when:function(a){return on(a,"job")},p:"Roles:"},
+ {sec:"Jobs tracker",k:"job_kind",t:"What kind of work?",type:"many",when:function(a){return on(a,"job")},o:[["Part-time","Part-time"],["Fractional","Fractional"],["Contract","Contract"],["Full-time","Full-time"]],p:"Work type:"},
+ {sec:"Jobs tracker",k:"job_where",t:"Where?",type:"one",when:function(a){return on(a,"job")},o:[["remote","Remote only"],["hybrid","Remote or hybrid"],["city","In my city"]],p:"Location:"},
+ {sec:"Jobs tracker",k:"job_pay",t:"What's your pay bar?",h:"Roles under it are marked as a stretch, not hidden.",type:"text",ph:"$75/hour or $90k/year",when:function(a){return on(a,"job")},p:"Pay bar (settings/job_profile.rule):"},
+ /* UGC */
+ {sec:"UGC",k:"ugc_make",t:"What do you make for brands?",type:"area",when:function(a){return on(a,"ugc")},p:"UGC I make:"},
+ {sec:"UGC",k:"ugc_rates",t:"Your rates",h:"Leave a box empty if you don't offer it.",type:"rows",fixed:true,when:function(a){return on(a,"ugc")},f:[{k:"base",l:"Base video",t:"number"},{k:"hook",l:"Extra hook",t:"number"},{k:"raw",l:"Raw footage",t:"number"},{k:"usage",l:"Paid usage / month",t:"number"},{k:"excl",l:"Exclusivity / month",t:"number"},{k:"rush",l:"Rush %",t:"number"}],p:"Rates (settings/ugc_rates):"},
+ {sec:"UGC",k:"ugc_cur",t:"Currency?",type:"one",when:function(a){return on(a,"ugc")},o:[["USD","USD"],["CAD","CAD"],["GBP","GBP"],["EUR","EUR"],["AUD","AUD"]],p:"Currency:"}]}
+function s3Prompt(a){var parts=[];SECS.forEach(function(s){if(!on(a,s[0]))return;var Q=shown(S3(),a).filter(function(q){return q.sec===s[1]&&q.k!=="sections"});
+   parts.push(s[1]+":\n"+(Q.length?Q.map(function(q){return "- "+(q.p||q.t)+" "+ansText(q,a)}).join("\n"):"- No settings. It fills itself from the Calendar."))});
+  return window.MHQ.strict("I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+s1Line()+
+   "Set up these sections exactly as listed. Write each answer into the setting it names (for example settings/post_times, settings/sym_lanes, settings/sym_charter, settings/story_links, settings/outreach_goals, settings/outreach_schedule, settings/job_profile, settings/ugc_rates), using the dashboard's existing field names. Where the answer is a list for a dropdown (types, platforms, owners), the dropdown shows exactly that list.\n\nSections I'm using, in order: "+SECS.filter(function(s){return on(a,s[0])}).map(function(s){return s[1]}).join(", ")+". Leave every other section empty and untouched.\n\n"+parts.join("\n\n"))}
+function s3Save(a){SECS.forEach(function(s){if(on(a,s[0])&&STAGES[s[0]]&&STAGES[s[0]].indexOf("custom")>=0)ST[s[0]+".custom"]=true});legacySync()}
+
+/* ---------- Step 4: Turn on Syncs ---------- */
+var AUTOS=[
+ {job:"board",name:"Video schedule check",tabs:["cal","sym"],does:"Checks what's scheduled or posted and moves each video card along",days:"Every day",times:"06:50, 21:50"},
+ {job:"sheet",name:"Idea sheet sync",tabs:["sym"],does:"Copies new and edited rows from your idea sheet into the Bank",days:"Every day",times:"07:30, 19:30"},
+ {job:"picks",name:"Scoring and weekly picks",tabs:["sym"],does:"Scores lanes and formats nightly and writes the week's picks",days:"Every day",times:"22:00"},
+ {job:"hooks",name:"Trending on Google",tabs:["sym"],does:"Checks Google Trends for your lanes",days:"Sundays",times:"09:00"},
+ {job:"trends",name:"Trend shortlist",tabs:["ideas"],does:"Turns posts you shared into filmable ideas",days:"Every day",times:"Every hour"},
+ {job:"stories",name:"Weekly Stories plan",tabs:["story"],does:"Writes next week's seven days of Stories",days:"Sundays",times:"16:15"},
+ {job:"comments",name:"Comment check",tabs:["cmt"],does:"Collects new comments that need a reply",days:"Every day",times:"08:00, 17:00"},
+ {job:"outreach",name:"Outreach daily read",tabs:["sch"],does:"Writes today's read on your outreach numbers",days:"Every day",times:"07:45"},
+ {job:"outlines",name:"Outreach email outlines",tabs:["drf","ag"],does:"Writes pitch and follow-up emails for you to send",days:"Weekdays",times:"07:00"},
+ {job:"dms",name:"DM script writer",tabs:["dms"],does:"Writes a suggested DM for each person due today",days:"Every day",times:"06:35, 16:35"},
+ {job:"podcasts",name:"Podcast pitch outlines",tabs:["pod","drf"],does:"Writes podcast pitches for you to send",days:"Weekdays",times:"07:10"},
+ {job:"prospects",name:"Daily prospect list",tabs:["ag","pod"],does:"Adds new businesses and podcasts that match your rules",days:"Weekdays",times:"05:00"},
+ {job:"events",name:"Networking scan",tabs:["net"],does:"Finds events that match your city, price and times",days:"Mondays",times:"08:00"},
+ {job:"jobs",name:"Job scan",tabs:["job"],does:"Finds new roles and checks the fit",days:"Every day",times:"08:30"},
+ {job:"weekly",name:"Weekly log",tabs:["pb"],does:"Writes the week's summary: hours, pieces planned and done",days:"Sundays",times:"18:00"},
+ {job:"nudge",name:"Workday Nudge",tabs:["sync"],does:"Optional: only runs when a time-tracking app like Timing is connected",days:"Weekdays",times:"13:00, 17:00"},
+ {job:"health",name:"Automation health check",tabs:["sync"],does:"Checks every automation's runs and writes what failed and how to fix it",days:"Every day",times:"06:00"}];
+var DAYOPTS=["Every day","Weekdays","Mondays","Tuesdays","Wednesdays","Thursdays","Fridays","Saturdays","Sundays"];
+function autoRec(){var s3=obA(3),L=[];AUTOS.forEach(function(x){if(x.job==="health"||x.job==="weekly")L.push(x.job);else if(x.job==="nudge"){if(obA(2).timing==="yes")L.push(x.job)}else if(x.tabs.some(function(t){return on(s3,t)}))L.push(x.job)});return L}
+function autoBy(j){return AUTOS.filter(function(x){return x.job===j})[0]}
+function S4(a){
+  var sel=listOf(a.autos);if(a.autos){var R=listOf(a.sched),out=sel.map(function(j){var r=R.filter(function(x){return x.job===j})[0],d=autoBy(j);return r||{job:j,name:d.name,days:d.days,times:d.times}});a.sched=out}
+  return [
+ {k:"autos",t:"Which automations should run?",h:"These match the sections you picked in step 3. Each one reports to Syncs after every run.",type:"many",def:autoRec,
+  o:AUTOS.filter(function(x){return x.job!=="nudge"||obA(2).timing==="yes"}).map(function(x){return [x.job,x.name,x.does+" · "+x.days+", "+x.times]}),
+  why:"An automation you don't need is one more thing that can fail. Start with these and add more from Syncs later."},
+ {k:"sched",t:"When should each one run?",h:"Times are in "+(obA(1).tz||myTZ())+". Separate several times with commas, like 07:00, 19:00.",type:"rows",fixed:true,f:[{k:"name",l:"Automation",ro:true},{k:"days",l:"Days",o:DAYOPTS},{k:"times",l:"Times",ph:"07:00"}],p:"Schedule:",
+  why:"Syncs checks each run against these exact days and times. A run more than 50 minutes late shows as missed."},
+ {k:"alert",t:"When a run fails, who hears about it and where?",type:"one",o:[["slack","Slack"+(obA(2).slackch?" ("+obA(2).slackch+")":"")],["email","Email"],["board","Only on the board"]],def:function(){var s=obA(2).slack;return s==="yes"?"slack":s==="email"?"email":"board"},p:"Failure alerts go to:"},
+ {k:"alertwho",t:"Who should get the alert?",type:"one",when:function(a){return a.alert!=="board"},o:[],dyn:teamOpts,p:"Alert goes to:"},
+ {k:"firstrun",t:"Run each automation once right after it's set up?",type:"one",o:[["yes","Yes, so I can see its first report","Recommended"],["no","No, wait for the schedule"]],p:"Test run after setup:"},
+ {k:"quiet",t:"Should runs that change nothing still report?",type:"one",o:[["all","Yes, every run reports"],["quiet","Only the hourly ones can stay quiet"]],p:"Quiet runs:",why:"Every report is proof the run happened. Quiet runs keep the feed short but you see less."}]}
+function s4Prompt(a){var R=listOf(a.sched);var f=function(q){return S4(a).filter(function(x){return x.k===q})[0]};
+  return window.MHQ.strict("I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+s1Line()+
+   "Set up these scheduled tasks in Claude, one at a time, in this order. Use exactly these names, days and times ("+(obA(1).tz||myTZ())+"):\n\n"+
+   R.map(function(r,i){var d=autoBy(r.job)||{};return (i+1)+". "+r.name+" (job id \""+r.job+"\"): "+(d.does||"")+". Runs "+(r.days==="Every day"?"every day":"on "+r.days.toLowerCase().replace(/^\w/,function(c){return c.toUpperCase()}))+" at "+r.times+". Writes to the "+((d.tabs||[]).map(function(t){var s=SECS.filter(function(x){return x[0]===t})[0];return s?s[1]:t==="sync"?"Syncs":"Start here"}).join(" and "))+((d.tabs||[]).length>1?" tabs.":" tab.")}).join("\n")+
+   "\n\nFor every task:\n- Follow the section settings saved in step 3 and the profile in settings/profile. Nothing else.\n- End every run by adding one report to the \"sync_feed\" collection: at (ISO time), job (the job id above), by (the task name above), status (ok, warning or error), summary (one plain sentence), detail, changed (list of what changed).\n"+
+   (a.quiet==="quiet"?"- Only the hourly task may skip the report when nothing changed. Every other run reports.\n":"- Every run reports, even when nothing changed.\n")+
+   "- If a run fails, set status to error, say what failed in the summary, and "+(a.alert==="slack"?"post one message to Slack "+(obA(2).slackch||"")+" for "+(a.alertwho||"me"):a.alert==="email"?"email "+(a.alertwho||"me"):"leave it on the board")+".\n\n"+
+   "Then save the full list into the dashboard's \"settings/sync_schedule\" document as {tasks:[{name, when, tabs, job, does, days, times}]}, with days as digits (0 = Sunday) and times as HH:MM, so Syncs can check every run against it.\n\n"+
+   (a.firstrun==="yes"?"After each task is set up, run it once and show me its report in Syncs before setting up the next one.":"Don't run them now. They start on their schedule."))}
+
+/* ---------- opening a step, and a single section's follow-up changes ---------- */
+var OBSTEPS=[[1,"About your business","Name, offers, brands, team and time zone"],[2,"Connect your platforms","Accounts, email list, idea sheet, alerts and quick links"],
+ [3,"Shape your sections","Pick your tabs and set each one up in detail"],[4,"Turn on Syncs","Which automations run, when, and who hears if one fails"]];
+function legacySync(){var a1=obA(1),a2=obA(2),a3=obA(3);
+  var q={industry:a1.industry||get("mhq.industry")||"",goals:listOf(a1.goals),time:a1.hours,platforms:listOf(a2.platforms),email:a2.email,tools:listOf(a2.ideas),names:{board:a1.board||"",biz:a1.biz||""},
+   plan:(listOf(a3.sections).length?listOf(a3.sections):recSections()).filter(function(t){return SETUP[t]})};
+  if(listOf(a3.sections).length&&q.plan.indexOf("sync")<0)q.plan.push("sync");
+  set("mhq.quiz",JSON.stringify(q))}
+function openStep(n){if(hideProg){hideProg=false;set("mhq.hideprog","")}
+  var C={1:{def:S1,prompt:s1Prompt,onSave:s1Save},2:{def:S2,prompt:s2Prompt,onSave:s2Save},3:{def:S3,prompt:s3Prompt,onSave:s3Save},4:{def:S4,prompt:s4Prompt,onSave:function(a){if(listOf(a.autos).length)ST["sync.auto"]=true;legacySync()}}}[n];
+  runQuiz({n:n,title:OBSTEPS[n-1][1],a:obA(n),def:C.def,prompt:C.prompt,onSave:C.onSave,
+   finLabel:n===4?"Mark step 4 done":"Mark step "+n+" done",
+   endNote:function(){return n===1?"Your board name and business are already on the page. Paste the prompt on your real board so every automation can read your profile.":n===2?"Claude connects each account one at a time and proves it can read it before moving on.":n===3?"Each section gets exactly these settings. Tabs you didn't pick stay untouched.":"Every automation reports to Syncs after each run, so you can see it worked."},
+   after:function(){var nx=obNext();if(nx)M.toast("Step "+n+" done. Step "+nx+" is next.");else M.toast("All four steps done")}})}
+function sectionQuiz(tab,onDone){var nm=(SECS.filter(function(s){return s[0]===tab})[0]||[])[1];if(!nm){if(baseCustom)baseCustom(tab);return}
+  var a=JSON.parse(JSON.stringify(obA(3)));if(listOf(a.sections).indexOf(tab)<0)a.sections=listOf(a.sections).concat([tab]);
+  var qs=function(){return S3().filter(function(q){return q.sec===nm})};
+  if(!qs().length){M.toast(nm+" fills itself from the Calendar. Nothing to set.");return}
+  runQuiz({n:3,label:"Change "+nm,title:nm+" settings",a:a,def:qs,doneKey:tab+".custom",finLabel:"Save",
+   merge:function(x){var o=OB();o.s3=Object.assign(obA(3),x);ST.ob=o},
+   prompt:function(x){var b=Object.assign({},x,{sections:[tab]});return s3Prompt(b)},
+   endNote:function(){return "Only the "+nm+" section changes. Everything else on the board stays as it is."},after:onDone})}
+
+/* ---------- the numbered setup steps: the only onboarding on the page ---------- */
+function stepperHTML(){var nx=obNext(),dn=[1,2,3,4].filter(obDone).length,compact=!!merged().heroHidden;
+  var txt=!nx?"Setup is done. The buttons on each section are there for changes later.":nx===1?"Setup is four steps, done in order. Step 1 is about your business, and every later step reuses those answers.":
+   nx===2?"Step 2 connects your accounts. Claude only reads them. It never posts, comments or sends anything.":nx===3?"Step 3 sets up each section you'll use, in detail. Tabs you don't pick stay out of the way.":"Last step: choose which automations run and when. Each one reports to Syncs after every run.";
+  if(compact&&nx)return '<section class="obstep compact" aria-label="Setup"><span class="obk">Setup: '+dn+' of 4 done</span><button type="button" class="obgo" data-obstep="'+nx+'"><span class="obn">'+nx+"</span>"+esc(OBSTEPS[nx-1][1])+'</button><button type="button" class="lnk" data-heroshow>Show all steps</button></section>';
+  return '<section class="obstep" aria-label="Set up your board">'+mascot(txt,"m-sm m-intro")+
+   '<ol class="obsteps">'+OBSTEPS.map(function(s){var d=obDone(s[0]),cur=s[0]===nx,st=d?"done":cur?"next":"todo";
+     return '<li class="obs '+st+'"><button type="button" data-obstep="'+s[0]+'" aria-current="'+(cur?"step":"false")+'"><span class="obn">'+(d?"✓":s[0])+'</span><span class="obt"><b>'+esc(s[1])+"</b><small>"+esc(s[2])+'</small></span><span class="obst">'+(d?"Done · change":cur?"Start":"Step "+s[0])+"</span></button></li>"}).join("")+"</ol>"+
+   '<div class="obfoot"><span class="small muted">'+dn+" of 4 done"+(nx?". The buttons on each section are for changes after setup.":"")+"</span>"+
+   (nx?'<button type="button" class="lnk" data-herohide>Hide</button>':'<button type="button" class="sbtn solid sd-done" data-finish><span class="tag">Done</span>Hide the setup guides</button>')+"</div></section>"}
+
+var baseCustom=customQuiz;
+
+
 /* ---------- the board's own name (from the first quiz question) ---------- */
 function boardNames(){try{return JSON.parse(get("mhq.names")||"null")||{}}catch(e){return {}}}
 function applyNames(){var n=boardNames(),el=document.getElementById("boardName"),bl=document.getElementById("brandLine");
@@ -2352,24 +2719,17 @@ var TIPS={cal:"Start with three pieces that have real dates. You can fill in the
 M.TIPS=TIPS;
 
 /* ---------- the intro: what this board is, said with some confidence ---------- */
-function heroHTML(){var cur=industry();
-  var txt=cur?"Got it, "+indName(cur).toLowerCase()+". The setup plan and every prompt on this board are written for that now. Set up one section at a time, or press Set up my board and I’ll go through them in order.":
-    "This board holds your content calendar, your saved ideas, the comments waiting on you, and a report from every automation after it runs. Tell me what kind of business it’s for and I’ll fit the setup and the prompts to it.";
-  var opts='<option value="">Pick one</option>'+INDUSTRIES.map(function(x){return '<option value="'+x[0]+'"'+(cur===x[0]?" selected":"")+">"+esc(x[1])+"</option>"}).join("");
-  return '<section class="hero-mini" aria-label="About this board">'+mascot(txt,"m-sm m-intro")+
-   '<div class="hm-row"><label class="hm-pick"><span>My business:</span><select data-indsel aria-label="What kind of business is this for?">'+opts+'</select></label>'+
-   '<button type="button" class="sbtn solid" data-setupall><span class="tag">Start</span>Set up my board</button><button type="button" class="lnk" data-herohide>Hide</button></div></section>'}
-M.onHeader(function(){var off=setupOff(),hid=!!merged().heroHidden,ex=document.getElementById("heroSetup");
-  if(off||hid||(M.S.demo&&M.view()==="sample")){if(ex)ex.remove();return}
-  if(ex){var bb=ex.querySelector(".bubble"),tmp=document.createElement("div");tmp.innerHTML=heroHTML();var nb=tmp.querySelector(".bubble");if(bb&&nb&&bb.textContent!==nb.textContent){bb.textContent=nb.textContent;var se=ex.querySelector("[data-indsel]");if(se)se.value=industry()}}
-  if(!ex){var w=document.querySelector(".wrap");var hdr=document.querySelector("header.top");if(!w||!hdr)return;var d=document.createElement("div");d.id="heroSetup";d.innerHTML=heroHTML();hdr.parentNode.insertBefore(d,hdr)}});
+M.onHeader(function(){var off=setupOff(),ex=document.getElementById("heroSetup");
+  if(off||(M.S.demo&&M.view()==="sample")){if(ex)ex.remove();return}
+  var h=stepperHTML();if(ex){if(ex.dataset.h!==h){ex.innerHTML=h;ex.dataset.h=h}return}
+  var hdr=document.querySelector("header.top");if(!hdr)return;var d=document.createElement("div");d.id="heroSetup";d.innerHTML=h;d.dataset.h=h;hdr.parentNode.insertBefore(d,hdr)});
 
 /* ---------- walk-through: one section's steps in a row, or every recommended section in order ---------- */
 function goTab(t){history.replaceState(null,"","#"+t);M.show(t)}
 function wizard(tab,guided){var n=STAGES[tab].length,todo=STAGES[tab].filter(function(st){return !done(tab+"."+st)});
   if(!todo.length)todo=STAGES[tab].slice();
   function step(i){if(i>=todo.length){summary();return}var st=todo[i],ctx=SETUP[tab].name+" \u00b7 step "+(STAGES[tab].indexOf(st)+1)+" of "+n,go=function(){step(i+1)};
-    if(st==="custom")customQuiz(tab,go,ctx);else stageModal(tab,st,go,ctx)}
+    if(st==="custom")sectionQuiz(tab,go);else stageModal(tab,st,go,ctx)}
   function summary(){var all=secDone(tab),nx=guided?guidedOrder().filter(function(t){return t!==tab&&!secDone(t)})[0]:null;
     M.openModal('<div class="pmodal" style="display:grid;gap:12px"><div class="mhead"><h3 id="mTitle">'+esc(SETUP[tab].name)+(all?" is set up \u2713":": partly set up")+'</h3><button class="iconbtn" data-close type="button" aria-label="Close">&times;</button></div>'+
      '<div class="sitems">'+STAGES[tab].map(function(st){return '<span class="sitem'+(done(tab+"."+st)?" ok":"")+'">'+(done(tab+"."+st)?"\u2713 "+esc(DONEWORD[st]):"\u25CB "+esc(STAGE[st].t))+"</span>"}).join("")+"</div>"+
@@ -2396,30 +2756,26 @@ function progHTML(){var all=allSteps(),dn=all.filter(done).length;
    '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" aria-label="Setup progress"><div class="fill" style="width:'+pct+'%"></div><div class="minm" style="left:'+minPct+'%"><span>Minimum</span></div></div>'+
    '<div class="musts"><span class="k">Must-dos:</span>'+MUST.map(function(m){var d=done(m[0]);return '<button type="button" class="must '+(d?"ok":"no")+'" data-next="'+m[0]+'">'+esc(m[1])+"</button>"}).join("")+"</div>"}
 function label(key){if(key==="connect")return "Set up my board";if(key==="links")return "Add your quick links";var p=key.split(".");return STAGE[p[1]].t+": "+SETUP[p[0]].name}
-function goStep(key){if(key==="connect"){runGuided();return}if(key==="links"){linksModal();return}var tab=key.split(".")[0];wizard(tab,true)}
+function goStep(key){if(key==="connect"){openStep(2);return}if(key==="links"){linksModal();return}var tab=key.split(".")[0];wizard(tab,true)}
 
 M.onHeader(function(){
   /* the banner: setup view vs sample view */
   var bar=document.getElementById("demoBanner");if(bar&&M.S.demo){var v=M.view();bar.className="setupbar";
-    var html=setupOff()?(v==="setup"?'<span><b>Your board.</b> Setup is done. Switch to Sample data any time to see a filled-in example.</span><span class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true">Your board</button><button type="button" data-sview="sample" aria-pressed="false">Sample data</button></span>':'<span><b>Sample data.</b> A filled-in example. Nothing here is saved.</span><span class="seg" role="group" aria-label="View"><button type="button" data-sview="setup" aria-pressed="false">Your board</button><button type="button" aria-pressed="true">Sample data</button></span>'):v==="setup"?'<span><b>Setup view.</b> This is your board before anything is connected. Follow the bar below, or click any <span class="sbtn-demo">dashed blue button</span> to set up that part.</span><span class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true">Setup</button><button type="button" data-sview="sample" aria-pressed="false">Sample data</button></span>':
+    var html=setupOff()?(v==="setup"?'<span><b>Your board.</b> Setup is done. Switch to Sample data any time to see a filled-in example.</span><span class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true">Your board</button><button type="button" data-sview="sample" aria-pressed="false">Sample data</button></span>':'<span><b>Sample data.</b> A filled-in example. Nothing here is saved.</span><span class="seg" role="group" aria-label="View"><button type="button" data-sview="setup" aria-pressed="false">Your board</button><button type="button" aria-pressed="true">Sample data</button></span>'):v==="setup"?'<span><b>Setup view.</b> This is your board before anything is connected. Follow the four numbered steps at the top. The <span class="sbtn-demo">dashed blue buttons</span> are for changing one section later.</span><span class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true">Setup</button><button type="button" data-sview="sample" aria-pressed="false">Sample data</button></span>':
       '<span><b>Sample data.</b> Click any <span class="sbtn-demo">dashed blue button</span> to switch to setup and set that part up the way that works for you: your brands, your platforms, your week.</span><span class="seg" role="group" aria-label="View"><button type="button" data-sview="setup" aria-pressed="false">Setup</button><button type="button" aria-pressed="true">Sample data</button></span>';
     var bk=v+(setupOff()?"-off":"");if(bar.dataset.v!==bk){bar.innerHTML=html;bar.dataset.v=bk}}
   /* the progress bar, under the header */
   var pg=document.getElementById("setupProg");if(!pg){pg=document.createElement("section");pg.id="setupProg";pg.className="sprog";pg.setAttribute("aria-label","Setup progress");var nav=document.querySelector("nav.tabs");if(nav)nav.parentNode.insertBefore(pg,nav)}
   var off=setupOff();document.documentElement.classList.toggle("setup-off",off);
-  pg.hidden=hideProg||off;if(!pg.hidden)pg.innerHTML=progHTML();
-  /* quiz button = the first action */
-  var row=document.getElementById("addBtn")&&document.getElementById("addBtn").parentNode;
-  if(row&&!document.getElementById("quizBtn")){var b=document.createElement("button");b.type="button";b.id="quizBtn";b.setAttribute("data-quiz","");row.insertBefore(b,row.firstChild)}
-  var qb=document.getElementById("quizBtn");if(qb){var cd=done("connect"),left=guidedOrder().filter(function(t){return !secDone(t)}).length,fin=cd&&!left;qb.removeAttribute("data-quiz");qb.setAttribute("data-setupall","");
-    qb.className="sbtn"+(fin?" done":" solid")+(nextKey()==="connect"?" nextup":"");qb.innerHTML='<span class="tag">'+(fin?"Done":cd?"Continue":"Start")+"</span>"+(fin?"My setup plan":cd?"Continue setting up":"Set up my board")}
+  pg.hidden=true;
+  var oldq=document.getElementById("quizBtn");if(oldq)oldq.remove();
   
   /* every setup tab shows its status: hollow = not set up, half = partly, green = done; the next one says Next */
-  var nt=nextTab();document.querySelectorAll("nav.tabs [data-tab]").forEach(function(t){var k=t.dataset.tab;t.classList.remove("recd","ss-none","ss-part","ss-done");if(!STAGES[k]||off)return;var c=secCount(k),n=STAGES[k].length;t.classList.add(c===n?"ss-done":c?"ss-part":"ss-none");if(k===nt)t.classList.add("recd");t.title=(c===n?"Set up":c?"Partly set up ("+c+" of "+n+")":"Not set up yet")})
+  var nt=nextTab();document.querySelectorAll("nav.tabs [data-tab]").forEach(function(t){var k=t.dataset.tab;t.classList.remove("recd","ss-none","ss-part","ss-done");if(!STAGES[k]||off)return;var c=secCount(k),n=STAGES[k].length;t.classList.add(c===n?"ss-done":c?"ss-part":"ss-none");t.title=(c===n?"Set up":c?"Partly set up ("+c+" of "+n+")":"Not set up yet")})
   /* quick links: why they're there, and how to add yours */
   var lb=document.getElementById("linkBar"),links=((M.docv("settings/links")||{}).links||[]);
   if(!lb){lb=document.createElement("div");lb.className="linkbar";lb.id="linkBar";var ku=document.getElementById("keepup");if(ku&&ku.parentNode)ku.parentNode.insertBefore(lb,ku.nextSibling)}
-  if(!links.length&&(done("links")||setupOff())){lb.hidden=true;lb.innerHTML=""}
+  if(!links.length&&(done("links")||setupOff()||!obAll())){lb.hidden=true;lb.innerHTML=""}
   else if(!links.length){lb.hidden=false;lb.innerHTML='<span class="lk-k">Jump to</span><button type="button" class="sbtn'+(nextKey()==="links"?" nextup":"")+'" data-links><span class="tag">Set up</span>Add your quick links</button><span class="lk-why">The tools you open every day, one click from your board.</span>'}
   else if(!lb.querySelector("[data-links]")){lb.insertAdjacentHTML("beforeend",'<button type="button" class="sbtn'+(done("links")?" done":"")+'" data-links><span class="tag">'+(done("links")?"Done":"Set up")+"</span>Make these yours</button>")}
 });
@@ -2431,7 +2787,7 @@ M.onHeader(function(){if(!isEmpty("sync")||setupOff())return;var box=document.ge
   box.innerHTML='<div class="sl-top"><span><span class="eyebrow">Syncs</span> <span class="chip setupchip">Not connected</span></span><a href="#sync">What is this?</a></div>'+
    '<div class="su-cov" aria-hidden="true">'+new Array(13).join("<i></i>")+'</div>'+
    '<div class="su-body"><span><b>No agent has synced yet.</b> Each scheduled task reports here after it runs, and this strip turns green hour by hour. It’s your proof the work happened.</span><span class="optl">Workday Nudge: Optional: only runs when a time-tracking app like Timing is connected.</span>'+
-   '<span style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">'+'<button type="button" class="sbtn solid'+(nextTab()==="sync"?" nextup":"")+'" data-wiz="sync"><span class="tag">Set up</span>Set up Syncs</button>'+'<button type="button" class="lnk" data-quiz>Not sure where to start? Take the quiz</button></span></div>';
+   '<span class="small muted">This turns on in step 4 of setup.</span></div>';
   var pill=document.getElementById("syncPill");if(pill){pill.hidden=false;document.getElementById("syncPillDot").className="dot";document.getElementById("syncPillT").textContent="Not connected yet"}});
 
 /* Quick links modal: add them right here. */
@@ -2453,16 +2809,17 @@ function linksModal(){var links=(((M.docv("settings/links")||{}).links)||[]).sli
 
 /* One click handler for every setup button on the page.
    On the sample board, a setup button first switches to setup view, then opens what was clicked. */
-var SETUP_SEL="[data-stage],[data-next],[data-wiz],[data-setupall],[data-links],[data-quiz]";
+var SETUP_SEL="[data-stage],[data-next],[data-wiz],[data-setupall],[data-links],[data-quiz],[data-obstep]";
 function act(k,v){
-  if(k==="stage"){var p=v.split(".");if(p[1]==="custom")customQuiz(p[0]);else stageModal(p[0],p[1]);return}
+  if(k==="stage"){var p=v.split(".");if(p[1]==="custom")sectionQuiz(p[0]);else stageModal(p[0],p[1]);return}
   if(k==="next"){goStep(v);return}
   if(k==="wiz"){wizard(v,false);return}
-  if(k==="setupall"){if(hideProg){hideProg=false;set("mhq.hideprog","")}var fin=done("connect")&&!guidedOrder().filter(function(x){return !secDone(x)}).length;if(fin)openQuiz("plan");else runGuided();return}
+  if(k==="setupall"){openStep(obNext()||4);return}
+  if(k==="obstep"){openStep(+v);return}
   if(k==="links"){linksModal();return}
-  if(k==="quiz"){if(hideProg){hideProg=false;set("mhq.hideprog","")}openQuiz(quizAns()?"plan":"");return}}
+  if(k==="quiz"){openStep(obNext()||1);return}}
 function setupAction(el){var d=el.dataset;if(d.stage)return ["stage",d.stage];if(d.next)return ["next",d.next];if(d.wiz)return ["wiz",d.wiz];
-  if(el.hasAttribute("data-setupall"))return ["setupall",""];if(el.hasAttribute("data-links"))return ["links",""];if(el.hasAttribute("data-quiz"))return ["quiz",""];return null}
+  if(el.hasAttribute("data-obstep"))return ["obstep",el.getAttribute("data-obstep")];if(el.hasAttribute("data-setupall"))return ["setupall",""];if(el.hasAttribute("data-links"))return ["links",""];if(el.hasAttribute("data-quiz"))return ["quiz",""];return null}
 document.addEventListener("change",function(e){var t=e.target;if(!t.matches||!t.matches("[data-indsel]"))return;var k=t.value,qa=quizAns()||{};qa.industry=k;set("mhq.quiz",JSON.stringify(qa));set("mhq.industry",k);M.render();if(k)M.toast("Set up for "+indName(k).toLowerCase())});
 document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;
   if(t.closest("#modal")&&!t.closest("[data-stage],[data-next],[data-wiz]"))return;
@@ -2470,7 +2827,8 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest)retur
     if(M.S.demo&&M.view()==="sample"){var tab=M.tab;M.setView("setup");setTimeout(function(){if(M.tab!==tab)M.show(tab);act(a[0],a[1])},150);return}
     act(a[0],a[1]);return}
   var ind=t.closest("[data-ind]");if(ind){var k=ind.dataset.ind,qa=quizAns()||{};qa.industry=k;set("mhq.quiz",JSON.stringify(qa));set("mhq.industry",k);M.render();openQuiz("");M.toast("Set up for "+indName(k).toLowerCase());return}
-  if(t.closest("[data-herohide]")){ST.heroHidden=true;save();var hx=document.getElementById("heroSetup");if(hx)hx.remove();return}
+  if(t.closest("[data-herohide]")){ST.heroHidden=true;save();return}
+  if(t.closest("[data-heroshow]")){delete ST.heroHidden;save();return}
   if(t.closest("[data-finish]")){ST.finished=true;save();window.scrollTo(0,0);M.toast("Setup guides hidden. Bring them back from Start here.");return}
   if(t.closest("[data-unfinish]")){delete ST.finished;save();M.toast("Setup guides are back");return}
   if(t.closest("[data-hideprog]")){hideProg=true;set("mhq.hideprog","1");M.render();M.toast("Hidden. The Set up my board button brings it back.");return}
