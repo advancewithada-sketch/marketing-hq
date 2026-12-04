@@ -422,7 +422,7 @@ $("exportAllBtn").addEventListener("click",async function(){
 /* ---------- boot ---------- */
 MHQ.boot=async function(){
   var db=null;try{db=await window.__useDb()}catch(e){db=null}
-  if(!db){S.demo=true;db=demoDb(MHQ.SAMPLE?MHQ.SAMPLE():{});$("demoBanner").hidden=false}
+  if(!db){S.demo=true;db=demoDb((MHQ.view&&MHQ.view()==="setup")?{}:(MHQ.SAMPLE?MHQ.SAMPLE():{}));$("demoBanner").hidden=false}
   else{try{var u=window.claude.use?await window.claude.use("user"):null;if(u&&u.can&&u.can("data.write")===false)S.canWrite=false}catch(e){}}
   S.db=db;S.ready=true;
   ["items","sym_days","sync_feed"].forEach(MHQ.watchCol);
@@ -1421,8 +1421,8 @@ M.startCard=function(tab){var s=document.getElementById("ox-"+tab),c=START[tab];
 .linkbar .lk-k{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
 .linkbar a{font-size:12px;font-weight:500;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:2px 10px;text-decoration:none;color:var(--ink)}
 .linkbar a:hover{border-color:var(--accent);color:var(--accent)}
-.synclive.live{width:360px;max-width:100%;max-height:250px;text-align:left;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
-@media (max-width:640px){.synclive.live{width:100%}}
+.synclive.live,.synclive.notset{width:360px;max-width:100%;max-height:250px;text-align:left;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+@media (max-width:640px){.synclive.live,.synclive.notset{width:100%}}
 .synclive.live>.sl-top,.synclive.live>.cov,.synclive.live>.sl-nudge{flex:none}
 .sl-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:9px 12px 6px;font-size:12px}
 .sl-top a{font-size:12px;font-weight:500;text-decoration:none;white-space:nowrap}
@@ -1785,6 +1785,257 @@ M.SAMPLE=function(){var S=baseSample?baseSample():{settings:{}},st=S.settings,no
   st.story_links={links:[{label:"Free guide",url:"https://example.com/guide",note:"Puts them on your mailing list"},{label:"Quiz",url:"https://example.com/quiz",note:"Result arrives by email"},{label:"Book a call",url:"https://example.com/book",note:"20-minute intro call"}]};
   st.links={links:[{label:"Client portal",url:"https://example.com/portal"},{label:"Design queue",url:"https://example.com/design"},{label:"Brand kit",url:"https://example.com/brand"}]};
   return S};
+})();
+</script>
+<style>
+/* ---------- setup layer: every empty part shows how to set it up ---------- */
+.setupbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;background:var(--accent-soft);color:var(--ink);border-bottom:1px solid var(--line);font-size:13px;padding:8px 16px;text-align:center}
+.setupbar b{font-weight:600}
+.setupbar .seg button{font-size:12px;padding:4px 10px}
+.btn.quiz{border-color:var(--accent);color:var(--accent);font-weight:600}
+.btn.quiz::before{content:"\2713";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:10px;margin-right:6px}
+.setup{border:1.5px dashed var(--accent);border-radius:var(--r2);background:linear-gradient(180deg,var(--accent-soft),var(--panel) 70%);padding:16px 18px;display:grid;gap:12px;margin:0 0 14px}
+.setup .su-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.setup .su-k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.setup h3{margin:0;font-size:18px;line-height:1.25}
+.setup p{margin:0;font-size:14px;line-height:1.55;color:var(--muted);max-width:68ch}
+.setup .su-ghost{display:grid;gap:6px;opacity:.55;pointer-events:none}
+.setup .su-ghost i{display:block;height:12px;border-radius:6px;background:var(--line)}
+.setup .su-ghost i:nth-child(2){width:78%}.setup .su-ghost i:nth-child(3){width:52%}
+.setup ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px;line-height:1.5}
+.setup .su-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.setup .su-need{font-size:12px;color:var(--muted)}
+.setup .su-need b{color:var(--ink);font-weight:600}
+.setup.rec{border-style:solid;box-shadow:0 0 0 3px var(--accent-soft)}
+.chip.setupchip{background:var(--panel);border:1px dashed var(--accent);color:var(--accent)}
+.synclive.live.notset{background:var(--panel)}
+.synclive .su-cov{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;padding:0 12px 8px}
+.synclive .su-cov i{height:20px;border:1px dashed var(--line2);border-radius:5px}
+.synclive .su-body{padding:4px 12px 12px;display:grid;gap:8px;font-size:13px;color:var(--muted);line-height:1.5}
+.synclive .su-body b{color:var(--ink)}
+.tabs [data-tab].recd::after{content:"Start";margin-left:6px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 6px;vertical-align:1px}
+.pmodal pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;max-height:50vh;overflow:auto}
+.pmodal ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px;line-height:1.5}
+.quiz .qprog{height:4px;border-radius:999px;background:var(--line);overflow:hidden}.quiz .qprog i{display:block;height:100%;background:var(--accent);transition:width .25s ease}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:8px}
+.quiz .opt{border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;transition:transform .1s ease-out}
+.quiz .opt:active{transform:scale(.97)}
+.quiz .opt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.quiz .qnav{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.quiz .plan{display:grid;gap:12px}
+.quiz .plan h4{margin:0 0 4px;font-size:14px}
+.quiz .plan ul,.quiz .plan ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.quiz .qprog i{transition:none}}
+</style>
+<script>
+(function(){
+var M=window.MHQ,esc=M.esc||function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+/* Demo only: open in setup view (an empty board) unless the visitor switched to sample data. */
+M.view=function(){return get("mhq.view")==="sample"?"sample":"setup"};
+
+var LINK="[your Marketing HQ link]";
+var FEED="At the end of every run, add one report to the \"sync_feed\" collection: at (the time), job, by (this task's name), status (ok, warning or error), summary (one plain line), detail. That's how Marketing HQ shows the run worked.";
+function agentPrompt(does,when,where,extra){
+  return "I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nSet up a scheduled task in Claude that "+does+" "+when+".\n\nIt writes into the dashboard's "+where+".\n"+(extra?"\n"+extra+"\n":"")+"\n"+FEED+"\n\nI've never set up a scheduled task before. Walk me through it one step at a time and wait for me to say \"done\" after each step."}
+
+/* What each section needs. cols: the lists that, when empty, mean "not set up yet". */
+var SETUP={
+ cal:{name:"Calendar",cols:["items","sym_days"],empty:"Nothing planned yet",
+  why:"Every post, video and email you publish, on one calendar with its steps. Once a few pieces are on it, you'll see a slow week coming.",
+  need:"You. Add pieces by hand, or let Claude turn your plan into calendar cards.",
+  steps:["Press + Add piece for the next thing you're publishing.","Or copy the prompt and paste in your content plan, notes or a doc link.","Come back here: every piece shows on its day, with its steps."],
+  prompt:"I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nHere is what I'm planning to publish over the next 2 weeks:\n[paste your plan, notes or a doc link]\n\nAdd each piece to the dashboard's \"items\" collection with: title, type (Video, Carousel, Post, Email, Blog post), platform, date (YYYY-MM-DD), owner, status \"not_started\", steps {}.\n\nIf a piece has no date, suggest one so I post no more than [number] times a week. Show me the list before you add anything.",
+  manual:"Add piece"},
+ tasks:{name:"Tasks",cols:["items"],empty:"No steps to do yet",
+  why:"The next step on every piece, grouped by the day it's due. It fills itself from your Calendar.",
+  need:"Pieces on your Calendar. Nothing to connect.",
+  steps:["Put a few pieces on the Calendar first.","Open a piece and tick a step: it moves along here.","Make this your 5-minute morning check."],
+  prompt:"I have these pieces planned this week:\n[list them]\n\nBreak each one into 3 to 5 small steps I can tick off (outline, record, edit, caption, schedule), with how long each should take, so I can add them in Marketing HQ.",goto:"cal"},
+ ideas:{name:"Trend ideas",cols:["trend_shortlists"],empty:"No trend ideas yet",
+  why:"Posts you save from other creators, turned into hooks you could film this week, each with a reason it's worth testing.",
+  need:"<b>Somewhere you already save posts</b>: a Slack channel, an email folder or a note.",
+  steps:["Pick where you'll drop posts you like (one place).","Copy the prompt to set up the weekly shortlist task.","Every week, read the shortlist and put ONE idea on the Calendar."],
+  prompt:agentPrompt("reads the posts I saved this week from [Slack channel / email folder / note] and turns the best 5 into trend ideas for my business ([describe your business])","every [Thursday at 9am]","\"trend_shortlists\" collection: one doc per run with date, kind \"bank\" and items[] of {title, format, why, how (what to film), say (the first line), sources[]}","Never copy other creators' words. Only the format and the idea.")},
+ sym:{name:"Idea Symposium",cols:["sym_ideas"],empty:"Your idea bank is empty",
+  why:"All your ideas in one bank, scored against what your audience saves and shares. Every Sunday it picks the week's videos for you.",
+  need:"<b>An idea sheet</b> (Google Sheets or Excel) that stays the source, and <b>Instagram</b> for the scoring.",
+  steps:["Start a sheet with columns: Title, Summary, Angles, Tags.","Copy the prompt to sync it into the bank twice a day.","Add one idea to the sheet and watch it land here."],
+  prompt:agentPrompt("copies new and edited rows from my idea sheet ([sheet name or link]) into the bank. One way only: never change the sheet","every day at [7:30am and 7:30pm]","\"sym_ideas\" collection: title, summary, angles, tags, status \"raw\", origin \"sheet\", added (date)","Skip rows with no title. Match rows by title so nothing is added twice.")},
+ story:{name:"Stories",cols:["story_plans"],empty:"No plan of your own yet: you're seeing the standard week",
+  why:"A fresh 7-day plan of Instagram Story sequences each week, built to start DMs, grow your list and book calls.",
+  need:"<b>Instagram</b>, plus your newest post or blog and the links you want people to tap.",
+  steps:["Add your link-sticker links (your freebie, your booking page).","Copy the prompt to get a new plan every Sunday.","Tick Posted each day you post."],
+  prompt:agentPrompt("writes next week's Instagram Stories plan for my business ([describe your business and who it's for]): 7 days, 3 to 5 frames each, 4 get-to-know-you days, 2 mailing-list days and 1 book-a-call day","every Sunday at [4pm]","\"story_plans\" collection: doc id = next Monday's date, with plan[] of {dow, stage, title, why, frames[[kind, what to film, on-screen words, sticker]]}","Use only real details from my posts. Mark anything you'd need from me as [fill in: ...].")},
+ cmt:{name:"Comments",cols:["platform_comments"],empty:"No comments pulled in yet",
+  why:"Comments from every platform in one feed, with what still needs a reply. A reply on the first day keeps people talking.",
+  need:"<b>Your social accounts</b>, signed in to Claude's browser (or the platforms' connectors).",
+  steps:["Run the quiz so we know which platforms you use.","Copy the prompt to check comments once or twice a day.","Mark comments handled here once you've replied."],
+  prompt:agentPrompt("reads new comments on my [Instagram, TikTok, YouTube, LinkedIn] posts from the last 2 days","every day at [9am and 5pm]","\"platform_comments\" collection: platform, account, author, text, post, post_url, at, handled false","Never reply, like or post. Read only. Use a stable id per comment so nothing is added twice.")},
+ sch:{name:"Outreach tracker",cols:["outreach_days","outreach_weeks"],empty:"No outreach counted yet",
+  why:"Your daily and weekly outreach goals and how close you are, so outreach doesn't vanish on a busy week.",
+  need:"<b>Your email</b> (Gmail or Outlook) and <b>LinkedIn</b> or <b>Instagram</b>, wherever you reach out.",
+  steps:["Set a daily goal you can keep on your busiest day.","Copy the prompt to count what you actually sent.","Check the bar each afternoon."],
+  prompt:agentPrompt("counts the outreach I actually did today: cold emails sent from [email], follow-ups, and DMs I logged","every weekday at [5:30pm]","\"outreach_days\" collection: doc id = today's date, with counts {emails, followups, dms} and notes","Read only. Never send anything for me.")},
+ drf:{name:"Outreach email drafts",cols:["targets","podcast_drafts"],empty:"No drafts waiting",
+  why:"One outreach email outline waiting for you each weekday, so you start from a draft instead of a blank page.",
+  need:"<b>Who you want to reach</b> (from the quiz) and <b>your email</b> to check what went out.",
+  steps:["Describe your ideal client (use the quiz).","Copy the prompt to get one outline each weekday.","Make it sound like you, send it, press Sent it."],
+  prompt:agentPrompt("finds one business that fits my ideal client ([describe them]) and drafts an outreach email outline for me to rewrite","every weekday at [7am]","\"targets\" collection: name, website, why it fits, contact (only if published), outline, status \"to_send\"","Never send email. Never guess an email address: leave it blank if it isn't published.")},
+ dms:{name:"Social media outreach",cols:["people"],empty:"Nobody on your warm-up list yet",
+  why:"Everyone you're getting to know on LinkedIn and Instagram, and who's due a message today.",
+  need:"<b>LinkedIn</b> and/or <b>Instagram</b>.",
+  steps:["Add five people you'd love to get to know.","Copy the prompt to get DM scripts for whoever's due.","Tick each step as you go: the dates move for you."],
+  prompt:agentPrompt("writes a short, friendly DM for each person on my warm-up list who's due a message today, based on their recent posts","every weekday at [8am]","\"people\" collection: update each person's dm_script and next date","Never send messages. I send them myself.")},
+ pod:{name:"Podcast bank",cols:["added_shows","pitches"],empty:"No shows in your bank yet",
+  why:"Podcasts worth pitching, with why you fit and how to pitch each one.",
+  need:"<b>Your topics</b> and <b>your email</b> for sending pitches yourself.",
+  steps:["Add three shows your clients actually listen to.","Copy the prompt to find one new show a weekday.","Pitch from the notes, then mark it Pitched."],
+  prompt:agentPrompt("finds one podcast whose listeners would hire me ([describe your business]) and writes a short pitch angle based on a recent episode","every weekday at [7am]","\"added_shows\" collection: show, host, link, why I fit, angle, how to pitch, status \"to_pitch\"","Only use a booking email if the show publishes one. Never send pitches.")},
+ ag:{name:"Businesses bank",cols:["targets","niche_targets"],empty:"No businesses in your bank yet",
+  why:"Companies worth reaching out to, grouped by niche, with notes you can use in a first email.",
+  need:"<b>Your ideal client</b> (from the quiz).",
+  steps:["Add the first five companies you'd love to work with.","Copy the prompt to add a few more each week.","Work the list from the top."],
+  prompt:agentPrompt("finds 10 businesses that fit my ideal client ([describe them]) with a one-line reason each","every [Monday at 8am]","\"niche_targets\" collection: name, niche, website, why, contact (only if published), status \"new\"","Never guess contact details.")},
+ net:{name:"Networking calendar",cols:["events"],empty:"No events yet",
+  why:"In-person rooms worth showing up to, by month, so the invites stop getting lost in your inbox.",
+  need:"<b>Your city</b> and who your clients are.",
+  steps:["Add one event you're going to this month.","Copy the prompt to scan for new rooms weekly.","Mark Going, Went or Skip."],
+  prompt:agentPrompt("finds in-person networking events in [city] for the next 8 weeks that my clients ([describe them]) would attend","every [Monday at 7pm]","\"events\" collection: name, date, time, place, link, why it fits, status \"new\"","In-person only. Skip anything you can't link to.")},
+ job:{name:"Jobs tracker",cols:["jobs"],empty:"No roles found yet",
+  why:"Part-time and fractional roles with an honest fit check, in one list instead of twelve tabs.",
+  need:"<b>Your background</b> (CV or LinkedIn) and the kinds of roles you want.",
+  steps:["Write down the roles you want and the ones you don't.","Copy the prompt to scan every morning.","Read the fit checks and apply to the best one."],
+  prompt:agentPrompt("finds new [part-time / fractional / contract] roles that fit my background ([paste your CV summary]) and checks honestly how well I fit","every day at [7:45am]","\"jobs\" collection: title, company, link, posted, fit (strong, maybe, no), why, status \"new\"","Don't apply to anything. List only.")},
+ ugc:{name:"UGC",cols:["ugc_deals","ugc_targets","ugc_specs"],empty:"No brand deals yet",
+  why:"Brand deals, rates and pitches in one place. Know your rates before a brand asks.",
+  need:"Nothing to connect. Start with your rates.",
+  steps:["Write your rates for 1 video, 3 videos and usage rights.","Add one brand you'd love to work with.","Copy the prompt for help setting rates."],
+  prompt:"I make [type of content] for brands. Help me set simple rates: one video, three videos, and usage rights for 3 months. Explain each number in one line so I can say it out loud on a call."},
+ sync:{name:"Syncs",cols:["sync_feed"],empty:"No agent has reported yet",
+  why:"Proof your agents ran. Every scheduled task adds a report here after each run, so a failed run can't hide.",
+  need:"<b>One scheduled task</b> in Claude. Any section's setup prompt gives you one.",
+  steps:["Set up any one section with its prompt (Calendar or Comments is a good first).","Make sure its prompt ends with the sync-feed step (they all do).","After its first run, the hour strip turns green."],
+  prompt:"I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nI have these scheduled tasks in Claude:\n[list them, or ask me]\n\nAdd this step to the end of each one, so they report into the dashboard:\n\n\""+FEED+"\"\n\nThen run one task now, so I can see its first report in Syncs. Walk me through it one step at a time."}
+};
+M.SETUP=SETUP;
+
+function isEmpty(tab){var s=SETUP[tab];if(!s)return false;s.cols.forEach(function(c){M.watchCol(c)});return s.cols.every(function(c){return !Object.keys(M.col(c)).length})}
+M.notSetUp=isEmpty;
+
+function rec(){var q=quizAns();return (q&&q.plan)||[]}
+function setupHTML(tab){var s=SETUP[tab],r=rec().indexOf(tab)>=0;
+  return '<div class="setup'+(r?" rec":"")+'" aria-label="Set up '+esc(s.name)+'"><div class="su-top"><span class="chip setupchip">Not set up yet</span>'+(r?'<span class="chip acc">Your quiz says: start here</span>':"")+'<span class="su-k">Set up '+esc(s.name)+'</span></div>'+
+   '<h3>'+esc(s.empty)+'</h3><p>'+esc(s.why)+'</p>'+
+   '<div class="su-ghost" aria-hidden="true"><i></i><i></i><i></i></div>'+
+   '<p class="su-need">What it needs: '+s.need+'</p>'+
+   '<ol>'+s.steps.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+'</ol>'+
+   '<div class="su-act"><button type="button" class="btn primary" data-sprompt="'+tab+'">Get the setup prompt</button>'+
+   (s.manual==="Add piece"?'<button type="button" class="btn" data-sadd>+ Add a piece by hand</button>':"")+
+   (s.goto?'<button type="button" class="btn" data-sgoto="'+s.goto+'">Go to '+esc(SETUP[s.goto].name)+'</button>':"")+
+   (M.S.demo?'<button type="button" class="lnk" data-sview="sample">See it filled in with sample data</button>':"")+"</div></div>"}
+
+function promptModal(title,intro,steps,prompt){
+  M.openModal('<div class="pmodal" style="display:grid;gap:12px"><div class="mhead"><h3 id="mTitle">'+esc(title)+'</h3><button class="iconbtn" data-close type="button" aria-label="Close">&times;</button></div>'+
+   '<p class="small muted" style="margin:0">'+intro+'</p>'+(steps&&steps.length?'<ol>'+steps.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ol>':"")+
+   '<pre id="pmText"></pre><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" id="pmCopy">Copy prompt</button><button type="button" class="btn" data-close>Close</button></div></div>',
+   function(m){m.querySelector("#pmText").textContent=prompt;m.querySelector("#pmCopy").addEventListener("click",function(){M.copy(prompt)});
+     m.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",M.closeModal)})})}
+function openSetupPrompt(tab){var s=SETUP[tab];
+  promptModal("Set up "+s.name,"Copy this, paste it into Claude, and change anything in [brackets]. Claude walks you through the rest.",
+   ["Copy the prompt below.","Open Claude and paste it into a new chat.","Fill in the [brackets] and answer Claude's questions."],s.prompt)}
+
+/* Section setup panels: shown at the top of any section with no data yet; replaces the Start here card there. */
+var baseStart=M.startCard;
+M.startCard=function(tab){var sec=document.getElementById("ox-"+tab);if(!sec)return;
+  var have=sec.querySelector(":scope > .setup");
+  if(SETUP[tab]&&isEmpty(tab)){var sc=sec.querySelector(":scope > .starthere");if(sc)sc.remove();
+    var html=setupHTML(tab);if(have){if(have.dataset.h!==html){have.outerHTML=html;sec.querySelector(":scope > .setup").dataset.h=html}}
+    else{var d=document.createElement("div");d.innerHTML=html;var el=d.firstChild;el.dataset.h=html;sec.insertBefore(el,sec.firstChild)}
+    return}
+  if(have)have.remove();if(baseStart)baseStart(tab)};
+
+/* Header sync panel: a designed "not connected" state with the prompt button. */
+M.onHeader(function(){if(!isEmpty("sync"))return;var box=document.getElementById("syncLive");if(!box)return;
+  box.classList.add("live","notset");
+  box.innerHTML='<div class="sl-top"><span><span class="eyebrow">Syncs</span> <span class="chip setupchip">Not connected</span></span><a href="#sync">What is this?</a></div>'+
+   '<div class="su-cov" aria-hidden="true">'+new Array(13).join("<i></i>")+'</div>'+
+   '<div class="su-body"><span><b>No agent has synced yet.</b> Each scheduled task reports here after it runs, and this strip turns green hour by hour.</span>'+
+   '<span><button type="button" class="btn primary" data-sprompt="sync">Get the prompt</button> <button type="button" class="lnk" data-quiz>Not sure where to start? Take the quiz</button></span></div>';
+  var pill=document.getElementById("syncPill");if(pill){pill.hidden=false;document.getElementById("syncPillDot").className="dot";document.getElementById("syncPillT").textContent="Not connected yet"}});
+
+/* Header: quiz button; setup bar with the sample switch (demo only). */
+M.onHeader(function(){var row=document.getElementById("addBtn")&&document.getElementById("addBtn").parentNode;
+  if(row&&!document.getElementById("quizBtn")){var b=document.createElement("button");b.type="button";b.className="btn quiz";b.id="quizBtn";b.setAttribute("data-quiz","");b.textContent="Connect my platforms";row.insertBefore(b,row.firstChild)}
+  var q=quizAns(),qb=document.getElementById("quizBtn");if(qb)qb.textContent=q?"My setup plan":"Connect my platforms";
+  var bar=document.getElementById("demoBanner");if(bar&&M.S.demo){var v=M.view();bar.className="setupbar";
+    var html=v==="setup"?'<span><b>Setup view.</b> This is your board before anything is connected. Every empty part shows how to set it up.</span><span class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true">Setup</button><button type="button" data-sview="sample" aria-pressed="false">Sample data</button></span>':
+      '<span><b>Sample data.</b> This is what a finished board looks like. Nothing here is saved.</span><span class="seg" role="group" aria-label="View"><button type="button" data-sview="setup" aria-pressed="false">Setup</button><button type="button" aria-pressed="true">Sample data</button></span>';
+    if(bar.dataset.v!==v){bar.innerHTML=html;bar.dataset.v=v}}
+  var plan=rec();document.querySelectorAll("nav.tabs [data-tab]").forEach(function(t){t.classList.toggle("recd",plan.indexOf(t.dataset.tab)>=0&&isEmpty(t.dataset.tab))})});
+
+/* ---------- the quiz ---------- */
+var Q=[
+ {k:"goals",t:"What should Marketing HQ help with first?",h:"Pick up to three.",multi:3,o:[["content","Post content consistently"],["clients","Get clients through outreach"],["comments","Answer comments faster"],["podcasts","Get booked on podcasts"],["events","Show up at the right events"],["jobs","Find part-time or fractional roles"],["ugc","Brand deals (UGC)"]]},
+ {k:"platforms",t:"Where do you post?",h:"Pick all that apply.",multi:99,o:[["Instagram","Instagram"],["TikTok","TikTok"],["YouTube","YouTube"],["LinkedIn","LinkedIn"],["Facebook","Facebook"],["Pinterest","Pinterest"],["Threads","Threads"],["X","X"],["Substack","Substack"],["Blog","A blog on my website"]]},
+ {k:"email",t:"Where does your email list live?",h:"Pick one.",multi:1,o:[["ActiveCampaign","ActiveCampaign"],["Mailchimp","Mailchimp"],["Kit","Kit"],["Flodesk","Flodesk"],["MailerLite","MailerLite"],["Beehiiv","Beehiiv"],["Substack","Substack"],["none","No list yet"]]},
+ {k:"tools",t:"Where do your ideas and to-dos live right now?",h:"Pick all that apply. Marketing HQ can sit on top of them.",multi:99,o:[["Google Sheets or Docs","Google Sheets or Docs"],["Notion","Notion"],["Asana","Asana"],["ClickUp","ClickUp"],["Trello","Trello"],["Monday","Monday"],["Slack","Slack"],["Notes app","A notes app"],["Paper","Paper"]]},
+ {k:"time",t:"How much time can you give marketing each week?",h:"Be honest: the plan fits the time.",multi:1,o:[["lt2","Under 2 hours"],["2to5","2 to 5 hours"],["5to10","5 to 10 hours"],["10plus","More than 10 hours"]]}
+];
+var GOALTABS={content:["cal","sym","story"],clients:["sch","drf","dms"],comments:["cmt"],podcasts:["pod"],events:["net"],jobs:["job"],ugc:["ugc"]};
+var BROWSER={Instagram:"Instagram (and Facebook): Claude reads them through Meta Business Suite in its browser, signed in as you",TikTok:"TikTok: Claude reads TikTok Studio in its browser, signed in as you",YouTube:"YouTube: Claude reads YouTube Studio in its browser, signed in as you",LinkedIn:"LinkedIn: Claude reads it in its browser, signed in as you",Facebook:"Facebook: through Meta Business Suite in Claude's browser",Pinterest:"Pinterest: in Claude's browser, signed in as you",Threads:"Threads: in Claude's browser, signed in as you",X:"X: in Claude's browser, signed in as you",Substack:"Substack: Claude reads your posts from your Substack's public feed",Blog:"Your blog: Claude reads your site's RSS feed (most sites have one at /feed or /rss)"};
+function quizAns(){try{return JSON.parse(get("mhq.quiz")||"null")}catch(e){return null}}
+function buildPlan(a){var plan=[];(a.goals||[]).forEach(function(g){(GOALTABS[g]||[]).forEach(function(t){if(plan.indexOf(t)<0)plan.push(t)})});
+  if(!plan.length)plan=["cal"];if(plan.indexOf("sync")<0)plan.push("sync");
+  var lim=a.time==="lt2"?2:a.time==="2to5"?3:a.time==="5to10"?4:6;a.plan=plan.slice(0,lim).concat(plan.indexOf("sync")>=lim?["sync"]:[]);return a}
+function connectList(a){var L=[];(a.platforms||[]).forEach(function(p){if(BROWSER[p])L.push(BROWSER[p])});
+  if(a.email&&a.email!=="none")L.push(a.email+": in Claude, open Settings, then Connectors, and add "+a.email+" if it's listed. If it isn't, connect it through Zapier.");
+  (a.tools||[]).forEach(function(t){if(t==="Paper"||t==="Notes app")return;L.push(t+": add it in Claude under Settings, then Connectors"+(t==="Google Sheets or Docs"?" (Google Drive)":"")+", so Claude can read it and keep Marketing HQ in step.")});
+  return L}
+function bigPrompt(a){var names=a.plan.map(function(t){return SETUP[t].name});
+  return "I'm setting up Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+
+   "About me: I post on "+((a.platforms||[]).join(", ")||"[platforms]")+". My email list is on "+(a.email&&a.email!=="none"?a.email:"nothing yet")+". My ideas and to-dos live in "+((a.tools||[]).join(", ")||"[where]")+". I have "+({lt2:"under 2 hours",["2to5"]:"2 to 5 hours",["5to10"]:"5 to 10 hours",["10plus"]:"more than 10 hours"}[a.time]||"[time]")+" a week for marketing.\n\n"+
+   "Help me switch on these parts, in this order, one at a time: "+names.join(", ")+".\n\n"+
+   "For each one:\n1. Check which of my accounts and tools you can reach, and tell me exactly what to connect if one is missing.\n2. Set up the scheduled task for it, writing into the dashboard.\n3. Make every task end by adding a report to the dashboard's \"sync_feed\" collection (at, job, by, status, summary, detail).\n4. Run it once so I can see it work, then move to the next part.\n\nNever post, send or reply anything for me. Ask before anything that costs money. Wait for me to say \"done\" after each step."}
+function quizStep(a,i){var q=Q[i],sel=a[q.k]||(q.multi===1?null:[]);
+  var opts=q.o.map(function(o){var on=q.multi===1?sel===o[0]:sel.indexOf(o[0])>=0;return '<button type="button" class="opt" data-qo="'+esc(o[0])+'" aria-pressed="'+on+'">'+esc(o[1])+"</button>"}).join("");
+  return '<div class="quiz" style="display:grid;gap:14px"><div class="mhead"><h3 id="mTitle">Connect my platforms</h3><button class="iconbtn" data-close type="button" aria-label="Close">&times;</button></div>'+
+   '<div class="qprog" aria-hidden="true"><i style="width:'+Math.round((i+1)/(Q.length+1)*100)+'%"></i></div>'+
+   '<div><b style="font-size:17px">'+esc(q.t)+'</b><p class="small muted" style="margin:4px 0 0">Question '+(i+1)+' of '+Q.length+'. '+esc(q.h)+'</p></div><div class="opts" role="group" aria-label="'+esc(q.t)+'">'+opts+'</div>'+
+   '<div class="qnav"><button type="button" class="btn" data-qback'+(i?"":" disabled")+'>Back</button><button type="button" class="btn primary" data-qnext>'+(i===Q.length-1?"See my setup plan":"Next")+"</button></div></div>"}
+function planHTML(a){var C=connectList(a),P=bigPrompt(a);
+  return '<div class="quiz" style="display:grid;gap:14px"><div class="mhead"><h3 id="mTitle">Your setup plan</h3><button class="iconbtn" data-close type="button" aria-label="Close">&times;</button></div>'+
+   '<div class="qprog" aria-hidden="true"><i style="width:100%"></i></div><div class="plan">'+
+   '<div><h4>1. Switch these on, in this order</h4><ol>'+a.plan.map(function(t){return '<li><button type="button" class="lnk" data-qgo="'+t+'">'+esc(SETUP[t].name)+"</button>: "+esc(SETUP[t].why)+"</li>"}).join("")+'</ol><p class="small muted" style="margin:6px 0 0">Leave the other tabs alone for now. Add the next one after a week.</p></div>'+
+   '<div><h4>2. What Claude needs to reach</h4>'+(C.length?'<ul>'+C.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>":'<p class="small muted" style="margin:0">Nothing to connect yet. Start by adding pieces by hand.</p>')+'</div>'+
+   '<div><h4>3. Paste this into Claude</h4><p class="small muted" style="margin:0 0 6px">One prompt that switches on your parts in order, one step at a time.</p><pre id="qPrompt" style="white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;max-height:36vh;overflow:auto"></pre></div></div>'+
+   '<div class="qnav"><button type="button" class="btn" data-qredo>Change my answers</button><button type="button" class="btn primary" data-qcopy>Copy prompt</button></div></div>'}
+function openQuiz(start){var a=quizAns()||{},i=0;var show=function(){
+   M.openModal(i<Q.length?quizStep(a,i):planHTML(a),function(m){m.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",M.closeModal)});var pre=m.querySelector("#qPrompt");if(pre)pre.textContent=bigPrompt(a)})};
+  if(start!=="plan"||!a.plan)i=0;else i=Q.length;show();
+  var modal=document.getElementById("modal");modal.onclick=function(e){var t=e.target;
+   var o=t.closest("[data-qo]");if(o){var q=Q[i],v=o.dataset.qo;
+     if(q.multi===1)a[q.k]=v;else{var L=a[q.k]||[];var j=L.indexOf(v);if(j>=0)L.splice(j,1);else if(L.length<q.multi)L.push(v);else{M.toast("Pick up to "+q.multi);return}a[q.k]=L}
+     show();return}
+   if(t.closest("[data-qback]")){if(i>0)i--;show();return}
+   if(t.closest("[data-qnext]")){var q2=Q[i],val=a[q2.k];if(!val||(Array.isArray(val)&&!val.length)){M.toast("Pick at least one");return}
+     i++;if(i===Q.length){buildPlan(a);set("mhq.quiz",JSON.stringify(a));M.render()}show();return}
+   if(t.closest("[data-qredo]")){i=0;show();return}
+   if(t.closest("[data-qcopy]")){M.copy(bigPrompt(a));return}
+   var g=t.closest("[data-qgo]");if(g){M.closeModal();modal.onclick=null;history.replaceState(null,"","#"+g.dataset.qgo);M.show(g.dataset.qgo);return}};
+}
+M.openQuiz=openQuiz;
+
+/* One click handler for every setup button on the page. */
+document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;
+  if(t.closest("#modal")&&!t.closest("[data-sprompt]"))return;
+  var p=t.closest("[data-sprompt]");if(p){openSetupPrompt(p.dataset.sprompt);return}
+  var q=t.closest("[data-quiz]");if(q){openQuiz(quizAns()?"plan":"");return}
+  var v=t.closest("[data-sview]");if(v){set("mhq.view",v.dataset.sview);location.reload();return}
+  var g=t.closest("[data-sgoto]");if(g){history.replaceState(null,"","#"+g.dataset.sgoto);M.show(g.dataset.sgoto);return}
+  if(t.closest("[data-sadd]")){var ab=document.getElementById("addBtn");if(ab)ab.click();return}});
 })();
 </script>
 <script>window.MHQ.boot();</script>

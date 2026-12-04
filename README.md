@@ -10,7 +10,9 @@ It is a single file, [`dashboard.html`](dashboard.html). No build step, no serve
 
 **As a Claude artifact (your real data).** Publish `dashboard.html` as an artifact in Claude with the database capability turned on. The page reads and writes the collections listed below, and every scheduled job you point at the same artifact writes into them. Changes save for everyone who has access to the page.
 
-**Opened locally (demo data).** Open `dashboard.html` in a browser. With no database, it loads a small, clearly fictional sample set and shows a "Demo data" banner. You can click around and try every button, but nothing is saved.
+**Opened locally (setup view).** Open `dashboard.html` in a browser. It opens in **setup view**: the board as it looks before anything is connected, where every empty part shows what it needs and a **Get the setup prompt** button. Switch to **Sample data** in the top bar to see a finished board with clearly fictional data. Nothing is saved either way.
+
+**Connect my platforms.** The button at the top runs a two-minute quiz (what you want help with, where you post, your email tool, where your to-dos live, how much time you have) and returns a setup plan: which parts to switch on first, what Claude needs to reach, and one prompt to paste into Claude that sets them up in order. The same setup panels and prompts show on a real board for any section that has no data yet.
 
 ## The sections
 
