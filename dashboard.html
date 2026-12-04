@@ -1801,6 +1801,16 @@ M.SAMPLE=function(){var S=baseSample?baseSample():{settings:{}},st=S.settings,no
 .sbtn.done{border-style:solid!important;color:var(--ok);border-color:var(--ok)!important}
 .sbtn.done .tag{background:var(--ok)}
 .sbtn.solid{background:var(--accent);color:var(--accent-ink)}.sbtn.solid .tag{background:var(--accent-ink);color:var(--accent)}
+.sbtn .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;line-height:1;flex:none}
+.sbtn.solid .num{background:var(--accent-ink);color:var(--accent)}
+.sbtn.done .num{background:var(--ok);color:#fff}
+.sbtn.nextup{box-shadow:0 0 0 4px var(--accent-soft),0 0 0 6px var(--accent);animation:nextup 1.8s ease-in-out infinite}
+.sbtn.nextup::after{content:"Do this next";position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:2px 8px;pointer-events:none;z-index:5}
+@keyframes nextup{0%,100%{box-shadow:0 0 0 4px var(--accent-soft),0 0 0 6px var(--accent)}50%{box-shadow:0 0 0 7px var(--accent-soft),0 0 0 9px var(--accent)}}
+@media (prefers-reduced-motion:reduce){.sbtn.nextup{animation:none}}
+.stage .n .numc{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:11px;margin-right:6px}
+.stage.isdone .n .numc{background:var(--ok)}
+
 /* setup progress bar */
 .sprog{border:1px solid var(--line);background:var(--panel);border-radius:var(--r2);padding:12px 16px;margin:10px 0 4px;display:grid;gap:10px}
 .sprog .sp-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;justify-content:space-between}
@@ -2062,12 +2072,13 @@ function stageModal(tab,st){var s=SETUP[tab],key=tab+"."+st,isDone=done(key),P=s
 M.stageModal=stageModal;
 
 /* ---------- section rendering ---------- */
-function stageBtn(tab,st,solid){var d=done(tab+"."+st);return '<button type="button" class="sbtn'+(d?" done":solid?" solid":"")+'" data-stage="'+tab+"."+st+'"><span class="tag">'+(d?"Done":"Set up")+"</span>"+esc(STAGE[st].t)+(d?" ✓":"")+"</button>"}
+function stageNum(tab,st){return STAGES[tab].indexOf(st)+2}
+function stageBtn(tab,st,solid){var k=tab+"."+st,d=done(k);return '<button type="button" class="sbtn'+(d?" done":solid?" solid":"")+(k===nextKey()?" nextup":"")+'" data-stage="'+k+'" aria-label="Step '+stageNum(tab,st)+': '+esc(STAGE[st].t)+(d?", done":"")+'"><span class="num" aria-hidden="true">'+(d?"✓":stageNum(tab,st))+"</span>"+esc(STAGE[st].t)+"</button>"}
 function setupHTML(tab){var s=SETUP[tab],r=rec().indexOf(tab)>=0,first=null;
   STAGES[tab].forEach(function(st){if(!first&&!done(tab+"."+st))first=st});
   return '<div class="setup'+(r?" rec":"")+'" aria-label="Set up '+esc(s.name)+'"><div class="su-top"><span class="chip setupchip">Not set up yet</span>'+(r?'<span class="chip acc">Your quiz says: start here</span>':"")+'<span class="su-k">Set up '+esc(s.name)+"</span></div>"+
    "<h3>"+esc(s.empty)+"</h3><p>"+esc(s.why)+'</p><p class="su-need">What it needs: '+s.need+"</p>"+
-   '<div class="stages">'+STAGES[tab].map(function(st,i){var d=done(tab+"."+st);return '<div class="stage'+(d?" isdone":"")+'"><span class="n">Step '+(i+1)+(d?" · done":"")+"</span><b>"+esc(STAGE[st].t)+'</b><span class="ben">'+esc(STAGE[st].ben)+"</span>"+stageBtn(tab,st,st===first)+"</div>"}).join("")+"</div>"+
+   '<div class="stages">'+STAGES[tab].map(function(st,i){var d=done(tab+"."+st);return '<div class="stage'+(d?" isdone":"")+'"><span class="n"><span class="numc">'+(d?"✓":stageNum(tab,st))+'</span>Step '+stageNum(tab,st)+(d?" · done":" · after step "+(stageNum(tab,st)-1))+"</span><b>"+esc(STAGE[st].t)+'</b><span class="ben">'+esc(STAGE[st].ben)+"</span>"+stageBtn(tab,st,st===first)+"</div>"}).join("")+"</div>"+
    (s.goto?'<p class="small" style="margin:0"><button type="button" class="lnk" data-sgoto="'+s.goto+'">Go to '+esc(SETUP[s.goto].name)+"</button></p>":"")+
    (M.S.demo?'<p class="small" style="margin:0"><button type="button" class="lnk" data-sview="sample">See it filled in with sample data</button></p>':"")+"</div>"}
 function actsHTML(tab){return '<div class="sacts" aria-label="Set up this section"><span class="k">Set up this section:</span>'+STAGES[tab].map(function(st){return stageBtn(tab,st)}).join("")+"</div>"}
@@ -2133,6 +2144,7 @@ M.openQuiz=openQuiz;
 
 /* ---------- header: setup bar, progress, sync panel, quick links, quiz button ---------- */
 var hideProg=get("mhq.hideprog")==="1";
+function nextKey(){var mustLeft=MUST.filter(function(m){return !done(m[0])}),mins=minSteps(),all=allSteps();return (mustLeft[0]&&mustLeft[0][0])||mins.filter(function(k){return !done(k)})[0]||all.filter(function(k){return !done(k)})[0]||null}
 function progHTML(){var all=allSteps(),dn=all.filter(done).length,mins=minSteps(),minPct=Math.round(mins.length/all.length*100),pct=Math.round(dn/all.length*100);
   var mustLeft=MUST.filter(function(m){return !done(m[0])}),minDone=mins.filter(done).length,reached=!mustLeft.length&&minDone===mins.length;
   var nextKey=(mustLeft[0]&&mustLeft[0][0])||mins.filter(function(k){return !done(k)})[0]||all.filter(function(k){return !done(k)})[0];
@@ -2159,14 +2171,14 @@ M.onHeader(function(){
   /* quiz button = the first action */
   var row=document.getElementById("addBtn")&&document.getElementById("addBtn").parentNode;
   if(row&&!document.getElementById("quizBtn")){var b=document.createElement("button");b.type="button";b.id="quizBtn";b.setAttribute("data-quiz","");row.insertBefore(b,row.firstChild)}
-  var qb=document.getElementById("quizBtn");if(qb){var cd=done("connect");qb.className="sbtn"+(cd?" done":" solid");qb.innerHTML='<span class="tag">'+(cd?"Done":"Step 1")+"</span>"+(cd?"My setup plan":"Connect my platforms")}
+  var qb=document.getElementById("quizBtn");if(qb){var cd=done("connect");qb.className="sbtn"+(cd?" done":" solid")+(nextKey()==="connect"?" nextup":"");qb.setAttribute("aria-label",cd?"Step 1 done: my setup plan":"Step 1: connect my platforms");qb.innerHTML='<span class="num" aria-hidden="true">'+(cd?"✓":"1")+"</span>"+(cd?"My setup plan":"Connect my platforms")}
   var ab=document.getElementById("addBtn");if(ab){ab.classList.add("sbtn");if(!ab.querySelector(".tag"))ab.insertAdjacentHTML("afterbegin",'<span class="tag">Set up</span>')}
   /* the tabs your quiz recommends */
   var plan=rec();document.querySelectorAll("nav.tabs [data-tab]").forEach(function(t){t.classList.toggle("recd",plan.indexOf(t.dataset.tab)>=0&&!(STAGES[t.dataset.tab]||[]).every(function(s){return done(t.dataset.tab+"."+s)}))});
   /* quick links: why they're there, and how to add yours */
   var lb=document.getElementById("linkBar"),links=((M.docv("settings/links")||{}).links||[]);
   if(!lb){lb=document.createElement("div");lb.className="linkbar";lb.id="linkBar";var ku=document.getElementById("keepup");if(ku&&ku.parentNode)ku.parentNode.insertBefore(lb,ku.nextSibling)}
-  if(!links.length){lb.hidden=false;lb.innerHTML='<span class="lk-k">Jump to</span><button type="button" class="sbtn" data-links><span class="tag">Set up</span>Add your quick links</button><span class="lk-why">The tools you open every day, one click from your board.</span>'}
+  if(!links.length){lb.hidden=false;lb.innerHTML='<span class="lk-k">Jump to</span><button type="button" class="sbtn'+(nextKey()==="links"?" nextup":"")+'" data-links><span class="tag">Set up</span>Add your quick links</button><span class="lk-why">The tools you open every day, one click from your board.</span>'}
   else if(!lb.querySelector("[data-links]")){lb.insertAdjacentHTML("beforeend",'<button type="button" class="sbtn'+(done("links")?" done":"")+'" data-links><span class="tag">'+(done("links")?"Done":"Set up")+"</span>Make these yours</button>")}
 });
 
