@@ -2395,7 +2395,7 @@ function runQuiz(cfg){var a=cfg.a,i=cfg.startAt||0;
        '<div class="qnav"><button type="button" class="btn" data-qback>Back</button><span style="display:flex;gap:8px;flex-wrap:wrap">'+(P?'<button type="button" class="btn" data-qcp>Copy prompt</button>':"")+
        '<button type="button" class="btn primary" data-qfin>'+esc(cfg.finLabel||"Mark step "+cfg.n+" done")+"</button></span></div></div>"}
     var q=L[i];
-    return '<div class="quiz obq" style="display:grid;gap:12px">'+head("Step "+cfg.n+" of 4 · question "+(i+1)+" of "+L.length+(q.sec?" · "+q.sec:""))+
+    return '<div class="quiz obq" style="display:grid;gap:12px">'+head("Step "+cfg.n+" of 4 · question "+(i+1)+" of "+L.length+(q.sec&&!cfg.label?" · "+q.sec:""))+
      '<div class="qprog"><i style="width:'+Math.round((i+1)/(L.length+1)*100)+'%"></i></div>'+
      '<div><b class="qt">'+esc(q.t)+"</b>"+(q.h?'<p class="small muted" style="margin:4px 0 0">'+esc(q.h)+"</p>":"")+"</div>"+qField(q,a)+
      (q.why?'<p class="qwhy"><b>Why this matters:</b> '+esc(q.why)+"</p>":"")+
