@@ -598,7 +598,7 @@ function renderPlaybook(){
      return "<details"+(i===0?" open":"")+'><summary><b>Week of '+esc(M.fmt(w.week_start||w.id))+'</b> <span class="muted small">'+(pct!=null?pct+"% of the plan":"")+"</span></summary>"+
      '<div class="stats" style="margin:8px 0">'+(hr.content!=null?'<div class="stat"><b>'+esc(hr.content)+'h</b><span>on content · target '+esc(hr.target||5)+"h</span></div>":"")+(pl.total?'<div class="stat"><b>'+(pl.done||0)+"/"+pl.total+"</b><span>planned pieces done</span></div>":"")+"</div>"+
      (w.platforms?'<ul class="small">'+Object.keys(w.platforms).map(function(k){return "<li><b>"+esc(k)+":</b> "+esc(w.platforms[k])+"</li>"}).join("")+"</ul>":"")+
-     ((w.highlights||[]).length?'<p class="small"><b>What stood out:</b> '+w.highlights.map(esc).join(" · ")+"</p>":"")+(w.notes?'<p class="small muted">'+esc(w.notes)+"</p>":"")+"</details>"}).join(""):'<div class="notice"><strong>First entry lands after the week closes</strong>The weekly log task writes here.</div>')+"</div>"+
+     ((w.highlights||[]).length?'<p class="small"><b>What stood out:</b> '+w.highlights.map(esc).join(" · ")+"</p>":"")+(w.notes?'<p class="small muted">'+esc(w.notes)+"</p>":"")+"</details>"}).join(""):'<div class="notice"><strong>First entry lands after the week closes</strong>A weekly automation adds one card here when each week ends.</div>')+"</div>"+
    '<div class="panel"><h3>Newsletter images</h3>'+(imgs.length?'<div class="tablewrap"><table><thead><tr><th>Date</th><th>Role</th><th>Image</th><th>Note</th></tr></thead><tbody>'+imgs.slice(0,30).map(function(x){return "<tr><td>"+esc(M.fmt(x.date))+"</td><td>"+esc(x.role||"")+"</td><td>"+M.link(x.url,x.alt||"open")+'</td><td class="muted">'+esc(x.note||"")+"</td></tr>"}).join("")+"</tbody></table></div>":'<p class="muted small">No images logged yet.</p>')+"</div></div>";
 }
 
@@ -900,7 +900,7 @@ function roomCharts(){var L=ideas();if(!L.length)return '<div class="notice"><st
   return '<div class="sechead"><h3>Your ideas, in pictures</h3><p>Everything below redraws as the bank, the charter and the nightly tracker change.</p></div><div class="grid2">'+
    '<div class="panel chart"><span class="eyebrow">Uniqueness</span><h4>How alone each idea stands</h4>'+hist+'<p class="small muted">0 means a twin already exists in the bank, 100 means nothing else is like it.</p></div>'+
    '<div class="panel"><span class="eyebrow">Pipeline</span><h4>Where every idea sits right now</h4><div class="bars">'+Object.keys(STATUS).filter(function(k){return sc[k]}).map(function(k){return '<div class="barrow"><span>'+esc(STATUS[k])+'</span><div class="track"><div class="fill" style="width:'+Math.round(sc[k]/sm*100)+'%"></div></div><b>'+sc[k]+"</b></div>"}).join("")+"</div></div></div>"+
-   '<div class="panel"><span class="eyebrow">Posted already vs still unspent</span><h4>Lane by lane</h4>'+(lr.length?'<div class="bars">'+lr.map(function(r){var t=r.pub+r.mid+r.un;return '<div class="barrow"><span>'+esc(r.n)+'</span><div class="track" style="display:flex"><div style="width:'+r.pub/lm*100+'%;background:var(--ok)"></div><div style="width:'+r.mid/lm*100+'%;background:var(--warn)"></div><div style="width:'+r.un/lm*100+'%;background:var(--accent)"></div></div><b>'+t+"</b></div>"}).join("")+'</div><div class="legend"><span><i style="background:var(--ok)"></i>Published</span><span><i style="background:var(--warn)"></i>Designed or scheduled</span><span><i style="background:var(--accent)"></i>Still unspent</span></div>':'<p class="muted small">Name your lanes in settings/sym_lanes to see this.</p>')+"</div>"+
+   '<div class="panel"><span class="eyebrow">Posted already vs still unspent</span><h4>Lane by lane</h4>'+(lr.length?'<div class="bars">'+lr.map(function(r){var t=r.pub+r.mid+r.un;return '<div class="barrow"><span>'+esc(r.n)+'</span><div class="track" style="display:flex"><div style="width:'+r.pub/lm*100+'%;background:var(--ok)"></div><div style="width:'+r.mid/lm*100+'%;background:var(--warn)"></div><div style="width:'+r.un/lm*100+'%;background:var(--accent)"></div></div><b>'+t+"</b></div>"}).join("")+'</div><div class="legend"><span><i style="background:var(--ok)"></i>Published</span><span><i style="background:var(--warn)"></i>Designed or scheduled</span><span><i style="background:var(--accent)"></i>Still unspent</span></div>':'<p class="muted small">Your topic lanes show here once you name them.</p>')+"</div>"+
    '<div class="panel"><span class="eyebrow">What has performed</span><h4>Average reach per post, by format</h4>'+(fm.length?'<div class="bars">'+fm.map(function(f){return '<div class="barrow"><span>'+esc(f.label||f.key)+'</span><div class="track"><div class="fill ok" style="width:'+Math.round((f.reach||0)/rm*100)+'%"></div></div><b>'+esc(f.reach||0)+"</b></div>"}).join("")+"</div>":'<p class="muted small">The nightly tracker fills this in.</p>')+"</div>"}
 
 /* ---------- Bench ---------- */
@@ -1078,7 +1078,7 @@ var agView="ag",agQ="",agHiring=false;
 function renderAg(){var body="";
   if(agView==="ag"){var L=M.list(M.col("targets")).filter(function(a){var t=(a.name+" "+(a.kind||"")+" "+(a.angle||"")).toLowerCase();return (!agQ||t.indexOf(agQ.toLowerCase())>=0)&&(!agHiring||a.hiring)}).sort(function(a,b){return String(a.name).localeCompare(String(b.name))});
     body='<p class="small muted">Agencies you might work with, with who to approach and a pitch angle for each. Every fact links to its source so you can check it before you reach out.</p><div class="filters"><input class="q" type="search" id="agQ" placeholder="Search agencies" aria-label="Search agencies" value="'+esc(agQ)+'"><label class="row" style="color:var(--ink);font-weight:500"><input type="checkbox" id="agHiring"'+(agHiring?" checked":"")+"> Hiring for ops-type roles</label></div>"+
-     (L.length?'<div class="cards">'+L.map(function(a){return '<div class="person"><div class="row" style="justify-content:space-between"><h4>'+esc(a.name)+"</h4>"+(a.hiring?'<span class="chip ok">Hiring</span>':"")+'</div><div class="small muted">'+esc(a.kind||"")+(a.area?" · "+esc(a.area):"")+"</div>"+(a.who?'<div class="small"><b>Who to approach:</b> '+esc(a.who)+"</div>":"")+(a.angle?'<div class="small"><b>Angle:</b> '+esc(a.angle)+"</div>":"")+'<div class="row small">'+M.link(a.site,"site")+" "+(a.sources||[]).map(function(u){return M.link(u)}).join(" ")+'</div><select data-tst="'+esc(a.id)+'" aria-label="Status">'+opts(BIZ_ST,a.status||"Not contacted")+"</select></div>"}).join("")+"</div>":'<div class="notice"><strong>No agencies yet</strong>Your research job adds them here.</div>')}
+     (L.length?'<div class="cards">'+L.map(function(a){return '<div class="person"><div class="row" style="justify-content:space-between"><h4>'+esc(a.name)+"</h4>"+(a.hiring?'<span class="chip ok">Hiring</span>':"")+'</div><div class="small muted">'+esc(a.kind||"")+(a.area?" · "+esc(a.area):"")+"</div>"+(a.who?'<div class="small"><b>Who to approach:</b> '+esc(a.who)+"</div>":"")+(a.angle?'<div class="small"><b>Angle:</b> '+esc(a.angle)+"</div>":"")+'<div class="row small">'+M.link(a.site,"site")+" "+(a.sources||[]).map(function(u){return M.link(u)}).join(" ")+'</div><select data-tst="'+esc(a.id)+'" aria-label="Status">'+opts(BIZ_ST,a.status||"Not contacted")+"</select></div>"}).join("")+"</div>":'<div class="notice"><strong>No agencies yet</strong>An automation can add them here for you.</div>')}
   if(agView==="ni"){var N=M.list(M.col("niche_targets")).sort(function(a,b){return String(a.niche).localeCompare(String(b.niche))||String(a.name).localeCompare(String(b.name))}),g={};N.forEach(function(n){(g[n.niche||"Other"]=g[n.niche||"Other"]||[]).push(n)});
     body='<p class="small muted">Your email outreach list: service businesses in the niches you serve. Each one has its site, contact route and who runs it.</p>'+(N.length?Object.keys(g).map(function(k){return '<details class="panel" open><summary><b>'+esc(k)+"</b> · "+g[k].length+'</summary><div class="tablewrap"><table><thead><tr><th>Business</th><th>Who</th><th>Status</th><th>Next</th></tr></thead><tbody>'+g[k].map(function(n){return "<tr><td>"+(M.isUrl(n.site)?M.link(n.site,n.name):esc(n.name))+"</td><td>"+esc(n.ceo||n.who||"")+'</td><td><select data-nst="'+esc(n.id)+'" aria-label="Status">'+opts(BIZ_ST,n.status||"Not contacted")+"</select></td><td>"+esc(M.fmt(n.next))+"</td></tr>"}).join("")+"</tbody></table></div></details>"}).join(""):'<div class="notice"><strong>No businesses yet</strong>Add one below.</div>')+
      '<div class="panel" style="max-width:720px"><h3>Add a business</h3><div class="grid2"><div class="fld"><label for="np_name">Name</label><input type="text" id="np_name"></div><div class="fld"><label for="np_niche">Niche</label><input type="text" id="np_niche"></div><div class="fld"><label for="np_who">Who runs it</label><input type="text" id="np_who"></div><div class="fld"><label for="np_link">Website</label><input type="url" id="np_link"></div></div><div class="row"><button class="btn primary" type="button" id="npAdd">Add</button></div></div>'}
@@ -1219,10 +1219,10 @@ var syncF="";
 function renderSync(){var feed=M.list(M.col("sync_feed")).sort(function(a,b){return String(b.at||b.id).localeCompare(String(a.at||a.id))}),sched=((M.docv("settings/sync_schedule")||{}).tasks)||[],sy=M.docv("settings/sym_sync")||{};
   var L=feed.filter(function(f){return !syncF||f.status===syncF||(syncF==="ok"&&!f.status)});
   $("sync-root").innerHTML='<div class="col" style="gap:12px">'+head("System","Syncs","Every scheduled job reports here when it runs: what it changed, and anything that went wrong. If a job goes quiet when it should have run, it shows as missing.")+(function(){var n=feed.find(function(f){return f.job==="nudge"});if(!n)return "";var parts=String(n.detail||"").split(" · ").filter(Boolean);return '<div class="panel" style="border-left:3px solid var(--accent);border-radius:0 12px 12px 0"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Workday nudge</h3><span class="small muted">'+esc(M.when(n.at))+'</span></div><p style="margin:8px 0 0">'+esc(n.summary||"")+"</p>"+(parts.length?'<ul class="small" style="margin:8px 0 0;padding-left:18px">'+parts.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>":"")+"</div>"})()+
-   '<div class="panel"><h3>Scheduled jobs</h3>'+(sched.length?'<div class="tablewrap"><table><thead><tr><th>Job</th><th>When</th><th>Writes to</th><th>Last report</th></tr></thead><tbody>'+sched.map(function(t){var last=feed.find(function(f){return f.job===t.job||f.by===t.name});return "<tr><td><b>"+esc(t.name)+"</b>"+(t.does?'<br><span class="small muted">'+esc(t.does)+"</span>":"")+"</td><td>"+esc(t.when||"")+"</td><td>"+esc((t.tabs||[t.tab]).filter(Boolean).join(", "))+"</td><td>"+(last?'<span class="chip '+(last.status==="error"?"bad":last.status==="warning"?"warn":"ok")+'">'+esc(last.status||"ok")+"</span> "+esc(M.when(last.at)):(t.quiet?'<span class="muted small">quiet when nothing changed</span>':'<span class="chip warn">no report yet</span>'))+"</td></tr>"}).join("")+"</tbody></table></div>":'<p class="muted small">List your scheduled jobs in settings/sync_schedule to see them here.</p>')+"</div>"+
+   '<div class="panel"><h3>Scheduled jobs</h3>'+(sched.length?'<div class="tablewrap"><table><thead><tr><th>Job</th><th>When</th><th>Writes to</th><th>Last report</th></tr></thead><tbody>'+sched.map(function(t){var last=feed.find(function(f){return f.job===t.job||f.by===t.name});return "<tr><td><b>"+esc(t.name)+"</b>"+(t.does?'<br><span class="small muted">'+esc(t.does)+"</span>":"")+"</td><td>"+esc(t.when||"")+"</td><td>"+esc((t.tabs||[t.tab]).filter(Boolean).join(", "))+"</td><td>"+(last?'<span class="chip '+(last.status==="error"?"bad":last.status==="warning"?"warn":"ok")+'">'+esc(last.status||"ok")+"</span> "+esc(M.when(last.at)):(t.quiet?'<span class="muted small">quiet when nothing changed</span>':'<span class="chip warn">no report yet</span>'))+"</td></tr>"}).join("")+"</tbody></table></div>":'<p class="muted small">Your automations show here, with when each one runs, once you set one up.</p>')+"</div>"+
    '<div class="panel"><h3>Idea sheet sync</h3><p class="small">'+(sy.warning?'<span class="chip warn">'+esc(sy.warning)+"</span>":sy.last_sync?"Last sync "+esc(M.when(sy.last_sync))+(sy.sheet_rows!=null?" · "+esc(sy.sheet_rows)+" rows":"")+(sy.note?" · "+esc(sy.note):""):"Waiting for the first run.")+"</p></div>"+
    '<div class="row"><select id="syncF" aria-label="Status"><option value="">Every report</option>'+opts([["ok","OK"],["warning","Warnings"],["error","Errors"]],syncF)+"</select></div>"+
-   (L.length?'<div class="feed">'+L.slice(0,80).map(function(f){return '<div class="feeditem"><div class="row" style="justify-content:space-between"><b>'+esc(f.by||f.job||"Job")+'</b><span class="row"><span class="chip '+(f.status==="error"?"bad":f.status==="warning"?"warn":"ok")+'">'+esc(f.status||"ok")+'</span><span class="small muted">'+esc(M.when(f.at))+"</span></span></div><div>"+esc(f.summary||"")+"</div>"+(f.detail?'<div class="d">'+esc(f.detail)+"</div>":"")+((f.changed||[]).length?'<div class="row">'+f.changed.map(function(c){return '<span class="chip">'+esc(c.n)+" "+esc(c.what)+"</span>"}).join("")+"</div>":"")+"</div>"}).join("")+"</div>":'<div class="notice"><strong>No reports yet</strong>Each job writes one entry to sync_feed when it runs.</div>')+"</div>"}
+   (L.length?'<div class="feed">'+L.slice(0,80).map(function(f){return '<div class="feeditem"><div class="row" style="justify-content:space-between"><b>'+esc(f.by||f.job||"Job")+'</b><span class="row"><span class="chip '+(f.status==="error"?"bad":f.status==="warning"?"warn":"ok")+'">'+esc(f.status||"ok")+'</span><span class="small muted">'+esc(M.when(f.at))+"</span></span></div><div>"+esc(f.summary||"")+"</div>"+(f.detail?'<div class="d">'+esc(f.detail)+"</div>":"")+((f.changed||[]).length?'<div class="row">'+f.changed.map(function(c){return '<span class="chip">'+esc(c.n)+" "+esc(c.what)+"</span>"}).join("")+"</div>":"")+"</div>"}).join("")+"</div>":'<div class="notice"><strong>No reports yet</strong>Each automation reports here after every run.</div>')+"</div>"}
 $("sync-root").addEventListener("change",function(e){if(e.target.id==="syncF"){syncF=e.target.value;M.render()}});
 
 M.onRender("cmt",renderCmt);M.onRender("dms",renderDms);M.onRender("pod",renderPod);M.onRender("ag",renderAg);M.onRender("drf",renderDrf);M.onRender("net",renderNet);M.onRender("job",renderJob);M.onRender("sch",renderSch);M.onRender("ugc",renderUgc);M.onRender("sync",renderSync);
@@ -1854,6 +1854,16 @@ M.SAMPLE=function(){var S=baseSample?baseSample():{settings:{}},st=S.settings,no
 span.sitem{cursor:default}
 .setup .su-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .setup.st-part{border-color:var(--warn)}.setup.st-done{border-style:solid;border-color:var(--ok)}
+.sd-panel{outline:1.5px dashed var(--accent);outline-offset:-1px;position:relative}
+.sd-panel::before{content:"Not set up yet";position:absolute;top:8px;right:10px;font-size:11px;font-weight:600;color:var(--accent);background:var(--panel);border:1px dashed var(--accent);border-radius:999px;padding:1px 8px;z-index:1}
+.sd-empty{color:var(--ink)!important}
+.sbtn.sd-go{margin:8px 0 0;align-self:flex-start}
+.sd-stat{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.sp-fin .sd-done{animation:sdreveal .5s cubic-bezier(.32,.72,0,1) both}
+@keyframes sdreveal{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sp-fin .sd-done{animation:none}}
+.setup-off #quizBtn,.setup-off .linkbar [data-links],.setup-off .linkbar .lk-why{display:none!important}
+.sd-back{margin:0 0 10px}
 .wizk{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .tabs [data-tab].ss-none::before,.tabs [data-tab].ss-part::before,.tabs [data-tab].ss-done::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;box-sizing:border-box}
 .tabs [data-tab].ss-none::before{border:1.5px dashed var(--accent)}
@@ -2104,14 +2114,42 @@ function statusHTML(tab,emptyView){var s=SETUP[tab],n=STAGES[tab].length,d=secCo
   return '<div class="sband st-'+state+'" aria-label="'+esc(s.name)+' setup">'+chip+items+'<span class="sb-act">'+btn+"</span></div>"}
 function setupHTML(tab){return statusHTML(tab,true)}
 function actsHTML(tab){return statusHTML(tab,false)}
+
+/* ---------- every empty panel that needs setup: a "Not set up" frame and the button that fills it ---------- */
+function setupOff(){return !!merged().finished}
+M.setupOff=setupOff;
+var EMPTY=/\b(yet|first run|first scan|Waiting for|Nothing here|No reports|Nobody|Not checked|no plan|Charts fill in|First entry|show here once|once you set one up|adds? (them|one card) here|appear here)\b/i;
+var NOTSETUP_SKIP=/caught up|due today|No ideas match|Nothing open here|crowded|this hour|unused|Loosen|Pick another/i;
+var DEF={cal:"cal.fill",tasks:"cal.fill",ideas:"ideas.auto",sym:"sym.fill",story:"story.auto",cmt:"cmt.auto",sch:"sch.auto",drf:"drf.auto",dms:"dms.fill",pod:"pod.fill",ag:"ag.fill",net:"net.auto",job:"job.auto",ugc:"ugc.fill",sync:"sync.auto",pb:"sync.auto"};
+var OVR={sym:[[/lanes|brands/i,"sym.custom"],[/voice-note|picked|Start on this|carousel|posted|published|pushed/i,"sym.auto"],[/scores|tracker/i,"sym.auto"]],
+  pb:[[/images/i,"sync.auto"]],sync:[[/idea sheet/i,"sym.auto"],[/Workday Nudge|nudge/i,"sync.auto"]],cal:[[/posted/i,"cal.auto"]],dms:[[/scripts?/i,"dms.auto"]],pod:[[/outline|pitch job|podcast job/i,"pod.auto"]],ag:[[/research|automation/i,"ag.auto"]]};
+function targetFor(tab,text){var o=OVR[tab]||[];for(var i=0;i<o.length;i++)if(o[i][0].test(text))return o[i][1];return DEF[tab]}
+var GOWORD={custom:"Make it yours",fill:"Fill it",auto:"Automate it"};
+function goBtn(key){var st=key.split(".")[1],tab=key.split(".")[0];return '<button type="button" class="sbtn sd-go" data-stage="'+key+'"><span class="tag">Set up</span>'+esc(GOWORD[st])+(tab!==M.tab?" in "+esc(SETUP[tab].name):"")+" →</button>"}
+function decorate(tab){var sec=document.getElementById("ox-"+tab);if(!sec)return;
+  sec.querySelectorAll(".sd-go").forEach(function(x){x.remove()});sec.querySelectorAll(".sd-panel").forEach(function(x){x.classList.remove("sd-panel")});sec.querySelectorAll(".sd-empty").forEach(function(x){x.classList.remove("sd-empty")});
+  if(setupOff())return;
+  var seen=[];
+  sec.querySelectorAll(".notice, p.muted, p.small, span.muted, div.muted").forEach(function(el){
+    if(el.closest(".setup,.sband,.starthere,.autonote,.quiz,.sd-go,#modal"))return;
+    var tx=el.textContent||"";if(!EMPTY.test(tx)||NOTSETUP_SKIP.test(tx))return;
+    if(seen.some(function(x){return x.contains(el)}))return;seen.push(el);
+    var pnl=el.closest(".panel,.card"),key=targetFor(tab,(pnl?pnl.textContent:tx));if(!key||!SETUP[key.split(".")[0]]||done(key))return;
+    el.classList.add("sd-empty");el.insertAdjacentHTML(el.classList.contains("notice")?"beforeend":"afterend",goBtn(key));
+    var pn=el.closest(".panel,.card,.col > div");if(pn&&pn!==sec)pn.classList.add("sd-panel")});}
+function decorateStats(){["statpie","burn"].forEach(function(id){var el=document.getElementById(id);if(!el)return;var old=el.querySelector(".sd-stat");if(old)old.remove();el.classList.remove("sd-panel");
+  if(setupOff()||el.hidden||done("cal.fill")||!isEmpty("cal"))return;el.classList.add("sd-panel");
+  el.insertAdjacentHTML("beforeend",'<div class="sd-stat"><span class="small muted">Fills in once pieces are on your Calendar.</span>'+goBtn("cal.fill")+"</div>")})}
 var baseStart=M.startCard;
 M.startCard=function(tab){var sec=document.getElementById("ox-"+tab);if(!sec)return;
-  sec.querySelectorAll(":scope > .setup, :scope > .sacts, :scope > .sband").forEach(function(x){x.remove()});
-  if(!SETUP[tab]){if(baseStart)baseStart(tab);return}
+  sec.querySelectorAll(":scope > .setup, :scope > .sacts, :scope > .sband, :scope > .sd-back").forEach(function(x){x.remove()});
+  if(setupOff()){if(baseStart)baseStart(tab);if(tab==="pb")sec.insertAdjacentHTML("afterbegin",'<p class="sd-back small"><button type="button" class="lnk" data-unfinish>Show the setup guides again</button></p>');decorate(tab);decorateStats();return}
+  if(!SETUP[tab]){if(baseStart)baseStart(tab);decorate(tab);decorateStats();return}
   var empty=isEmpty(tab==="tasks"?"cal":tab)&&isEmpty(tab),d=document.createElement("div");
   if(empty&&!sampleView()){var sc=sec.querySelector(":scope > .starthere");if(sc)sc.remove();d.innerHTML=setupHTML(tab)}
   else{if(baseStart)baseStart(tab);d.innerHTML=actsHTML(tab)}
-  sec.insertBefore(d.firstChild,sec.firstChild)};
+  sec.insertBefore(d.firstChild,sec.firstChild);
+  setTimeout(function(){decorate(tab);decorateStats()},0)};
 
 /* ---------- the quiz ---------- */
 var Q=[
@@ -2184,7 +2222,9 @@ M.wizard=wizard;M.runGuided=runGuided;
 /* ---------- header: setup bar, progress, sync panel, quick links, quiz button ---------- */
 var hideProg=get("mhq.hideprog")==="1";
 function nextKey(){var mustLeft=MUST.filter(function(m){return !done(m[0])}),mins=minSteps(),all=allSteps();return (mustLeft[0]&&mustLeft[0][0])||mins.filter(function(k){return !done(k)})[0]||all.filter(function(k){return !done(k)})[0]||null}
-function progHTML(){var all=allSteps(),dn=all.filter(done).length,mins=minSteps(),minPct=Math.round(mins.length/all.length*100),pct=Math.round(dn/all.length*100);
+function progHTML(){var all=allSteps(),dn=all.filter(done).length;
+  if(dn===all.length)return '<div class="sp-row sp-fin"><span class="sp-t">Your setup: 100%</span><span class="sp-s ok">Everything is set up. Your board is ready.</span><button type="button" class="sbtn solid sd-done" data-finish><span class="tag">Done</span>I\u2019m done: hide the setup guides</button></div><div class="track"><div class="fill" style="width:100%"></div></div>';
+  var dn0=dn,mins=minSteps(),minPct=Math.round(mins.length/all.length*100),pct=Math.round(dn/all.length*100);
   var mustLeft=MUST.filter(function(m){return !done(m[0])}),minDone=mins.filter(done).length,reached=!mustLeft.length&&minDone===mins.length;
   var nextKey=(mustLeft[0]&&mustLeft[0][0])||mins.filter(function(k){return !done(k)})[0]||all.filter(function(k){return !done(k)})[0];
   var status=reached?'<span class="sp-s ok">Recommended minimum reached. Everything past the line is a bonus.</span>':
@@ -2199,12 +2239,13 @@ function goStep(key){if(key==="connect"){runGuided();return}if(key==="links"){li
 M.onHeader(function(){
   /* the banner: setup view vs sample view */
   var bar=document.getElementById("demoBanner");if(bar&&M.S.demo){var v=M.view();bar.className="setupbar";
-    var html=v==="setup"?'<span><b>Setup view.</b> This is your board before anything is connected. Follow the bar below, or click any <span class="sbtn-demo">dashed blue button</span> to set up that part.</span><span class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true">Setup</button><button type="button" data-sview="sample" aria-pressed="false">Sample data</button></span>':
+    var html=setupOff()?(v==="setup"?'<span><b>Your board.</b> Setup is done. Switch to Sample data any time to see a filled-in example.</span><span class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true">Your board</button><button type="button" data-sview="sample" aria-pressed="false">Sample data</button></span>':'<span><b>Sample data.</b> A filled-in example. Nothing here is saved.</span><span class="seg" role="group" aria-label="View"><button type="button" data-sview="setup" aria-pressed="false">Your board</button><button type="button" aria-pressed="true">Sample data</button></span>'):v==="setup"?'<span><b>Setup view.</b> This is your board before anything is connected. Follow the bar below, or click any <span class="sbtn-demo">dashed blue button</span> to set up that part.</span><span class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true">Setup</button><button type="button" data-sview="sample" aria-pressed="false">Sample data</button></span>':
       '<span><b>Sample data.</b> Click any <span class="sbtn-demo">dashed blue button</span> to set up your board the way that works for you: your brands, your platforms, your week.</span><span class="seg" role="group" aria-label="View"><button type="button" data-sview="setup" aria-pressed="false">Setup</button><button type="button" aria-pressed="true">Sample data</button></span>';
-    if(bar.dataset.v!==v){bar.innerHTML=html;bar.dataset.v=v}}
+    var bk=v+(setupOff()?"-off":"");if(bar.dataset.v!==bk){bar.innerHTML=html;bar.dataset.v=bk}}
   /* the progress bar, under the header */
   var pg=document.getElementById("setupProg");if(!pg){pg=document.createElement("section");pg.id="setupProg";pg.className="sprog";pg.setAttribute("aria-label","Setup progress");var nav=document.querySelector("nav.tabs");if(nav)nav.parentNode.insertBefore(pg,nav)}
-  pg.hidden=hideProg;if(!hideProg)pg.innerHTML=progHTML();
+  var off=setupOff();document.documentElement.classList.toggle("setup-off",off);
+  pg.hidden=hideProg||off;if(!pg.hidden)pg.innerHTML=progHTML();
   /* quiz button = the first action */
   var row=document.getElementById("addBtn")&&document.getElementById("addBtn").parentNode;
   if(row&&!document.getElementById("quizBtn")){var b=document.createElement("button");b.type="button";b.id="quizBtn";b.setAttribute("data-quiz","");row.insertBefore(b,row.firstChild)}
@@ -2212,17 +2253,19 @@ M.onHeader(function(){
     qb.className="sbtn"+(fin?" done":" solid")+(nextKey()==="connect"?" nextup":"");qb.innerHTML='<span class="tag">'+(fin?"Done":cd?"Continue":"Start")+"</span>"+(fin?"My setup plan":cd?"Continue setting up":"Set up my board")}
   
   /* every setup tab shows its status: hollow = not set up, half = partly, green = done; the next one says Next */
-  var nt=nextTab();document.querySelectorAll("nav.tabs [data-tab]").forEach(function(t){var k=t.dataset.tab;t.classList.remove("recd","ss-none","ss-part","ss-done");if(!STAGES[k])return;var c=secCount(k),n=STAGES[k].length;t.classList.add(c===n?"ss-done":c?"ss-part":"ss-none");if(k===nt)t.classList.add("recd");t.title=(c===n?"Set up":c?"Partly set up ("+c+" of "+n+")":"Not set up yet")})
+  var nt=nextTab();document.querySelectorAll("nav.tabs [data-tab]").forEach(function(t){var k=t.dataset.tab;t.classList.remove("recd","ss-none","ss-part","ss-done");if(!STAGES[k]||off)return;var c=secCount(k),n=STAGES[k].length;t.classList.add(c===n?"ss-done":c?"ss-part":"ss-none");if(k===nt)t.classList.add("recd");t.title=(c===n?"Set up":c?"Partly set up ("+c+" of "+n+")":"Not set up yet")})
   /* quick links: why they're there, and how to add yours */
   var lb=document.getElementById("linkBar"),links=((M.docv("settings/links")||{}).links||[]);
   if(!lb){lb=document.createElement("div");lb.className="linkbar";lb.id="linkBar";var ku=document.getElementById("keepup");if(ku&&ku.parentNode)ku.parentNode.insertBefore(lb,ku.nextSibling)}
-  if(!links.length){lb.hidden=false;lb.innerHTML='<span class="lk-k">Jump to</span><button type="button" class="sbtn'+(nextKey()==="links"?" nextup":"")+'" data-links><span class="tag">Set up</span>Add your quick links</button><span class="lk-why">The tools you open every day, one click from your board.</span>'}
+  if(!links.length&&(done("links")||setupOff())){lb.hidden=true;lb.innerHTML=""}
+  else if(!links.length){lb.hidden=false;lb.innerHTML='<span class="lk-k">Jump to</span><button type="button" class="sbtn'+(nextKey()==="links"?" nextup":"")+'" data-links><span class="tag">Set up</span>Add your quick links</button><span class="lk-why">The tools you open every day, one click from your board.</span>'}
   else if(!lb.querySelector("[data-links]")){lb.insertAdjacentHTML("beforeend",'<button type="button" class="sbtn'+(done("links")?" done":"")+'" data-links><span class="tag">'+(done("links")?"Done":"Set up")+"</span>Make these yours</button>")}
 });
 
 /* Header sync panel: a designed "not connected" state with the prompt button. */
-M.onHeader(function(){if(!isEmpty("sync"))return;var box=document.getElementById("syncLive");if(!box)return;
+M.onHeader(function(){if(!isEmpty("sync")||setupOff())return;var box=document.getElementById("syncLive");if(!box)return;
   box.classList.add("live","notset");
+  if(done("sync.auto")){box.innerHTML='<div class="sl-top"><span><span class="eyebrow">Syncs</span> <span class="chip">Waiting for the first report</span></span><a href="#sync">Full feed</a></div><div class="su-cov" aria-hidden="true">'+new Array(13).join("<i></i>")+'</div><div class="su-body"><span>Your automation is set up. Its first report shows here after it runs.</span></div>';return}
   box.innerHTML='<div class="sl-top"><span><span class="eyebrow">Syncs</span> <span class="chip setupchip">Not connected</span></span><a href="#sync">What is this?</a></div>'+
    '<div class="su-cov" aria-hidden="true">'+new Array(13).join("<i></i>")+'</div>'+
    '<div class="su-body"><span><b>No agent has synced yet.</b> Each scheduled task reports here after it runs, and this strip turns green hour by hour. It’s your proof the work happened.</span>'+
@@ -2252,6 +2295,8 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest)retur
   var sg=t.closest("[data-stage]");if(sg){var p=sg.dataset.stage.split(".");if(p[1]==="custom")customQuiz(p[0]);else stageModal(p[0],p[1]);return}
   var nx=t.closest("[data-next]");if(nx){goStep(nx.dataset.next);return}
   var wz=t.closest("[data-wiz]");if(wz){wizard(wz.dataset.wiz,false);return}
+  if(t.closest("[data-finish]")){ST.finished=true;save();window.scrollTo(0,0);M.toast("Setup guides hidden. Bring them back from Start here.");return}
+  if(t.closest("[data-unfinish]")){delete ST.finished;save();M.toast("Setup guides are back");return}
   if(t.closest("[data-setupall]")){if(hideProg){hideProg=false;set("mhq.hideprog","")}var fin=done("connect")&&!guidedOrder().filter(function(x){return !secDone(x)}).length;if(fin)openQuiz("plan");else runGuided();return}
   if(t.closest("[data-hideprog]")){hideProg=true;set("mhq.hideprog","1");M.render();M.toast("Hidden. The Step 1 button brings back your plan.");return}
   if(t.closest("[data-links]")){linksModal();return}
