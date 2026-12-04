@@ -1882,7 +1882,9 @@ span.sitem{cursor:default}
 .mascot .oct{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 5px rgba(80,130,255,.8)) drop-shadow(0 0 14px rgba(40,90,240,.5)) drop-shadow(0 6px 8px rgba(6,18,63,.35));animation:octglow 2.6s ease-in-out infinite}
 @keyframes octglow{0%,100%{filter:drop-shadow(0 0 5px rgba(59,110,255,.6)) drop-shadow(0 0 10px rgba(40,90,240,.3))}50%{filter:drop-shadow(0 0 9px rgba(90,140,255,.95)) drop-shadow(0 0 20px rgba(40,90,240,.6))}}
 .mascot .bubble{position:relative;background:var(--panel);border:1.5px solid var(--ink);border-radius:16px;padding:8px 12px;font-size:13px;line-height:1.45;color:var(--ink);max-width:46ch;box-shadow:3px 3px 0 var(--ink)}
-.mascot .bubble::before{content:"";position:absolute;left:-9px;bottom:10px;width:14px;height:14px;background:var(--panel);border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg) skew(8deg,8deg)}
+.mascot .bubble::before,.mascot .bubble::after{content:"";position:absolute;width:0;height:0;border-style:solid}
+.mascot .bubble::before{left:-11px;bottom:11px;border-width:8px 11px 8px 0;border-color:transparent var(--ink) transparent transparent}
+.mascot .bubble::after{left:-7px;bottom:13.5px;border-width:5.5px 8px 5.5px 0;border-color:transparent var(--panel) transparent transparent}
 .mascot .bubble b{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
 .mascot.m-sm .m-oct{width:22px;height:37px}.mascot.m-sm .bubble{font-size:12.5px;padding:6px 10px;box-shadow:2px 2px 0 var(--ink)}
 .mascot.m-band{flex-basis:100%}
