@@ -1666,7 +1666,7 @@ window.addEventListener("resize",closePop);
 function cell(b,i){var lbl=b.n?b.full+"/"+b.n:b.extra.length?"·":"",tip=hLab(b.h)+": "+(b.n?b.full+" of "+b.n+" scheduled runs complete":"nothing scheduled")+(b.extra.length?", "+b.extra.length+" other":"");
   return '<button type="button" data-hr="'+i+'" title="'+esc(tip)+'" aria-label="'+esc(tip)+'"><i class="'+b.state+'">'+lbl+"</i><span>"+hLab(b.h)+"</span></button>"}
 var ndOpen=false;
-function header(){var box=$("syncLive");if(!box)return;var all=feed();
+function header(){linkBar();var box=$("syncLive");if(!box)return;var all=feed();
   if(!all.length){box.classList.remove("live");return}
   var c=coverage(all),nudge=all.filter(isNudge)[0],posts=all.filter(function(e){return !isNudge(e)});box.classList.add("live");
   box.innerHTML='<div class="sl-top"><span><span class="eyebrow">Syncs</span> <b>'+c.ful+" of "+c.tot+'</b> <span class="muted">complete · last 12h</span></span><a href="#sync">Full feed</a></div>'+
@@ -1675,9 +1675,11 @@ function header(){var box=$("syncLive");if(!box)return;var all=feed();
     '<div class="sl-feed">'+posts.slice(0,30).map(function(e){var v=verdict(e);return '<button type="button" class="sl-run'+(v.full?"":" bad")+'" data-run="'+esc(e.id)+'" title="'+esc((v.full?"Complete run. ":"Not complete: "+v.why.join(" ")+" ")+(e.summary||""))+'"><span class="m"><span class="dot '+(v.full?"ok":e.status==="error"?"bad":"warn")+'"></span><b>'+esc(label(e))+"</b><em>"+esc(M.when(e.at))+'</em></span><span class="t">'+esc(e.summary||"")+"</span></button>"}).join("")+"</div>";
   var miss=0;c.H.forEach(function(b){b.exp.forEach(function(x){if(!x.silent&&((x.run&&!x.v.full)||(!x.run&&!x.pending)))miss++})});
   var pd=$("syncPillDot"),pt=$("syncPillT");if(pd&&pt){pd.className="dot "+(miss?"bad":"ok");pt.textContent=miss?miss+" run"+(miss===1?"":"s")+" not complete":"Syncs ok"}
-  var lb=$("linkBar");if(!lb){lb=document.createElement("div");lb.className="linkbar";lb.id="linkBar";var ku=$("keepup");if(ku&&ku.parentNode)ku.parentNode.insertBefore(lb,ku.nextSibling)}
+}
+function linkBar(){var lb=$("linkBar");if(!lb){lb=document.createElement("div");lb.className="linkbar";lb.id="linkBar";var ku=$("keepup");if(ku&&ku.parentNode)ku.parentNode.insertBefore(lb,ku.nextSibling)}
   var links=((M.docv("settings/links")||{}).links||[]).filter(function(l){return M.isUrl(l.url)});lb.hidden=!links.length;
-  lb.innerHTML=links.length?'<span class="lk-k">Jump to</span>'+links.map(function(l){return '<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label||l.url)+" ↗</a>"}).join(""):""}
+  var tl=links.filter(function(l){return !l.agent}),ag=links.filter(function(l){return l.agent}),a1=function(l){return '<a href="'+esc(l.url)+'" target="_blank" rel="noopener"'+(l.agent?' class="lk-ag"':"")+'>'+esc(l.label||l.url)+" ↗</a>"};
+  lb.innerHTML=links.length?(tl.length?'<span class="lk-k" title="The tools you open every day, one click away">Your tools</span>'+tl.map(a1).join(""):"")+(ag.length?'<span class="lk-k'+(tl.length?" lk-sep":"")+'" title="Your other Optimized agents and dashboards">Your agents</span>'+ag.map(a1).join(""):""):""}
 M.onHeader(header);
 setInterval(function(){try{header()}catch(e){}},60000);
 
@@ -1795,7 +1797,7 @@ M.SAMPLE=function(){var S=baseSample?baseSample():{settings:{}},st=S.settings,no
   S.story_plans[mon].days[1].title="Where do your notes live?";
   S.story_log={};for(var i=0;i<7;i++){var d=M.addDays(mon,i);if(d<M.today())S.story_log[d]={posted:i!==3,at:at(new Date(d+"T18:00:00").getTime())}}
   st.story_links={links:[{label:"Free guide",url:"https://example.com/guide",note:"Puts them on your mailing list"},{label:"Quiz",url:"https://example.com/quiz",note:"Result arrives by email"},{label:"Book a call",url:"https://example.com/book",note:"20-minute intro call"}]};
-  st.links={links:[{label:"Client portal",url:"https://example.com/portal"},{label:"Design queue",url:"https://example.com/design"},{label:"Brand kit",url:"https://example.com/brand"}]};
+  st.links={links:[{label:"Client portal",url:"https://example.com/portal"},{label:"Design queue",url:"https://example.com/design"},{label:"Brand kit",url:"https://example.com/brand"},{label:"Funnel and Client Journey",url:"https://example.com/funnel",agent:true},{label:"Weekly Work Recap",url:"https://example.com/recap",agent:true}]};
   return S};
 })();
 </script>
@@ -1977,6 +1979,7 @@ textarea.qtext{font:inherit;resize:vertical;min-height:84px}
 .synclive .su-body{padding:4px 12px 12px;display:grid;gap:8px;font-size:13px;color:var(--muted);line-height:1.5}
 .synclive .su-body b{color:var(--ink)}
 .linkbar .lk-why{font-size:12px;color:var(--muted)}
+.linkbar .lk-sep{margin-left:10px;padding-left:12px;border-left:1px solid var(--line,#ddd)}
 .tabs [data-tab].recd::after{content:"Next";margin-left:6px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 6px;vertical-align:1px}
 .pmodal pre,.quiz pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;max-height:40vh;overflow:auto}
 .pmodal ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px;line-height:1.5}
@@ -2500,7 +2503,14 @@ function S2(){var a1=obA(1);return [
  {k:"gcal",t:"Should events go on a Google Calendar?",type:"one",o:[["yes","Yes, my Google Calendar"],["no","No"]],when:function(){return listOf(obA(1).goals).indexOf("events")>=0}},
  {k:"timing",t:"Does anyone track their time with an app like Timing?",h:"Optional. It's only used by the Workday Nudge.",type:"one",o:[["yes","Yes"],["no","No"]],why:"The Workday Nudge only runs when a time-tracking app is connected. Without one it stays off."},
  {k:"links",t:"Which tools do you open every day?",h:"They become one-click links at the top of the board. Add as many as you like.",type:"rows",f:[{k:"label",l:"Name",ph:"Client portal"},{k:"url",l:"Link",ph:"https://",t:"url"}],add:"Add a link",optional:true,
-  why:"The board becomes where the day starts, because everything else is one click away."}]}
+  why:"The board becomes where the day starts, because everything else is one click away."},
+ {k:"agents",t:"Already running any of the other Optimized agents or dashboards?",h:"Paste the link to each one you've set up, and leave the rest empty. They show as links at the top of this board.",type:"rows",fixed:true,optional:true,
+  f:[{k:"name",l:"Agent or dashboard",ro:true},{k:"url",l:"Its link",ph:"https://",t:"url"}],def:function(){return agentRows((M.docv("settings/links")||{}).links)},
+  why:"Everything you've set up opens from one place, so you never hunt for a bookmark."}]}
+var OTHER_AGENTS=["The Optimized Marketing Funnel and Client Journey Dashboard","The Weekly Funnel Digest","The Weekly Work Recap","The Job Scout","The Workday Nudge","The Automated Beast SOP","The Optimized Operations HQ","The Optimized Project Management Dashboard"];
+function agentRows(saved){var by={};listOf(saved).forEach(function(l){if(l.agent)by[l.label]=l.url});return OTHER_AGENTS.map(function(n){return {name:n,url:by[n]||""}})}
+function allLinks(a){var L=listOf(a.links).filter(function(r){return r.label&&/^https?:\/\//.test(r.url||"")}).map(function(r){return {label:r.label,url:r.url}});
+  listOf(a.agents).forEach(function(r){if(r.name&&/^https?:\/\//.test(r.url||""))L.push({label:r.name,url:r.url,agent:true})});return L}
 function s2Prompt(a){var H=listOf(a.handles).filter(function(r){return r.platform&&r.handle});
   var C=H.map(function(r){return "- "+r.platform+" ("+r.handle+(r.brand?", "+r.brand:"")+"): "+(a.access==="connectors"?"connect it under Settings, then Connectors, if it's listed; if not, tell me":"read it through "+(HOW[r.platform]||"Claude's browser"))});
   if(a.email&&a.email!=="none")C.push("- "+(a.email==="other"?a.email_other:a.email)+(a.listname?" (list or tag: "+a.listname+")":"")+": add it under Settings, then Connectors. If it isn't listed, connect it through Zapier.");
@@ -2508,13 +2518,13 @@ function s2Prompt(a){var H=listOf(a.handles).filter(function(r){return r.platfor
   if(a.slack==="yes")C.push("- Slack: add it under Settings, then Connectors. Alerts go to "+(a.slackch||"[channel]"));
   if(a.gcal==="yes")C.push("- Google Calendar: add it under Settings, then Connectors");
   if(a.timing==="yes")C.push("- Timing (time tracking): connect it so the Workday Nudge can run");
-  var L=listOf(a.links).filter(function(r){return r.label&&/^https?:\/\//.test(r.url||"")});
+  var L=allLinks(a);
   return window.MHQ.strict("I use The Optimized Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+s1Line()+
    "Connect these, one at a time, in this order. After each one, prove you can reach it by reading one real thing (for example the latest post's date or the newest subscriber's sign-up date, never the content) and tell me what you read. Then wait for me to say \"next\".\n\n"+C.join("\n")+
    "\n\nWhen everything is connected, save the list into the dashboard's \"settings/connections\" document as: platform, handle, brand, how (browser or connector), checked (date). "+
-   (L.length?"\n\nAlso save my quick links into \"settings/links\" as {links:[{label, url}]}, exactly these and in this order:\n"+L.map(function(r){return "- "+r.label+": "+r.url}).join("\n"):"")+
+   (L.length?"\n\nAlso save my quick links into \"settings/links\" as {links:[{label, url, agent}]}, exactly these and in this order (agent is true only where marked):\n"+L.map(function(r){return "- "+r.label+": "+r.url+(r.agent?" (agent: true)":"")}).join("\n"):"")+
    "\n\nNever post, comment, send, follow or reply from any account. Read only. If a sign-in or a code is needed, stop and let me do it.")}
-function s2Save(a){var L=listOf(a.links).filter(function(r){return r.label&&/^https?:\/\//.test(r.url||"")});if(L.length){M.safe(M.W.set("settings/links",{links:L.map(function(r){return {label:r.label,url:r.url}})}));ST.links=true}legacySync()}
+function s2Save(a){var L=allLinks(a);if(L.length){M.safe(M.W.set("settings/links",{links:L}));ST.links=true}legacySync()}
 
 /* ---------- Step 3: Shape your sections ---------- */
 var SECS=[["cal","Calendar","Every piece you publish, by day, with its steps and owner"],["tasks","Tasks","The next step on every piece, due today or overdue"],["ideas","Trend ideas","Posts you share become ideas you can film"],
@@ -2868,7 +2878,7 @@ M.onHeader(function(){
   var lb=document.getElementById("linkBar"),links=((M.docv("settings/links")||{}).links||[]);
   if(!lb){lb=document.createElement("div");lb.className="linkbar";lb.id="linkBar";var ku=document.getElementById("keepup");if(ku&&ku.parentNode)ku.parentNode.insertBefore(lb,ku.nextSibling)}
   if(!links.length&&(done("links")||setupOff()||!obAll())){lb.hidden=true;lb.innerHTML=""}
-  else if(!links.length){lb.hidden=false;lb.innerHTML='<span class="lk-k">Jump to</span><button type="button" class="sbtn'+(nextKey()==="links"?" nextup":"")+'" data-links><span class="tag">Set up</span>Add your quick links</button><span class="lk-why">The tools you open every day, one click from your board.</span>'}
+  else if(!links.length){lb.hidden=false;lb.innerHTML='<span class="lk-k">Your tools</span><button type="button" class="sbtn'+(nextKey()==="links"?" nextup":"")+'" data-links><span class="tag">Set up</span>Add your quick links</button><span class="lk-why">The tools you open every day, and any other Optimized agents you run, one click from your board.</span>'}
   else if(!lb.querySelector("[data-links]")){lb.insertAdjacentHTML("beforeend",'<button type="button" class="sbtn'+(done("links")?" done":"")+'" data-links><span class="tag">'+(done("links")?"Done":"Set up")+"</span>Make these yours</button>")}
 });
 
@@ -2883,17 +2893,19 @@ M.onHeader(function(){if(!isEmpty("sync")||setupOff())return;var box=document.ge
   var pill=document.getElementById("syncPill");if(pill){pill.hidden=false;document.getElementById("syncPillDot").className="dot";document.getElementById("syncPillT").textContent="Not connected yet"}});
 
 /* Quick links modal: add them right here. */
-function linksModal(){var links=(((M.docv("settings/links")||{}).links)||[]).slice();if(!links.length)links=[{label:"",url:""},{label:"",url:""},{label:"",url:""}];
+function linksModal(){var all=(((M.docv("settings/links")||{}).links)||[]),links=all.filter(function(l){return !l.agent}).slice(),ags=agentRows(all);if(!links.length)links=[{label:"",url:""},{label:"",url:""},{label:"",url:""}];
+  function arows(){return ags.map(function(r,i){return '<label style="display:grid;gap:3px;font-size:12.5px;font-weight:600">'+esc(r.name)+'<input type="url" data-ai="'+i+'" placeholder="https:// (leave empty if you don\'t use it)" value="'+esc(r.url||"")+'"></label>'}).join("")}
   function rows(){return links.map(function(l,i){return '<div class="lkrow"><input type="text" data-li="'+i+'" data-f="label" placeholder="Name, like Client portal" value="'+esc(l.label||"")+'"><input type="url" data-li="'+i+'" data-f="url" placeholder="https://" value="'+esc(l.url||"")+'"><button type="button" class="iconbtn" data-lrm="'+i+'" aria-label="Remove">&times;</button></div>'}).join("")}
   function show(){M.openModal('<div class="pmodal" style="display:grid;gap:12px"><div class="mhead"><h3 id="mTitle">Your quick links</h3><button class="iconbtn" data-close type="button" aria-label="Close">&times;</button></div>'+
     '<div class="ben"><b>Why:</b> the tools you open every day (your client portal, design queue, brand kit, booking page) sit one click from your board, so the board becomes where your day starts.</div>'+
-    '<div id="lkRows" style="display:grid;gap:6px">'+rows()+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between"><button type="button" class="btn" data-ladd>+ Another link</button><span style="display:flex;gap:8px"><button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn primary" data-lsave>Save links</button></span></div>'+
+    '<div id="lkRows" style="display:grid;gap:6px">'+rows()+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between"><button type="button" class="btn" data-ladd>+ Another link</button></div>'+
+    '<h4 style="margin:6px 0 0">Your other Optimized agents</h4><p class="small muted" style="margin:0">Already set up another agent or dashboard from the guides? Paste its link and it shows under Your agents.</p><div style="display:grid;gap:6px">'+arows()+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><span style="display:flex;gap:8px"><button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn primary" data-lsave>Save links</button></span></div>'+
     (M.S.demo?'<p class="small muted" style="margin:0">On this demo, links last until you reload. On your own board they save.</p>':"")+"</div>",
     function(m){m.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",M.closeModal)});
-     m.addEventListener("input",function(e){var t=e.target;if(t.dataset.li!=null)links[+t.dataset.li][t.dataset.f]=t.value});
+     m.addEventListener("input",function(e){var t=e.target;if(t.dataset.li!=null)links[+t.dataset.li][t.dataset.f]=t.value;if(t.dataset.ai!=null)ags[+t.dataset.ai].url=t.value});
      m.querySelector("[data-ladd]").addEventListener("click",function(){links.push({label:"",url:""});show()});
      m.querySelectorAll("[data-lrm]").forEach(function(b){b.addEventListener("click",function(){links.splice(+b.dataset.lrm,1);show()})});
-     m.querySelector("[data-lsave]").addEventListener("click",function(){var L=links.filter(function(l){return l.label&&/^https?:\/\//.test(l.url||"")});
+     m.querySelector("[data-lsave]").addEventListener("click",function(){var L=links.filter(function(l){return l.label&&/^https?:\/\//.test(l.url||"")}).map(function(l){return {label:l.label,url:l.url}}).concat(ags.filter(function(r){return /^https?:\/\//.test(r.url||"")}).map(function(r){return {label:r.name,url:r.url,agent:true}}));
        if(!L.length){M.toast("Add a name and a link that starts with https://");return}
        M.safe(M.W.set("settings/links",{links:L}));ST.links=true;save();M.closeModal();M.toast("Links saved")})})}
   show()}
