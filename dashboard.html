@@ -1866,16 +1866,17 @@ span.sitem{cursor:default}
 .sd-back{margin:0 0 10px}
 .optl{display:block;font-size:11px;color:var(--muted);margin-top:4px;font-weight:500}
 .mascot{display:flex;align-items:flex-end;gap:8px;min-width:0}
-.mascot .m-oct{flex:none;width:44px;height:44px;display:block;animation:octbob 3.2s ease-in-out infinite}
-.mascot .oct{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.15))}
+.mascot .m-oct{flex:none;width:30px;height:50px;display:block;animation:octbob 3.2s ease-in-out infinite}
+.mascot .oct{width:100%;height:100%;display:block;filter:drop-shadow(0 0 6px rgba(59,110,255,.75)) drop-shadow(0 0 14px rgba(40,90,240,.45));animation:octglow 2.6s ease-in-out infinite}
+@keyframes octglow{0%,100%{filter:drop-shadow(0 0 5px rgba(59,110,255,.6)) drop-shadow(0 0 10px rgba(40,90,240,.3))}50%{filter:drop-shadow(0 0 9px rgba(90,140,255,.95)) drop-shadow(0 0 20px rgba(40,90,240,.6))}}
 .mascot .bubble{position:relative;background:var(--panel);border:1.5px solid var(--ink);border-radius:16px;padding:8px 12px;font-size:13px;line-height:1.45;color:var(--ink);max-width:46ch;box-shadow:3px 3px 0 var(--ink)}
 .mascot .bubble::before{content:"";position:absolute;left:-9px;bottom:10px;width:14px;height:14px;background:var(--panel);border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg) skew(8deg,8deg)}
 .mascot .bubble b{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
-.mascot.m-sm .m-oct{width:32px;height:32px}.mascot.m-sm .bubble{font-size:12.5px;padding:6px 10px;box-shadow:2px 2px 0 var(--ink)}
+.mascot.m-sm .m-oct{width:22px;height:37px}.mascot.m-sm .bubble{font-size:12.5px;padding:6px 10px;box-shadow:2px 2px 0 var(--ink)}
 .mascot.m-band{flex-basis:100%}
 .sprog .mascot.m-bar{margin-bottom:2px}
-@keyframes octbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.mascot .m-oct{animation:none}}
+@keyframes octbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.mascot .m-oct,.mascot .oct{animation:none}}
 .hero-setup{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(18px,3vw,34px);margin:14px 0 6px}
 @media (max-width:860px){.hero-setup{grid-template-columns:1fr}}
 .hero-setup .hs-q{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:17px;color:var(--muted);margin:0 0 10px}
@@ -1894,7 +1895,17 @@ span.sitem{cursor:default}
 .hs-brace{width:86%;height:12px;border:2px solid var(--ink);border-top:0}
 .hs-key{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;display:flex;gap:8px;align-items:center;margin:0}
 .hs-key .hs-bar{width:34px}
-.mascot.m-hero{margin-top:6px}
+.mascot.m-hero{margin-top:6px;align-items:center}
+.mascot.m-hero .m-oct{width:44px;height:73px}
+.inds{text-align:left;margin:0;display:grid;gap:10px;justify-items:start}
+.hs-side{display:grid;gap:14px;align-content:center}
+.inds h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.ind-row{display:flex;flex-wrap:wrap;gap:8px}
+.ind{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;box-shadow:0 6px 18px -12px rgba(0,0,0,.35);transition:transform .12s ease-out,border-color .15s,box-shadow .15s}
+.ind:hover{border-color:var(--accent);box-shadow:0 10px 22px -12px rgba(0,0,0,.4)}.ind:active{transform:scale(.97)}
+.ind .arr{color:var(--accent);font-weight:700}
+.ind.on{border-color:var(--accent);background:var(--accent-soft)}
+.ind-more{margin:0;color:var(--muted);font-size:14px}
 .wizk{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .tabs [data-tab].ss-none::before,.tabs [data-tab].ss-part::before,.tabs [data-tab].ss-done::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;box-sizing:border-box}
 .tabs [data-tab].ss-none::before{border:1.5px dashed var(--accent)}
@@ -1936,6 +1947,31 @@ M.setView=function(v){viewNow=v;set("mhq.view",v);var db=M.S&&M.S.db;
   else{try{location.reload()}catch(e){}}};
 
 var LINK="[your Marketing HQ link]";
+
+/* ---------- industries: pick yours, and the plan and every prompt fit it ---------- */
+var INDUSTRIES=[
+ ["agency","Agencies","M4 10h3l7-4v12l-7-4H4zM7 14l1 5"],
+ ["coach","Coaches","M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM5 21c0-4 3-6 7-6s7 2 7 6"],
+ ["contractor","Contractors & builders","M3 20h18M5 20v-6a7 7 0 0 1 14 0v6M12 7V4"],
+ ["creator","Creators","M4 6h11v12H4zM15 10l5-3v10l-5-3"],
+ ["services","Professional services","M4 8h16v11H4zM9 8V5h6v3"],
+ ["wellness","Health & wellness","M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"],
+ ["realestate","Real estate","M4 11 12 4l8 7v9H4zM10 20v-5h4v5"],
+ ["ecommerce","eCommerce","M3 4h2l2 11h11l2-8H6M9 20a1 1 0 1 0 0-.1M17 20a1 1 0 1 0 0-.1"],
+ ["nonprofit","Non-profits","M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10M15 14h6M18 11v6"],
+ ["podcast","Podcasters","M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4"],
+ ["education","Course creators","M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"]];
+var IND_TABS={agency:["cal","sch","drf","ag"],coach:["cal","story","pod","dms"],contractor:["cal","cmt","ag","net"],creator:["cal","sym","story","ugc"],services:["cal","drf","net","pod"],
+  wellness:["cal","cmt","story"],realestate:["cal","story","net","dms"],ecommerce:["cal","cmt","story","ugc"],nonprofit:["cal","cmt","net","story"],podcast:["cal","pod","sym"],education:["cal","sym","story","cmt"]};
+function indName(k){var x=INDUSTRIES.filter(function(i){return i[0]===k})[0];return x?x[1]:""}
+function industry(){var q=quizAns();return (q&&q.industry)||get("mhq.industry")||""}
+function indLine(){var k=industry();return k?"My business: "+indName(k).toLowerCase()+" (a small team).\n\n":""}
+function icon(d){return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'}
+function industriesHTML(){var cur=industry();
+  return '<section class="inds" aria-label="Industries"><h3>What kind of business is this for?</h3><div class="ind-row">'+
+   INDUSTRIES.map(function(x){var on=cur===x[0];return '<button type="button" class="ind'+(on?" on":"")+'" data-ind="'+x[0]+'" aria-pressed="'+on+'">'+icon(x[2])+"<span>"+esc(x[1])+'</span><span class="arr" aria-hidden="true">'+(on?"✓":"→")+"</span></button>"}).join("")+
+   '</div><p class="ind-more">'+(cur?"Set up for "+esc(indName(cur).toLowerCase())+". Pick another any time.":"Not on the list? Pick the closest, or choose Something else in the quiz.")+"</p></section>"}
+M.industry=industry;
 var FEED="At the end of every run, add one report to the \"sync_feed\" collection: at (the time), job, by (this task's name), status (ok, warning or error), summary (one plain line), detail. That's how Marketing HQ shows the run worked.";
 function agentPrompt(does,when,where,extra){
   return "I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nSet up a scheduled task in Claude that "+does+" "+when+".\n\nIt writes into the dashboard's "+where+".\n"+(extra?"\n"+extra+"\n":"")+"\n"+FEED+"\n\nI've never set up a scheduled task before. Walk me through it one step at a time and wait for me to say \"done\" after each step."}
@@ -2080,7 +2116,7 @@ var SQ={
 };
 function sqFor(tab,a){return (SQ[tab]||[]).filter(function(q){return !q.when||q.when(a)})}
 function customPrompt(tab,a){var s=SETUP[tab],L=sqFor(tab,a).map(function(q){var v=a[q.k];return "- "+q.t+" "+(Array.isArray(v)?v.join(", "):(v||"(skipped)"))}).join("\n");
-  return "I'm making the "+s.name+" section of my Marketing HQ fit how I work: "+LINK+"\n\nMy answers:\n"+L+"\n\nChange the section's settings, labels and filters to match"+(a.names?" (one colour and filter per brand: "+a.names+")":"")+", and update the scheduled task that fills it so it follows these answers. Show me what you'll change before you change it."}
+  return indLine()+"I'm making the "+s.name+" section of my Marketing HQ fit how I work: "+LINK+"\n\nMy answers:\n"+L+"\n\nChange the section's settings, labels and filters to match"+(a.names?" (one colour and filter per brand: "+a.names+")":"")+", and update the scheduled task that fills it so it follows these answers. Show me what you'll change before you change it."}
 function customQuiz(tab,onDone,ctx){var a=(merged()[tab+".custom"])||{},i=0,s=SETUP[tab];
   if(typeof a!=="object")a={};
   function body(){var Q=sqFor(tab,a);if(i>=Q.length){
@@ -2112,7 +2148,7 @@ M.customQuiz=customQuiz;
 function fillPrompt(tab){var s=SETUP[tab];if(tab==="cal"||tab==="ugc"||tab==="tasks")return s.prompt;
   return "I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nHere are some "+s.name.toLowerCase()+" entries I already have:\n[paste a list, a sheet link or notes]\n\nAdd each one to the dashboard's \""+s.cols[0]+"\" collection, using the fields that section already uses. Show me the list before you add anything, and never guess details I didn't give you."}
 function autoPrompt(tab){return tab==="cal"?AUTO_CAL:SETUP[tab].prompt}
-function stageModal(tab,st,onDone,ctx){var s=SETUP[tab],key=tab+"."+st,isDone=done(key),P=st==="fill"?fillPrompt(tab):autoPrompt(tab);
+function stageModal(tab,st,onDone,ctx){var s=SETUP[tab],key=tab+"."+st,isDone=done(key),P=indLine()+(st==="fill"?fillPrompt(tab):autoPrompt(tab));
   var steps=st==="fill"?(tab==="cal"?["Press + Add piece for one thing you're publishing, or","copy the prompt and paste in your plan, so Claude adds it for you."]:["Add a few by hand in this tab, or","copy the prompt and paste in what you already have."]):
     ["Copy the prompt and paste it into Claude.","Fill in the [brackets]. Claude sets up the scheduled task with you, one step at a time.","When it has run once, its report shows in Syncs."];
   M.openModal('<div class="pmodal" style="display:grid;gap:12px"><div class="mhead"><h3 id="mTitle">'+esc(STAGE[st].t)+": "+esc(s.name)+'</h3><button class="iconbtn" data-close type="button" aria-label="Close">&times;</button></div>'+
@@ -2185,6 +2221,7 @@ M.startCard=function(tab){var sec=document.getElementById("ox-"+tab);if(!sec)ret
 /* ---------- the quiz ---------- */
 var Q=[
  {k:"names",t:"First, what do you want to call your board?",h:"It goes at the top of the page. Your business name works, or anything you like. You can leave it as Marketing HQ.",type:"names"},
+ {k:"industry",t:"What kind of business is this for?",h:"Pick the closest. Your plan and every prompt will fit it.",multi:1,o:INDUSTRIES.map(function(x){return [x[0],x[1]]}).concat([["other","Something else"]])},
  {k:"goals",t:"What should Marketing HQ help with first?",h:"Pick up to three.",multi:3,o:[["content","Post content consistently"],["clients","Get clients through outreach"],["comments","Answer comments faster"],["podcasts","Get booked on podcasts"],["events","Show up at the right events"],["jobs","Find part-time or fractional roles"],["ugc","Brand deals (UGC)"]]},
  {k:"platforms",t:"Where do you post?",h:"Pick all that apply.",multi:99,o:[["Instagram","Instagram"],["TikTok","TikTok"],["YouTube","YouTube"],["LinkedIn","LinkedIn"],["Facebook","Facebook"],["Pinterest","Pinterest"],["Threads","Threads"],["X","X"],["Substack","Substack"],["Blog","A blog on my website"]]},
  {k:"email",t:"Where does your email list live?",h:"Pick one.",multi:1,o:[["ActiveCampaign","ActiveCampaign"],["Mailchimp","Mailchimp"],["Kit","Kit"],["Flodesk","Flodesk"],["MailerLite","MailerLite"],["Beehiiv","Beehiiv"],["Substack","Substack"],["none","No list yet"]]},
@@ -2194,6 +2231,7 @@ var Q=[
 var GOALTABS={content:["cal","sym","story"],clients:["sch","drf","dms"],comments:["cmt"],podcasts:["pod"],events:["net"],jobs:["job"],ugc:["ugc"]};
 var BROWSER={Instagram:"Instagram (and Facebook): Claude reads them through Meta Business Suite in its browser, signed in as you",TikTok:"TikTok: Claude reads TikTok Studio in its browser, signed in as you",YouTube:"YouTube: Claude reads YouTube Studio in its browser, signed in as you",LinkedIn:"LinkedIn: Claude reads it in its browser, signed in as you",Facebook:"Facebook: through Meta Business Suite in Claude's browser",Pinterest:"Pinterest: in Claude's browser, signed in as you",Threads:"Threads: in Claude's browser, signed in as you",X:"X: in Claude's browser, signed in as you",Substack:"Substack: Claude reads your posts from your Substack's public feed",Blog:"Your blog: Claude reads your site's RSS feed (most sites have one at /feed or /rss)"};
 function buildPlan(a){var plan=[];(a.goals||[]).forEach(function(g){(GOALTABS[g]||[]).forEach(function(t){if(plan.indexOf(t)<0)plan.push(t)})});
+  (IND_TABS[a.industry]||[]).forEach(function(t){if(plan.indexOf(t)<0)plan.push(t)});
   if(!plan.length)plan=["cal"];if(plan.indexOf("sync")<0)plan.push("sync");
   var lim=a.time==="lt2"?2:a.time==="2to5"?3:a.time==="5to10"?4:6;a.plan=plan.slice(0,lim).concat(plan.indexOf("sync")>=lim?["sync"]:[]);return a}
 function connectList(a){var L=[];(a.platforms||[]).forEach(function(p){if(BROWSER[p])L.push(BROWSER[p])});
@@ -2201,7 +2239,7 @@ function connectList(a){var L=[];(a.platforms||[]).forEach(function(p){if(BROWSE
   (a.tools||[]).forEach(function(t){if(t==="Paper"||t==="Notes app")return;L.push(t+": add it in Claude under Settings, then Connectors"+(t==="Google Sheets or Docs"?" (Google Drive)":"")+", so Claude can read it and keep Marketing HQ in step.")});
   return L}
 function bigPrompt(a){var names=a.plan.map(function(t){return SETUP[t].name});
-  return "I'm setting up Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+
+  return "I'm setting up Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+indLine()+
    "About me: I post on "+((a.platforms||[]).join(", ")||"[platforms]")+". My email list is on "+(a.email&&a.email!=="none"?a.email:"nothing yet")+". My ideas and to-dos live in "+((a.tools||[]).join(", ")||"[where]")+". I have "+({lt2:"under 2 hours",["2to5"]:"2 to 5 hours",["5to10"]:"5 to 10 hours",["10plus"]:"more than 10 hours"}[a.time]||"[time]")+" a week for marketing.\n\n"+
    "Help me switch on these parts, in this order, one at a time: "+names.join(", ")+".\n\n"+
    "For each one:\n1. Check which of my accounts and tools you can reach, and tell me exactly what to connect if one is missing.\n2. Set up the scheduled task for it, writing into the dashboard.\n3. Make every task end by adding a report to the dashboard's \"sync_feed\" collection (at, job, by, status, summary, detail).\n4. Run it once so I can see it work, then move to the next part.\n\nNever post, send or reply anything for me. Ask before anything that costs money. Wait for me to say \"done\" after each step."}
@@ -2225,7 +2263,7 @@ function planHTML(a){var C=connectList(a),P=bigPrompt(a);
    '<div><h4>2. What Claude needs to reach</h4>'+(C.length?'<ul>'+C.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>":'<p class="small muted" style="margin:0">Nothing to connect yet. Start by adding pieces by hand.</p>')+'</div>'+
    '<div><h4>3. Paste this into Claude</h4><p class="small muted" style="margin:0 0 6px">One prompt that switches on your parts in order, one step at a time.</p><pre id="qPrompt" style="white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;max-height:36vh;overflow:auto"></pre></div></div>'+
    '<div class="qnav"><button type="button" class="btn" data-qredo>Change my answers</button><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-qcopy>Copy prompt</button><button type="button" class="btn primary" data-qstart>Set up my sections \u2192</button></span></div></div>'}
-function openQuiz(start){var a=quizAns()||{},i=0;var show=function(){
+function openQuiz(start){var a=quizAns()||{},i=0;if(!a.industry&&get("mhq.industry"))a.industry=get("mhq.industry");var show=function(){
    M.openModal(i<Q.length?quizStep(a,i):planHTML(a),function(m){m.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",M.closeModal)});var pre=m.querySelector("#qPrompt");if(pre)pre.textContent=bigPrompt(a)})};
   if(start!=="plan"||!a.plan)i=0;else i=Q.length;show();
   var modal=document.getElementById("modal");modal.onclick=function(e){var t=e.target;
@@ -2246,6 +2284,7 @@ function openQuiz(start){var a=quizAns()||{},i=0;var show=function(){
 M.openQuiz=openQuiz;
 
 /* names and mascot */
+
 /* ---------- the board's own name (from the first quiz question) ---------- */
 function boardNames(){try{return JSON.parse(get("mhq.names")||"null")||{}}catch(e){return {}}}
 function applyNames(){var n=boardNames(),el=document.getElementById("boardName"),bl=document.getElementById("brandLine");
@@ -2255,8 +2294,8 @@ function applyNames(){var n=boardNames(),el=document.getElementById("boardName")
 M.onHeader(applyNames);
 
 /* ---------- the mascot: a little octahedron that talks in speech bubbles ---------- */
-var OCT='<svg class="oct" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 44 24 24 45 4 24Z" fill="var(--accent)"/><path d="M24 3 30 24 24 45 18 24Z" fill="var(--accent-ink)" opacity=".22"/><path d="M4 24h40" stroke="var(--accent-ink)" stroke-opacity=".35" stroke-width="1.5"/><circle cx="19" cy="20" r="2.6" fill="#fff"/><circle cx="29" cy="20" r="2.6" fill="#fff"/><circle cx="19.6" cy="20.4" r="1.2" fill="#111"/><circle cx="29.6" cy="20.4" r="1.2" fill="#111"/><path d="M20.5 27.5q3.5 3 7 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
-function mascot(text,cls){return '<div class="mascot'+(cls?" "+cls:"")+'"><span class="m-oct" title="Octi">'+OCT+'</span><div class="bubble"><b>Octi</b>'+esc(text)+"</div></div>"}
+var OCT='<svg class="oct" viewBox="0 0 40 66" aria-hidden="true"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB2FF"/><stop offset="1" stop-color="#2450C8"/></linearGradient><linearGradient id="gB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F74E8"/><stop offset="1" stop-color="#132E8A"/></linearGradient><linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D3FA8"/><stop offset="1" stop-color="#0A1A5C"/></linearGradient><linearGradient id="gD" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16348F"/><stop offset="1" stop-color="#06123F"/></linearGradient></defs><g fill-opacity=".86"><path d="M20 2 3 31 20 36Z" fill="url(#gA)"/><path d="M20 2 37 31 20 36Z" fill="url(#gB)"/><path d="M3 31 20 36 20 64Z" fill="url(#gC)"/><path d="M37 31 20 36 20 64Z" fill="url(#gD)"/></g><path d="M20 6 9 29 20 32Z" fill="#CFE2FF" opacity=".35"/><path d="M20 2 3 31 20 64 37 31Z" fill="none" stroke="#A9C9FF" stroke-opacity=".7" stroke-width=".8" stroke-linejoin="round"/><path d="M3 31 20 36 37 31M20 2v62" fill="none" stroke="#DCEAFF" stroke-opacity=".35" stroke-width=".6"/></svg>';
+function mascot(text,cls){return '<div class="mascot'+(cls?" "+cls:"")+'"><span class="m-oct">'+OCT+'</span><div class="bubble">'+esc(text)+"</div></div>"}
 M.mascot=mascot;
 var TIPS={cal:"Three pieces with real dates beat a perfect plan that lives in your head.",
  tasks:"This tab fills itself from the Calendar. Tick one step a day and you’re already ahead.",
@@ -2276,15 +2315,15 @@ var TIPS={cal:"Three pieces with real dates beat a perfect plan that lives in yo
 M.TIPS=TIPS;
 
 /* ---------- the intro: what this board is, said with some confidence ---------- */
-function heroHTML(){var dots=function(n){var h="";for(var i=0;i<n;i++)h+="<i></i>";return h};
-  return '<section class="hero-setup" aria-label="About this board"><div class="hs-copy"><p class="hs-q">Stop checking five tools to find out what happened this week.</p>'+
-   '<h2>Starts with you.<br>Grows with your team.</h2>'+
-   '<p>Your calendar, ideas, comments, outreach and the proof that every automation ran, on one page. You decide what gets made and sent. The agents keep the lists full, and every run reports in, so nothing fails quietly.</p>'+
+function heroHTML(){
+  return '<section class="hero-setup" aria-label="About this board"><div class="hs-copy"><p class="hs-q">For small businesses that do their own marketing.</p>'+
+   '<h2>Your marketing, on one page.</h2>'+
+   '<p>Your calendar, ideas, comments, outreach and the proof that every automation ran. You decide what gets made and sent. The agents keep the lists full, and every run reports in, so nothing fails quietly.</p>'+
    '<div class="hs-act"><button type="button" class="sbtn solid" data-setupall><span class="tag">Start</span>Set up my board</button><button type="button" class="lnk" data-herohide>Hide this intro</button></div></div>'+
-   '<div class="hs-fig" aria-hidden="true"><div class="hs-cols">'+[["Just you",1],["You + an assistant",2],["A small team",6],["A growing team",12]].map(function(c){return '<div class="hs-col"><div class="hs-dots n'+c[1]+'">'+dots(c[1])+'</div><span class="hs-bar"></span><b>'+c[0]+"</b></div>"}).join("")+
-   '</div><div class="hs-brace"></div><p class="hs-key"><span class="hs-bar"></span> = the same board at every size</p>'+mascot("Hi, I’m Octi. Press the big button and I’ll walk you through every part, one at a time.","m-hero")+"</div></section>"}
+   '<div class="hs-side">'+industriesHTML()+mascot(industry()?"Good. Your plan and every prompt now fit "+indName(industry()).toLowerCase()+". Press the big button when you\u2019re ready.":"Pick yours first. The setup plan and every prompt change to fit it.","m-hero")+"</div></section>"}
 M.onHeader(function(){var off=setupOff(),hid=!!merged().heroHidden,ex=document.getElementById("heroSetup");
   if(off||hid||(M.S.demo&&M.view()==="sample")){if(ex)ex.remove();return}
+  if(ex){var sd=ex.querySelector(".hs-side"),nh=heroHTML();if(sd){var tmp=document.createElement("div");tmp.innerHTML=nh;var ns=tmp.querySelector(".hs-side");if(ns&&sd.innerHTML!==ns.innerHTML)sd.innerHTML=ns.innerHTML}}
   if(!ex){var w=document.querySelector(".wrap");var hdr=document.querySelector("header.top");if(!w||!hdr)return;var d=document.createElement("div");d.id="heroSetup";d.innerHTML=heroHTML();hdr.parentNode.insertBefore(d,hdr)}});
 
 /* ---------- walk-through: one section's steps in a row, or every recommended section in order ---------- */
@@ -2391,6 +2430,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest)retur
   var se=t.closest(SETUP_SEL);if(se){var a=setupAction(se);if(!a)return;e.preventDefault();
     if(M.S.demo&&M.view()==="sample"){var tab=M.tab;M.setView("setup");setTimeout(function(){if(M.tab!==tab)M.show(tab);act(a[0],a[1])},150);return}
     act(a[0],a[1]);return}
+  var ind=t.closest("[data-ind]");if(ind){var k=ind.dataset.ind,qa=quizAns()||{};qa.industry=k;set("mhq.quiz",JSON.stringify(qa));set("mhq.industry",k);M.render();openQuiz("");M.toast("Set up for "+indName(k).toLowerCase());return}
   if(t.closest("[data-herohide]")){ST.heroHidden=true;save();var hx=document.getElementById("heroSetup");if(hx)hx.remove();return}
   if(t.closest("[data-finish]")){ST.finished=true;save();window.scrollTo(0,0);M.toast("Setup guides hidden. Bring them back from Start here.");return}
   if(t.closest("[data-unfinish]")){delete ST.finished;save();M.toast("Setup guides are back");return}
