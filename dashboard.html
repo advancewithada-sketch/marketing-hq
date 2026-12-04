@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Marketing HQ</title>
+<title>The Optimized Marketing HQ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -227,7 +227,7 @@ footer.foot{border-top:1px solid var(--line);margin-top:28px;padding:16px 0 28px
   <header class="top">
     <div>
       <span class="eyebrow" id="brandLine">Your business · Content ops</span>
-      <h1><span id="boardName">Marketing <em>HQ</em></span> <a class="syncpill" id="syncPill" href="#sync" hidden><span class="dot" id="syncPillDot"></span><span id="syncPillT"></span></a></h1>
+      <h1><span id="boardName">The Optimized Marketing <em>HQ</em></span> <a class="syncpill" id="syncPill" href="#sync" hidden><span class="dot" id="syncPillDot"></span><span id="syncPillT"></span></a></h1>
       <a class="keepup" id="keepup" href="#statpie"><span class="muted small">Keeping up</span> <b id="kuPct">-</b> <span class="muted small" id="kuSub">Loading</span></a>
     </div>
     <div class="topright">
@@ -577,11 +577,11 @@ function markIdea(idx,flag){var l=latestBank();if(!l)return;var items=(l.items||
   M.safe(p.then(function(){M.toast(flag==="added"?"On the calendar for "+M.fmt(nextWeekday()):"Dismissed")}))}
 
 /* ---------- start here (was: playbook) ---------- */
-var SH_GUIDE=[["Look around first", "Everything you see right now is made-up sample data. Click anything, open any section, press any button. Nothing breaks and nothing is saved."], ["Pick ONE section", "Posting content? Start with <b>Calendar</b>. Need clients? Start with <b>Outreach tracker</b>. Ignore every other tab for now. You can add the next one in a week."], ["Make it about your business", "Copy the first prompt below (<b>Make Marketing HQ mine</b>) into Claude, answer its questions, and add what it gives you with <b>+ Add piece</b>."], ["Open it for five minutes a day", "Go to <b>Tasks</b>, do the top item, tick it off. That's the whole habit."], ["Let an agent fill it when you're ready", "Each free guide sets up ONE agent that fills one section on a schedule. Its reports land in <b>Syncs</b>, so you can see it ran."]],SH_READ=[["Colored chips", "Where a piece is: not started, in progress, ready for review, scheduled, done. Ticking a step moves it along for you."], ["Keeping up %", "Top left. The share of this week's pieces that are done or scheduled. Aim for 100% by Friday."], ["The Syncs pill", "Next to the title. Green means your agents ran. Amber or red means one needs a look: click it to see which."], ["About this section", "Every section opens with a short card: what it does, why it matters and what to do first. Hide it once you've got it."]],SH_PROMPTS=[["Make Marketing HQ mine", "Do this one first. It turns the sample dashboard into a plan for your business.", "I'm setting up Marketing HQ, a dashboard that keeps my marketing in one place (a content calendar, tasks, an idea bank, comments and outreach). Interview me ONE question at a time, no more than 8 questions: what I sell, who buys it, where I post, how much time I really have each week, who helps me, and what I want my marketing to do in the next 90 days.\n\nThen give me:\n1. One line that describes my business, for the top of the dashboard.\n2. A weekly rhythm with one job per weekday, each under 60 minutes.\n3. The 3 kinds of content I should make every week, and why.\n4. The first 5 pieces to add to my calendar, each with a title, a type, a platform and a date.\n\nKeep it simple enough that I can start tomorrow. Don't invent facts about my business; ask me instead."], ["Find what you should talk about", "Writes your Charter: the topics that are clearly yours. The Idea Symposium uses it to sort your ideas.", "Help me write the content Charter for my business. Ask me up to 5 questions about what I do, what clients thank me for, and what I'm tired of seeing in my industry.\n\nThen give me:\n- IN: 3 topics that are clearly mine, each with 4 trigger words.\n- EDGE: 2 topics I can touch now and then.\n- OUT: 3 topics I should stay away from, even if they'd get views.\n- 4 quick tests I can run on any new idea to check it belongs.\n\nUse my words where you can."], ["Turn my notes into ideas", "For the Idea Symposium bank. Paste in whatever you've got: voice notes, client questions, screenshots of your notes app.", "Here are my rough notes, voice-memo transcripts and questions clients asked me this month:\n\n[paste them here]\n\nTurn them into 10 content ideas. For each one give me a title, a one-line summary, and the one question I'd answer on camera to tell it. Use ONLY what I gave you. Don't invent stories, numbers or client details. If an idea needs a detail I didn't give, mark it [fill in: ...]."], ["Plan my week", "Use on Monday morning with your Calendar in front of you.", "Here's what's on my content calendar this week:\n\n[paste or list the pieces, with dates and status]\n\nI have [number] hours for marketing this week. Tell me what to cut, what to batch together, and the ONE piece that matters most. Then give me a day-by-day order of work that fits my hours."], ["Who should I reach out to?", "For the outreach tabs. Gets you a clear ideal client and a first message that sounds like you.", "Help me get specific about who to reach out to. Ask me up to 6 questions about my best past clients and what they hired me for.\n\nThen give me:\n1. My ideal client in 2 sentences.\n2. 10 kinds of businesses, people or podcasts that fit, and where to find them.\n3. A short first message (under 90 words) that sounds like a person, not a template, with one easy question at the end.\n\nNo hype words, no fake urgency."], ["My Friday review", "Five minutes at the end of the week, so next week starts with a plan.", "Here's my week from Marketing HQ:\n- Keeping up: [%]\n- What went out: [list]\n- Comments or replies worth noting: [list]\n- Anything that didn't run or got skipped: [list]\n\nGive me, in 5 lines: 2 wins, 1 thing to fix, and the one focus for next week. Be honest and keep it short."], ["Put it online with real data", "When you're ready to stop using sample data. You'll need a Claude account.", "I've attached dashboard.html from Marketing HQ. Publish it as an artifact with the database turned on, change nothing in the file, and give me the link. Then tell me in plain steps how to point a scheduled task at it so the task can write into the dashboard."], ["Set up one agent", "Swap in the section you picked. Every free guide walks through one agent.", "I want an agent to fill the [Calendar / Idea Symposium / Comments / Outreach / Jobs] part of my Marketing HQ dashboard. I've never set up a scheduled AI task before. Walk me through it one step at a time and wait for me to say 'done' after each step. Use the free guide here as the source: https://www.theoptimized.ceo/guides"]];
+var SH_GUIDE=[["Look around first", "Everything you see right now is made-up sample data. Click anything, open any section, press any button. Nothing breaks and nothing is saved."], ["Pick ONE section", "Posting content? Start with <b>Calendar</b>. Need clients? Start with <b>Outreach tracker</b>. Ignore every other tab for now. You can add the next one in a week."], ["Make it about your business", "Copy the first prompt below (<b>Make Marketing HQ mine</b>) into Claude, answer its questions, and add what it gives you with <b>+ Add piece</b>."], ["Open it for five minutes a day", "Go to <b>Tasks</b>, do the top item, tick it off. That's the whole habit."], ["Let an agent fill it when you're ready", "Each free guide sets up ONE agent that fills one section on a schedule. Its reports land in <b>Syncs</b>, so you can see it ran."]],SH_READ=[["Colored chips", "Where a piece is: not started, in progress, ready for review, scheduled, done. Ticking a step moves it along for you."], ["Keeping up %", "Top left. The share of this week's pieces that are done or scheduled. Aim for 100% by Friday."], ["The Syncs pill", "Next to the title. Green means your agents ran. Amber or red means one needs a look: click it to see which."], ["About this section", "Every section opens with a short card: what it does, why it matters and what to do first. Hide it once you've got it."]],SH_PROMPTS=[["Make Marketing HQ mine", "Do this one first. It turns the sample dashboard into a plan for your business.", "I'm setting up The Optimized Marketing HQ, a dashboard that keeps my marketing in one place (a content calendar, tasks, an idea bank, comments and outreach). Interview me ONE question at a time, no more than 8 questions: what I sell, who buys it, where I post, how much time I really have each week, who helps me, and what I want my marketing to do in the next 90 days.\n\nThen give me:\n1. One line that describes my business, for the top of the dashboard.\n2. A weekly rhythm with one job per weekday, each under 60 minutes.\n3. The 3 kinds of content I should make every week, and why.\n4. The first 5 pieces to add to my calendar, each with a title, a type, a platform and a date.\n\nKeep it simple enough that I can start tomorrow. Don't invent facts about my business; ask me instead."], ["Find what you should talk about", "Writes your Charter: the topics that are clearly yours. The Idea Symposium uses it to sort your ideas.", "Help me write the content Charter for my business. Ask me up to 5 questions about what I do, what clients thank me for, and what I'm tired of seeing in my industry.\n\nThen give me:\n- IN: 3 topics that are clearly mine, each with 4 trigger words.\n- EDGE: 2 topics I can touch now and then.\n- OUT: 3 topics I should stay away from, even if they'd get views.\n- 4 quick tests I can run on any new idea to check it belongs.\n\nUse my words where you can."], ["Turn my notes into ideas", "For the Idea Symposium bank. Paste in whatever you've got: voice notes, client questions, screenshots of your notes app.", "Here are my rough notes, voice-memo transcripts and questions clients asked me this month:\n\n[paste them here]\n\nTurn them into 10 content ideas. For each one give me a title, a one-line summary, and the one question I'd answer on camera to tell it. Use ONLY what I gave you. Don't invent stories, numbers or client details. If an idea needs a detail I didn't give, mark it [fill in: ...]."], ["Plan my week", "Use on Monday morning with your Calendar in front of you.", "Here's what's on my content calendar this week:\n\n[paste or list the pieces, with dates and status]\n\nI have [number] hours for marketing this week. Tell me what to cut, what to batch together, and the ONE piece that matters most. Then give me a day-by-day order of work that fits my hours."], ["Who should I reach out to?", "For the outreach tabs. Gets you a clear ideal client and a first message that sounds like you.", "Help me get specific about who to reach out to. Ask me up to 6 questions about my best past clients and what they hired me for.\n\nThen give me:\n1. My ideal client in 2 sentences.\n2. 10 kinds of businesses, people or podcasts that fit, and where to find them.\n3. A short first message (under 90 words) that sounds like a person, not a template, with one easy question at the end.\n\nNo hype words, no fake urgency."], ["My Friday review", "Five minutes at the end of the week, so next week starts with a plan.", "Here's my week from Marketing HQ:\n- Keeping up: [%]\n- What went out: [list]\n- Comments or replies worth noting: [list]\n- Anything that didn't run or got skipped: [list]\n\nGive me, in 5 lines: 2 wins, 1 thing to fix, and the one focus for next week. Be honest and keep it short."], ["Put it online with real data", "When you're ready to stop using sample data. You'll need a Claude account.", "I've attached dashboard.html from Marketing HQ. Publish it as an artifact with the database turned on, change nothing in the file, and give me the link. Then tell me in plain steps how to point a scheduled task at it so the task can write into the dashboard."], ["Set up one agent", "Swap in the section you picked. Every free guide walks through one agent.", "I want an agent to fill the [Calendar / Idea Symposium / Comments / Outreach / Jobs] part of my Marketing HQ dashboard. I've never set up a scheduled AI task before. Walk me through it one step at a time and wait for me to say 'done' after each step. Use the free guide here as the source: https://www.theoptimized.ceo/guides"]];
 /* Every prompt on the board ends with the same rules, so Claude makes the same change for everyone who uses it. */
 var STRICT="\n\n---\nRules (follow every one, every time):\n"+
  "1. Do exactly what this message asks and nothing else. No extra sections, features, buttons, wording or ideas I didn't ask for.\n"+
- "2. Don't change Marketing HQ's design. Keep the layout, fonts, colours, spacing, labels and section names exactly as they are. Several people use this board, so it has to look and work the same for all of us.\n"+
+ "2. Don't change The Optimized Marketing HQ's design. Keep the layout, fonts, colours, spacing, labels and section names exactly as they are. Several people use this board, so it has to look and work the same for all of us.\n"+
  "3. Use only the collection names, field names and formats written in this message. Don't rename, add or remove any.\n"+
  "4. Don't make anything up: no invented posts, names, numbers, dates, links or results. If you suggest something (like a date), label it as a suggestion and wait for my yes. If anything is missing or unclear, stop and ask me.\n"+
  "5. Before you change anything, show me the exact list of changes. Change nothing until I say yes.\n"+
@@ -592,7 +592,7 @@ MHQ.strict=strict;
 SH_PROMPTS.forEach(function(x){x[2]=strict(x[2])});
 M.copyText=function(txt,btn){var lab=btn.textContent,done=function(){btn.textContent="Copied";setTimeout(function(){btn.textContent=lab},1500)},fb=function(){var pre=btn.closest(".prompt")&&btn.closest(".prompt").querySelector("pre");if(pre){var r=document.createRange();r.selectNodeContents(pre);var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);btn.textContent="Selected: press Ctrl/Cmd+C"}};try{navigator.clipboard.writeText(txt).then(done,fb)}catch(e){fb()}};
 function startHere(){
-  return '<div class="sechead"><span class="eyebrow">Start here</span><h2>How to use Marketing HQ</h2><p>One page for your marketing: what\u2019s planned, what\u2019s done, and what needs you. Five steps, then it\u2019s yours.</p></div>'+
+  return '<div class="sechead"><span class="eyebrow">Start here</span><h2>How to use The Optimized Marketing HQ</h2><p>One page for your marketing: what\u2019s planned, what\u2019s done, and what needs you. Five steps, then it\u2019s yours.</p></div>'+
    '<div class="grid2"><div class="panel"><h3>Five easy steps</h3><ol class="steps5">'+SH_GUIDE.map(function(g){return '<li><b>'+esc(g[0])+'</b><span>'+g[1]+'</span></li>'}).join("")+'</ol></div>'+
    '<div class="panel"><h3>How to read this page</h3><dl class="readl">'+SH_READ.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join("")+'</dl></div></div>'+
    '<div class="panel"><h3>Prompts to make it yours</h3><p class="muted small">Copy one, paste it into Claude (or any AI chat you use), and answer its questions. Change anything in [brackets] first. Each one ends with something you can put straight into the dashboard.</p><div class="prompts">'+
@@ -1914,7 +1914,7 @@ span.sitem{cursor:default}
 .obs button{width:100%;height:100%;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:4px 10px;align-items:start;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;transition:border-color .15s,transform .12s ease-out}
 .obs button:hover{border-color:var(--accent)}.obs button:active{transform:scale(.98)}
 .obn{grid-row:1 / span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;border:2px solid var(--ink);background:var(--panel)}
-.obt{display:grid;gap:2px;min-width:0}.obt b{font-size:14px}.obt small{color:var(--muted);font-size:12px;line-height:1.4}
+.obt{display:grid;gap:2px;min-width:0}.obt .obmin{color:var(--accent);font-weight:600}.obt b{font-size:14px}.obt small{color:var(--muted);font-size:12px;line-height:1.4}
 .obst{grid-column:2;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .obs.next button{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.obs.next .obn{background:var(--accent);border-color:var(--accent);color:#fff}.obs.next .obst{color:var(--accent)}
 .obs.done .obn{background:var(--ok);border-color:var(--ok);color:#fff}.obs.done .obst{color:var(--ok)}
@@ -2012,7 +2012,7 @@ M.setView=function(v){viewNow=v;set("mhq.view",v);var db=M.S&&M.S.db;
   if(M.S.demo&&db&&db._reset){db._reset(v==="sample"&&M.SAMPLE?M.SAMPLE():{});var b=document.getElementById("demoBanner");if(b)b.dataset.v="";M.render();window.scrollTo(0,0);M.toast(v==="sample"?"Showing sample data":"Switched to setup view")}
   else{try{location.reload()}catch(e){}}};
 
-var LINK="[your Marketing HQ link]";
+var LINK="[your Optimized Marketing HQ link]";
 
 /* ---------- industries: pick yours, and the plan and every prompt fit it ---------- */
 var INDUSTRIES=[
@@ -2039,22 +2039,22 @@ function industriesHTML(){var cur=industry();
    INDUSTRIES.map(function(x){var on=cur===x[0];return '<button type="button" class="ind'+(on?" on":"")+'" data-ind="'+x[0]+'" aria-pressed="'+on+'">'+icon(x[2])+"<span>"+esc(x[1])+'</span><span class="arr" aria-hidden="true">'+(on?"✓":"→")+"</span></button>"}).join("")+
    '</div><p class="ind-more">'+(cur?"Set up for "+esc(indName(cur).toLowerCase())+". Pick another any time.":"Not on the list? Pick the closest, or choose Something else in the quiz.")+"</p></section>"}
 M.industry=industry;
-var FEED="At the end of every run, add one report to the \"sync_feed\" collection: at (the time), job, by (this task's name), status (ok, warning or error), summary (one plain line), detail. That's how Marketing HQ shows the run worked.";
+var FEED="At the end of every run, add one report to the \"sync_feed\" collection: at (the time), job, by (this task's name), status (ok, warning or error), summary (one plain line), detail. That's how The Optimized Marketing HQ shows the run worked.";
 function agentPrompt(does,when,where,extra){
-  return "I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nSet up a scheduled task in Claude that "+does+" "+when+".\n\nIt writes into the dashboard's "+where+".\n"+(extra?"\n"+extra+"\n":"")+"\n"+FEED+"\n\nI've never set up a scheduled task before. Walk me through it one step at a time and wait for me to say \"done\" after each step."}
+  return "I use The Optimized Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nSet up a scheduled task in Claude that "+does+" "+when+".\n\nIt writes into the dashboard's "+where+".\n"+(extra?"\n"+extra+"\n":"")+"\n"+FEED+"\n\nI've never set up a scheduled task before. Walk me through it one step at a time and wait for me to say \"done\" after each step."}
 
 var SETUP={
  cal:{name:"Calendar",cols:["items","sym_days"],empty:"Nothing planned yet",
   why:"Every post, video and email you publish, on one calendar with its steps. Once a few pieces are on it, you'll see a slow week coming.",
   need:"You. Add pieces by hand, or let Claude turn your plan into calendar cards.",
   steps:["Press + Add piece for the next thing you're publishing.","Or copy the prompt and paste in your content plan, notes or a doc link.","Come back here: every piece shows on its day, with its steps."],
-  prompt:"I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nHere is what I'm planning to publish over the next 2 weeks:\n[paste your plan, notes or a doc link]\n\nAdd each piece to the dashboard's \"items\" collection with: title, type (Video, Carousel, Post, Email, Blog post), platform, date (YYYY-MM-DD), owner, status \"not_started\", steps {}.\n\nIf a piece has no date, suggest one so I post no more than [number] times a week. Show me the list before you add anything.",
+  prompt:"I use The Optimized Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nHere is what I'm planning to publish over the next 2 weeks:\n[paste your plan, notes or a doc link]\n\nAdd each piece to the dashboard's \"items\" collection with: title, type (Video, Carousel, Post, Email, Blog post), platform, date (YYYY-MM-DD), owner, status \"not_started\", steps {}.\n\nIf a piece has no date, suggest one so I post no more than [number] times a week. Show me the list before you add anything.",
   manual:"Add piece"},
  tasks:{name:"Tasks",cols:["items"],empty:"No steps to do yet",
   why:"The next step on every piece, grouped by the day it's due. It fills itself from your Calendar.",
   need:"Pieces on your Calendar. Nothing to connect.",
   steps:["Put a few pieces on the Calendar first.","Open a piece and tick a step: it moves along here.","Make this your 5-minute morning check."],
-  prompt:"I have these pieces planned this week:\n[list them]\n\nBreak each one into 3 to 5 small steps I can tick off (outline, record, edit, caption, schedule), with how long each should take, so I can add them in Marketing HQ.",goto:"cal"},
+  prompt:"I have these pieces planned this week:\n[list them]\n\nBreak each one into 3 to 5 small steps I can tick off (outline, record, edit, caption, schedule), with how long each should take, so I can add them in The Optimized Marketing HQ.",goto:"cal"},
  ideas:{name:"Trend ideas",cols:["trend_shortlists"],empty:"No trend ideas yet",
   why:"Posts you save from other creators, turned into hooks you could film this week, each with a reason it's worth testing.",
   need:"<b>Somewhere you already save posts</b>: a Slack channel, an email folder or a note.",
@@ -2119,7 +2119,7 @@ var SETUP={
   why:"Proof your agents ran. Every scheduled task adds a report here after each run, so a failed run can't hide.",
   need:"<b>One scheduled task</b> in Claude. Any section's setup prompt gives you one.",
   steps:["Set up any one section with its prompt (Calendar or Comments is a good first).","Make sure its prompt ends with the sync-feed step (they all do).","After its first run, the hour strip turns green."],
-  prompt:"I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nI have these scheduled tasks in Claude:\n[list them, or ask me]\n\nAdd this step to the end of each one, so they report into the dashboard:\n\n\""+FEED+"\"\n\nThen run one task now, so I can see its first report in Syncs. Walk me through it one step at a time."}
+  prompt:"I use The Optimized Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nI have these scheduled tasks in Claude:\n[list them, or ask me]\n\nAdd this step to the end of each one, so they report into the dashboard:\n\n\""+FEED+"\"\n\nThen run one task now, so I can see its first report in Syncs. Walk me through it one step at a time."}
 };
 
 M.SETUP=SETUP;
@@ -2183,7 +2183,7 @@ var SQ={
 };
 function sqFor(tab,a){return (SQ[tab]||[]).filter(function(q){return !q.when||q.when(a)})}
 function customPrompt(tab,a){var s=SETUP[tab],L=sqFor(tab,a).map(function(q){var v=a[q.k];return "- "+q.t+" "+(Array.isArray(v)?v.join(", "):(v||"(skipped)"))}).join("\n");
-  return window.MHQ.strict(indLine()+"I'm making the "+s.name+" section of my Marketing HQ fit how I work: "+LINK+"\n\nMy answers:\n"+L+"\n\nChange the section's settings, labels and filters to match"+(a.names?" (one colour and filter per brand: "+a.names+")":"")+", and update the scheduled task that fills it so it follows these answers. Show me what you'll change before you change it.")}
+  return window.MHQ.strict(indLine()+"I'm making the "+s.name+" section of my Optimized Marketing HQ fit how I work: "+LINK+"\n\nMy answers:\n"+L+"\n\nChange the section's settings, labels and filters to match"+(a.names?" (one colour and filter per brand: "+a.names+")":"")+", and update the scheduled task that fills it so it follows these answers. Show me what you'll change before you change it.")}
 function customQuiz(tab,onDone,ctx){var a=(merged()[tab+".custom"])||{},i=0,s=SETUP[tab];
   if(typeof a!=="object")a={};
   function body(){var Q=sqFor(tab,a);if(i>=Q.length){
@@ -2213,7 +2213,7 @@ M.customQuiz=customQuiz;
 
 /* ---------- prompt modals for "Fill it" and "Automate it" ---------- */
 function fillPrompt(tab){var s=SETUP[tab];if(tab==="cal"||tab==="ugc"||tab==="tasks")return s.prompt;
-  return "I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nHere are some "+s.name.toLowerCase()+" entries I already have:\n[paste a list, a sheet link or notes]\n\nAdd each one to the dashboard's \""+s.cols[0]+"\" collection, using the fields that section already uses. Show me the list before you add anything, and never guess details I didn't give you."}
+  return "I use The Optimized Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nHere are some "+s.name.toLowerCase()+" entries I already have:\n[paste a list, a sheet link or notes]\n\nAdd each one to the dashboard's \""+s.cols[0]+"\" collection, using the fields that section already uses. Show me the list before you add anything, and never guess details I didn't give you."}
 function autoPrompt(tab){return tab==="cal"?AUTO_CAL:SETUP[tab].prompt}
 function stageModal(tab,st,onDone,ctx){var s=SETUP[tab],key=tab+"."+st,isDone=done(key),P=window.MHQ.strict(indLine()+(st==="fill"?fillPrompt(tab):autoPrompt(tab)));
   var steps=st==="fill"?(tab==="cal"?["Press + Add piece for one thing you're publishing, or","copy the prompt and paste in your plan, so Claude adds it for you."]:["Add a few by hand in this tab, or","copy the prompt and paste in what you already have."]):
@@ -2251,7 +2251,10 @@ function actsHTML(tab){return statusHTML(tab,false)}
 
 /* ---------- every empty panel that needs setup: a "Not set up" frame and the button that fills it ---------- */
 function setupOff(){return !!merged().finished}
-function secMarked(tab){return !!merged()[tab+".sdone"]}
+function inUse(tab){if(!obDone(3))return true;var S=listOf(obA(3).sections);
+  if(tab==="sync")return !obDone(4)||listOf(obA(4).autos).length>0;if(tab==="tasks")return S.indexOf("cal")>=0||S.indexOf("tasks")>=0;return S.indexOf(tab)>=0}
+function useKeys(){return Object.keys(STAGES).filter(inUse)}
+function secMarked(tab){return !!merged()[tab+".sdone"]||!inUse(tab)}
 function allMarked(){return Object.keys(STAGES).every(secMarked)}
 M.secMarked=secMarked;
 M.setupOff=setupOff;
@@ -2291,12 +2294,12 @@ M.startCard=function(tab){var sec=document.getElementById("ox-"+tab);if(!sec)ret
 
 /* ---------- the quiz ---------- */
 var Q=[
- {k:"names",t:"First, what do you want to call your board?",h:"It goes at the top of the page. Your business name works, or anything you like. You can leave it as Marketing HQ.",type:"names"},
+ {k:"names",t:"First, what do you want to call your board?",h:"It goes at the top of the page. Your business name works, or anything you like. You can leave it as The Optimized Marketing HQ.",type:"names"},
  {k:"industry",t:"What kind of business is this for?",h:"Pick the closest. Your plan and every prompt will fit it.",multi:1,o:INDUSTRIES.map(function(x){return [x[0],x[1]]}).concat([["other","Something else"]])},
- {k:"goals",t:"What should Marketing HQ help with first?",h:"Pick up to three.",multi:3,o:[["content","Post content consistently"],["clients","Get clients through outreach"],["comments","Answer comments faster"],["podcasts","Get booked on podcasts"],["events","Show up at the right events"],["jobs","Find part-time or fractional roles"],["ugc","Brand deals (UGC)"]]},
+ {k:"goals",t:"What should The Optimized Marketing HQ help with first?",h:"Pick up to three.",multi:3,o:[["content","Post content consistently"],["clients","Get clients through outreach"],["comments","Answer comments faster"],["podcasts","Get booked on podcasts"],["events","Show up at the right events"],["jobs","Find part-time or fractional roles"],["ugc","Brand deals (UGC)"]]},
  {k:"platforms",t:"Where do you post?",h:"Pick all that apply.",multi:99,o:[["Instagram","Instagram"],["TikTok","TikTok"],["YouTube","YouTube"],["LinkedIn","LinkedIn"],["Facebook","Facebook"],["Pinterest","Pinterest"],["Threads","Threads"],["X","X"],["Substack","Substack"],["Blog","A blog on my website"]]},
  {k:"email",t:"Where does your email list live?",h:"Pick one.",multi:1,o:[["ActiveCampaign","ActiveCampaign"],["Mailchimp","Mailchimp"],["Kit","Kit"],["Flodesk","Flodesk"],["MailerLite","MailerLite"],["Beehiiv","Beehiiv"],["Substack","Substack"],["none","No list yet"]]},
- {k:"tools",t:"Where do your ideas and to-dos live right now?",h:"Pick all that apply. Marketing HQ can sit on top of them.",multi:99,o:[["Google Sheets or Docs","Google Sheets or Docs"],["Notion","Notion"],["Asana","Asana"],["ClickUp","ClickUp"],["Trello","Trello"],["Monday","Monday"],["Slack","Slack"],["Notes app","A notes app"],["Paper","Paper"]]},
+ {k:"tools",t:"Where do your ideas and to-dos live right now?",h:"Pick all that apply. The Optimized Marketing HQ can sit on top of them.",multi:99,o:[["Google Sheets or Docs","Google Sheets or Docs"],["Notion","Notion"],["Asana","Asana"],["ClickUp","ClickUp"],["Trello","Trello"],["Monday","Monday"],["Slack","Slack"],["Notes app","A notes app"],["Paper","Paper"]]},
  {k:"time",t:"How much time can you give marketing each week?",h:"Be honest: the plan fits the time.",multi:1,o:[["lt2","Under 2 hours"],["2to5","2 to 5 hours"],["5to10","5 to 10 hours"],["10plus","More than 10 hours"]]}
 ];
 var GOALTABS={content:["cal","sym","story"],clients:["sch","drf","dms"],comments:["cmt"],podcasts:["pod"],events:["net"],jobs:["job"],ugc:["ugc"]};
@@ -2307,10 +2310,10 @@ function buildPlan(a){var plan=[];(a.goals||[]).forEach(function(g){(GOALTABS[g]
   var lim=a.time==="lt2"?2:a.time==="2to5"?3:a.time==="5to10"?4:6;a.plan=plan.slice(0,lim).concat(plan.indexOf("sync")>=lim?["sync"]:[]);return a}
 function connectList(a){var L=[];(a.platforms||[]).forEach(function(p){if(BROWSER[p])L.push(BROWSER[p])});
   if(a.email&&a.email!=="none")L.push(a.email+": in Claude, open Settings, then Connectors, and add "+a.email+" if it's listed. If it isn't, connect it through Zapier.");
-  (a.tools||[]).forEach(function(t){if(t==="Paper"||t==="Notes app")return;L.push(t+": add it in Claude under Settings, then Connectors"+(t==="Google Sheets or Docs"?" (Google Drive)":"")+", so Claude can read it and keep Marketing HQ in step.")});
+  (a.tools||[]).forEach(function(t){if(t==="Paper"||t==="Notes app")return;L.push(t+": add it in Claude under Settings, then Connectors"+(t==="Google Sheets or Docs"?" (Google Drive)":"")+", so Claude can read it and keep The Optimized Marketing HQ in step.")});
   return L}
 function bigPrompt(a){var names=a.plan.map(function(t){return SETUP[t].name});
-  return window.MHQ.strict("I'm setting up Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+indLine()+
+  return window.MHQ.strict("I'm setting up The Optimized Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+indLine()+
    "About me: I post on "+((a.platforms||[]).join(", ")||"[platforms]")+". My email list is on "+(a.email&&a.email!=="none"?a.email:"nothing yet")+". My ideas and to-dos live in "+((a.tools||[]).join(", ")||"[where]")+". I have "+({lt2:"under 2 hours",["2to5"]:"2 to 5 hours",["5to10"]:"5 to 10 hours",["10plus"]:"more than 10 hours"}[a.time]||"[time]")+" a week for marketing.\n\n"+
    "Help me switch on these parts, in this order, one at a time: "+names.join(", ")+".\n\n"+
    "For each one:\n1. Check which of my accounts and tools you can reach, and tell me exactly what to connect if one is missing.\n2. Set up the scheduled task for it, writing into the dashboard.\n3. Make every task end by adding a report to the dashboard's \"sync_feed\" collection (at, job, by, status, summary, detail).\n4. Run it once so I can see it work, then move to the next part.\n\nNever post, send or reply anything for me. Ask before anything that costs money. Wait for me to say \"done\" after each step.")}
@@ -2318,7 +2321,7 @@ function quizStep(a,i){var q=Q[i],sel=a[q.k]||(q.multi===1?null:[]);
   if(q.type==="names"){var nm=a.names||{};return '<div class="quiz" style="display:grid;gap:14px"><div class="mhead"><h3 id="mTitle">Set up my board</h3><button class="iconbtn" data-close type="button" aria-label="Close">&times;</button></div>'+
    '<div class="qprog" aria-hidden="true"><i style="width:'+Math.round((i+1)/(Q.length+1)*100)+'%"></i></div>'+mascot("First, what should your board be called? It goes at the top of the page.")+
    '<div><b style="font-size:17px">'+esc(q.t)+'</b><p class="small muted" style="margin:4px 0 0">Question '+(i+1)+" of "+Q.length+". "+esc(q.h)+'</p></div>'+
-   '<label class="fld">Board name<input type="text" class="qtext" id="qBoard" placeholder="Marketing HQ" value="'+esc(nm.board||"")+'"></label>'+
+   '<label class="fld">Board name<input type="text" class="qtext" id="qBoard" placeholder="The Optimized Marketing HQ" value="'+esc(nm.board||"")+'"></label>'+
    '<label class="fld">Business name (shows above it)<input type="text" class="qtext" id="qBiz" placeholder="Your business" value="'+esc(nm.biz||"")+'"></label>'+
    '<div class="opts" aria-label="Ideas">'+["Growth Desk","Content HQ","The Board"].map(function(x){return '<button type="button" class="opt" data-qname="'+esc(x)+'">'+esc(x)+"</button>"}).join("")+"</div>"+
    '<div class="qnav"><button type="button" class="btn" data-qback disabled>Back</button><button type="button" class="btn primary" data-qnext>Next</button></div></div>'}
@@ -2446,7 +2449,7 @@ function brandNames(){var a=obA(1);if(a.brands==="2+")return listOf(a.brandlist)
 function teamNames(){return listOf(obA(1).team).map(function(r){return (r.name||"").trim()}).filter(Boolean)}
 function S1(){return [
  {k:"biz",t:"What's your business called?",type:"text",ph:"Your business name",why:"It goes above the board name and into every prompt, so Claude always knows whose board it's working on."},
- {k:"board",t:"What should the board itself be called?",h:"It shows at the top of the page and in the browser tab. Leave it blank to keep Marketing HQ.",type:"text",ph:"Marketing HQ",optional:true,noPrompt:true,why:"Your whole team opens this page, so a clear name tells them it's the right board."},
+ {k:"board",t:"What should the board itself be called?",h:"It shows at the top of the page and in the browser tab. Leave it blank to keep The Optimized Marketing HQ.",type:"text",ph:"The Optimized Marketing HQ",optional:true,noPrompt:true,why:"Your whole team opens this page, so a clear name tells them it's the right board."},
  {k:"industry",t:"What kind of business is it?",h:"Pick the closest one.",type:"one",o:INDUSTRIES.map(function(x){return [x[0],x[1]]}).concat([["other","Something else"]]),def:function(){return get("mhq.industry")||""},
   why:"The setup plan, the sections step 3 recommends and the wording of every prompt change with it."},
  {k:"offers",t:"What do you sell?",h:"One row per offer. The price can be a range.",type:"rows",f:[{k:"name",l:"Offer",ph:"1:1 coaching"},{k:"price",l:"Price",ph:"$2,000 / 3 months"},{k:"link",l:"Link (optional)",ph:"https://",t:"url"}],add:"Add an offer",
@@ -2471,7 +2474,7 @@ function s1Line(){var a=obA(1);if(!a.biz)return indLine0();
   return "About my business (use exactly this, don't add to it):\n- "+L.join("\n- ")+"\n\n"}
 function s1Save(a){if(a.industry&&a.industry!=="other")set("mhq.industry",a.industry);
   set("mhq.names",JSON.stringify({board:(a.board||"").trim(),biz:(a.biz||"").trim()}));applyNames();legacySync()}
-function s1Prompt(a){return window.MHQ.strict("I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nSave my business profile into the dashboard's \"settings/profile\" document, exactly as written below. Every other setup prompt and scheduled task will read it, so it has to match word for word.\n\n"+answersBlock(S1(),a)+
+function s1Prompt(a){return window.MHQ.strict("I use The Optimized Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\nSave my business profile into the dashboard's \"settings/profile\" document, exactly as written below. Every other setup prompt and scheduled task will read it, so it has to match word for word.\n\n"+answersBlock(S1(),a)+
   "\n\nStore it as: business, industry, offers (list of name, price, link), ideal_client, brands (list of name, for, colour), team (list of name, role, owns), timezone, weekly_hours, goals. Use the brand colours and team names above everywhere the board shows a brand or an owner.")}
 
 /* ---------- Step 2: Connect your platforms ---------- */
@@ -2505,7 +2508,7 @@ function s2Prompt(a){var H=listOf(a.handles).filter(function(r){return r.platfor
   if(a.gcal==="yes")C.push("- Google Calendar: add it under Settings, then Connectors");
   if(a.timing==="yes")C.push("- Timing (time tracking): connect it so the Workday Nudge can run");
   var L=listOf(a.links).filter(function(r){return r.label&&/^https?:\/\//.test(r.url||"")});
-  return window.MHQ.strict("I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+s1Line()+
+  return window.MHQ.strict("I use The Optimized Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+s1Line()+
    "Connect these, one at a time, in this order. After each one, prove you can reach it by reading one real thing (for example the latest post's date or the newest subscriber's sign-up date, never the content) and tell me what you read. Then wait for me to say \"next\".\n\n"+C.join("\n")+
    "\n\nWhen everything is connected, save the list into the dashboard's \"settings/connections\" document as: platform, handle, brand, how (browser or connector), checked (date). "+
    (L.length?"\n\nAlso save my quick links into \"settings/links\" as {links:[{label, url}]}, exactly these and in this order:\n"+L.map(function(r){return "- "+r.label+": "+r.url}).join("\n"):"")+
@@ -2527,8 +2530,8 @@ function recSections(){var a=obA(1),L=[];listOf(a.goals).forEach(function(g){(GO
   var lim={lt2:2,"2to5":3,"5to10":4,"10plus":6}[a.hours]||4;L=L.filter(function(t){return t!=="tasks"&&t!=="sync"}).slice(0,lim);if(L.indexOf("cal")>=0)L.splice(1,0,"tasks");return L}
 function on(a,t){return listOf(a.sections).indexOf(t)>=0}
 function teamOpts(){var T=teamNames();return T.length?T.map(function(n){return [n,n]}):[["You","Me"],["Assistant","My assistant"]]}
-function S3(){return [
- {k:"sections",t:"Which sections do you want to use?",h:"Your goals and hours from step 1 picked these. Change them freely. Every other tab stays hidden from the plan until you turn it on.",type:"many",o:SECS,def:recSections,
+function S3(a){var ns=a?obSecs(a).length:0;return [
+ {k:"sections",t:"Which sections do you want to use?",h:"Your goals and hours from step 1 picked these. Change them freely. Every other tab stays hidden from the plan until you turn it on."+(a?" Each one takes about 6 minutes to set up, fill and check. "+ns+" section"+(ns===1?"":"s")+" is about "+fmtMin(6*ns)+". "+capNote(obTotal({3:6*ns})):""),type:"many",o:SECS,def:recSections,
   why:"Fewer sections you keep up with beat a full board nobody updates. You can add more later from each tab."},
  /* Calendar */
  {sec:"Calendar",k:"cal_types",t:"Which kinds of pieces do you make?",h:"Only these show in the Type list and filter.",type:"many",o:CTYPES.map(function(x){return [x,x]}),when:function(a){return on(a,"cal")},p:"Calendar content types (the Type list shows exactly these):",
@@ -2610,7 +2613,7 @@ function S3(){return [
  {sec:"UGC",k:"ugc_cur",t:"Currency?",type:"one",when:function(a){return on(a,"ugc")},o:[["USD","USD"],["CAD","CAD"],["GBP","GBP"],["EUR","EUR"],["AUD","AUD"]],p:"Currency:"}]}
 function s3Prompt(a){var parts=[];SECS.forEach(function(s){if(!on(a,s[0]))return;var Q=shown(S3(),a).filter(function(q){return q.sec===s[1]&&q.k!=="sections"});
    parts.push(s[1]+":\n"+(Q.length?Q.map(function(q){return "- "+(q.p||q.t)+" "+ansText(q,a)}).join("\n"):"- No settings. It fills itself from the Calendar."))});
-  return window.MHQ.strict("I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+s1Line()+
+  return window.MHQ.strict("I use The Optimized Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+s1Line()+
    "Set up these sections exactly as listed. Write each answer into the setting it names (for example settings/post_times, settings/sym_lanes, settings/sym_charter, settings/story_links, settings/outreach_goals, settings/outreach_schedule, settings/job_profile, settings/ugc_rates), using the dashboard's existing field names. Where the answer is a list for a dropdown (types, platforms, owners), the dropdown shows exactly that list.\n\nSections I'm using, in order: "+SECS.filter(function(s){return on(a,s[0])}).map(function(s){return s[1]}).join(", ")+". Leave every other section empty and untouched.\n\n"+parts.join("\n\n"))}
 function s3Save(a){SECS.forEach(function(s){if(on(a,s[0])&&STAGES[s[0]]&&STAGES[s[0]].indexOf("custom")>=0)ST[s[0]+".custom"]=true});legacySync()}
 
@@ -2639,7 +2642,7 @@ function autoBy(j){return AUTOS.filter(function(x){return x.job===j})[0]}
 function S4(a){
   var sel=listOf(a.autos);if(a.autos){var R=listOf(a.sched),out=sel.map(function(j){var r=R.filter(function(x){return x.job===j})[0],d=autoBy(j);return r||{job:j,name:d.name,days:d.days,times:d.times}});a.sched=out}
   return [
- {k:"autos",t:"Which automations should run?",h:"These match the sections you picked in step 3. Each one reports to Syncs after every run.",type:"many",def:autoRec,
+ {k:"autos",t:"Which automations should run?",h:"These match the sections you picked in step 3. Each one reports to Syncs after every run. Each takes about 2 minutes to turn on."+(a&&a.autos?" "+capNote(obTotal({4:5+2*listOf(a.autos).length})):""),type:"many",def:autoRec,
   o:AUTOS.filter(function(x){return x.job!=="nudge"||obA(2).timing==="yes"}).map(function(x){return [x.job,x.name,x.does+" · "+x.days+", "+x.times]}),
   why:"An automation you don't need is one more thing that can fail. Start with these and add more from Syncs later."},
  {k:"sched",t:"When should each one run?",h:"Times are in "+(obA(1).tz||myTZ())+". Separate several times with commas, like 07:00, 19:00.",type:"rows",fixed:true,f:[{k:"name",l:"Automation",ro:true},{k:"days",l:"Days",o:DAYOPTS},{k:"times",l:"Times",ph:"07:00"}],p:"Schedule:",
@@ -2649,7 +2652,7 @@ function S4(a){
  {k:"firstrun",t:"Run each automation once right after it's set up?",type:"one",o:[["yes","Yes, so I can see its first report","Recommended"],["no","No, wait for the schedule"]],p:"Test run after setup:"},
  {k:"quiet",t:"Should runs that change nothing still report?",type:"one",o:[["all","Yes, every run reports"],["quiet","Only the hourly ones can stay quiet"]],p:"Quiet runs:",why:"Every report is proof the run happened. Quiet runs keep the feed short but you see less."}]}
 function s4Prompt(a,partial){var R=listOf(a.sched);var f=function(q){return S4(a).filter(function(x){return x.k===q})[0]};
-  return window.MHQ.strict("I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+s1Line()+
+  return window.MHQ.strict("I use The Optimized Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+s1Line()+
    "Set up these scheduled tasks in Claude, one at a time, in this order. Use exactly these names, days and times ("+(obA(1).tz||myTZ())+"):\n\n"+
    R.map(function(r,i){var d=autoBy(r.job)||{};return (i+1)+". "+r.name+" (job id \""+r.job+"\"): "+(d.does||"")+". Runs "+(r.days==="Every day"?"every day":"on "+r.days.toLowerCase().replace(/^\w/,function(c){return c.toUpperCase()}))+" at "+r.times+". Writes to the "+((d.tabs||[]).map(function(t){var s=SECS.filter(function(x){return x[0]===t})[0];return s?s[1]:t==="sync"?"Syncs":"Start here"}).join(" and "))+((d.tabs||[]).length>1?" tabs.":" tab.")}).join("\n")+
    "\n\nFor every task:\n- Follow the section settings saved in step 3 and the profile in settings/profile. Nothing else.\n- End every run by adding one report to the \"sync_feed\" collection: at (ISO time), job (the job id above), by (the task name above), status (ok, warning or error), summary (one plain sentence), detail, changed (list of what changed).\n"+
@@ -2657,6 +2660,18 @@ function s4Prompt(a,partial){var R=listOf(a.sched);var f=function(q){return S4(a
    "- If a run fails, set status to error, say what failed in the summary, and "+(a.alert==="slack"?"post one message to Slack "+(obA(2).slackch||"")+" for "+(a.alertwho||"me"):a.alert==="email"?"email "+(a.alertwho||"me"):"leave it on the board")+".\n\n"+
    (partial?"Then add these tasks to the existing list in the dashboard's \"settings/sync_schedule\" document, as {name, when, tabs, job, does, days, times} with days as digits (0 = Sunday) and times as HH:MM. Keep every other entry exactly as it is.\n\n":"Then save the full list into the dashboard's \"settings/sync_schedule\" document as {tasks:[{name, when, tabs, job, does, days, times}]}, with days as digits (0 = Sunday) and times as HH:MM, so Syncs can check every run against it.\n\n")+
    (a.firstrun==="yes"?"After each task is set up, run it once and show me its report in Syncs before setting up the next one.":"Don't run them now. They start on their schedule."))}
+
+/* ---------- time: setup is built to take under 2 hours ---------- */
+var OB_CAP=120;
+function obSecs(a3){var S=listOf((a3||obA(3)).sections);if(!S.length)S=recSections();return S.filter(function(t){return t!=="tasks"&&t!=="sync"})}
+function obMins(n,a){if(n===1)return 10;
+  if(n===2){var P=listOf((a||obA(2)).platforms).length||3;return 10+4*P}
+  if(n===3)return 6*obSecs(a).length;
+  var A=listOf((a||obA(4)).autos);if(!A.length)A=autoRec();return 5+2*A.length}
+function obTotal(over){var t=0;for(var n=1;n<=4;n++)t+=(over&&over[n]!=null)?over[n]:obMins(n);return t}
+function obLeft(){var t=0;for(var n=1;n<=4;n++)if(!obDone(n))t+=obMins(n);return t}
+function fmtMin(m){return m<60?m+" min":Math.floor(m/60)+" h"+(m%60?" "+m%60+" min":"")}
+function capNote(tot){return tot>OB_CAP?"That adds up to about "+fmtMin(tot)+" of setup, over the 2-hour limit. Drop one or two and add them later from their tabs.":"Setup comes to about "+fmtMin(tot)+" in total, inside the 2-hour limit."}
 
 /* ---------- opening a step, and a single section's follow-up changes ---------- */
 var OBSTEPS=[[1,"About your business","Name, offers, brands, team and time zone"],[2,"Connect your platforms","Accounts, email list, idea sheet, alerts and quick links"],
@@ -2682,14 +2697,14 @@ function sectionQuiz(tab,onDone){var nm=(SECS.filter(function(s){return s[0]===t
    endNote:function(){return "Only the "+nm+" section changes. Everything else on the board stays as it is."},after:onDone})}
 
 /* ---------- the numbered setup steps: the only onboarding on the page ---------- */
-function stepperHTML(){var nx=obNext(),dn=[1,2,3,4].filter(obDone).length,compact=!!merged().heroHidden,SK=Object.keys(STAGES),sm=SK.filter(secMarked).length,allm=sm===SK.length;
-  var txt=!nx?(allm?"Every step and section is done. Press Done and the setup markers disappear.":"The four steps are done. Check each section, then press Mark this section done. When every section is marked, the setup markers disappear."):nx===1?"Setup is four steps, done in order. Step 1 is about your business, and every later step reuses those answers.":
+function stepperHTML(){var nx=obNext(),dn=[1,2,3,4].filter(obDone).length,compact=!!merged().heroHidden,SK=useKeys(),sm=SK.filter(secMarked).length,allm=sm===SK.length;
+  var lf=obLeft(),tt=obTotal();var txt=!nx?(allm?"Every step and section is done. Press Done and the setup markers disappear.":"The four steps are done. Check each section, then press Mark this section done. When every section is marked, the setup markers disappear."):nx===1?"Setup is four steps, done in order, and takes under 2 hours. Step 1 is about your business, and every later step reuses those answers.":
    nx===2?"Step 2 connects your accounts. Claude only reads them. It never posts, comments or sends anything.":nx===3?"Step 3 sets up each section you'll use, in detail. Tabs you don't pick stay out of the way.":"Last step: choose which automations run and when. Each one reports to Syncs after every run.";
   if(compact&&(nx||!allm))return '<section class="obstep compact" aria-label="Setup"><span class="obk">Setup: '+dn+' of 4 steps, '+sm+" of "+SK.length+' sections</span>'+(nx?'<button type="button" class="obgo" data-obstep="'+nx+'"><span class="obn">'+nx+"</span>"+esc(OBSTEPS[nx-1][1])+'</button>':"")+'<button type="button" class="lnk" data-heroshow>Show all steps</button></section>';
   return '<section class="obstep" aria-label="Set up your board">'+mascot(txt,"m-sm m-intro")+
    '<ol class="obsteps">'+OBSTEPS.map(function(s){var d=obDone(s[0]),cur=s[0]===nx,st=d?"done":cur?"next":"todo";
-     return '<li class="obs '+st+'"><button type="button" data-obstep="'+s[0]+'" aria-current="'+(cur?"step":"false")+'"><span class="obn">'+(d?"✓":s[0])+'</span><span class="obt"><b>'+esc(s[1])+"</b><small>"+esc(s[2])+'</small></span><span class="obst">'+(d?"Done · change":cur?"Start":"Step "+s[0])+"</span></button></li>"}).join("")+"</ol>"+
-   '<div class="obfoot"><span class="small muted">'+dn+" of 4 steps done \u00b7 "+sm+" of "+SK.length+" sections marked done</span>"+
+     return '<li class="obs '+st+'"><button type="button" data-obstep="'+s[0]+'" aria-current="'+(cur?"step":"false")+'"><span class="obn">'+(d?"✓":s[0])+'</span><span class="obt"><b>'+esc(s[1])+"</b><small>"+esc(s[2])+'</small><small class="obmin">About '+fmtMin(obMins(s[0]))+'</small></span><span class="obst">'+(d?"Done · change":cur?"Start":"Step "+s[0])+"</span></button></li>"}).join("")+"</ol>"+
+   '<div class="obfoot"><span class="small muted">'+dn+" of 4 steps done \u00b7 "+sm+" of "+SK.length+" sections marked done"+(nx?" \u00b7 about "+fmtMin(lf)+" left"+(tt>OB_CAP?" (over the 2-hour limit: pick fewer sections in step 3)":""):"")+"</span>"+
    (nx||!allm?'<button type="button" class="lnk" data-herohide>Hide</button>':'<button type="button" class="sbtn solid sd-done" data-finish><span class="tag">Done</span>Hide the setup markers</button>')+"</div>"+
    (!nx&&!allm?'<div class="obsecs">'+SK.map(function(k){var m=secMarked(k);return '<button type="button" class="obsec'+(m?" ok":"")+'" data-sgoto="'+k+'">'+(m?"\u2713 ":"\u25CB ")+esc(SETUP[k].name)+"</button>"}).join("")+"</div>":"")+"</section>"}
 
@@ -2726,7 +2741,7 @@ function fillPrompt2(tab,a){var F=FILLSRC[tab],nm=SETUP[tab].name;if(!a.src||a.s
   var M2=listOf(a.map).filter(function(r){return (r.col||"").trim()}),fk=F.f;
   var lines=M2.map(function(r){var k=(fk.filter(function(x){return x[1]===r.field})[0]||[])[0];return "- "+r.field+" ("+k+") ← my column \""+r.col.trim()+"\""});
   var fr={hourly:"every hour",twice:"twice a day at 07:30 and 19:30",daily:"once a day at 07:30"}[a.freq]||"twice a day";
-  return window.MHQ.strict("I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+indLine()+
+  return window.MHQ.strict("I use The Optimized Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+indLine()+
    "Fill the "+nm+" section from my "+srcName(a)+(a.src==="csv"?" (I'll upload the CSV in this chat)":" at "+(a.link||"[link]"))+(a.tab?", tab \""+a.tab+"\"":"")+". That file is the source of truth for my "+F.noun+".\n\n"+
    "Map these columns exactly, and only these:\n"+lines.join("\n")+"\n\nRows are matched by the column \""+(a.key||"[unique column]")+"\", so nothing is added twice. Skip empty rows. Keep every value as written in my file; if a value doesn't fit a board option (like a status or type), list it for me instead of guessing.\n\n"+
    "First show me the first 5 rows as they'll appear on the board. Import nothing until I say yes. Then write them into the dashboard's \""+F.col+"\" "+(F.col.indexOf("/")>0?"document":"collection")+".\n\n"+
@@ -2738,7 +2753,7 @@ function cmtFillDef(){return function(a){return [
   {k:"plats",t:"Which platforms should comments come from?",type:"many",o:[],dyn:function(){var P=listOf(obA(2).platforms);return (P.length?P:["Instagram","TikTok","YouTube","LinkedIn","Facebook"]).map(function(p){return [p,p]})},why:"Comments come straight from your accounts, read in Claude's browser as you. Nothing is posted or replied."},
   {k:"back",t:"How far back should the first pull go?",type:"one",o:[["7","7 days"],["30","30 days"],["90","90 days"]]},
   {k:"answered",t:"Include comments you already replied to?",type:"one",o:[["no","No, only ones waiting on a reply"],["yes","Yes, mark them handled"]]}]}}
-function cmtFillPrompt(a){return window.MHQ.strict("I use Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+indLine()+
+function cmtFillPrompt(a){return window.MHQ.strict("I use The Optimized Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+indLine()+
   "Read the comments on my last "+(a.back||"30")+" days of posts on: "+listOf(a.plats).join(", ")+", using the accounts saved in settings/connections. Read only: never reply, like, hide or delete anything.\n\nAdd each comment to the dashboard's \"platform_comments\" collection with: platform, account, author, text, post, post_url, at (ISO), handled ("+(a.answered==="yes"?"true if I already replied, otherwise false":"false; skip comments I already replied to")+"). Show me the first 5 before adding any.")}
 function fillQuiz(tab,onDone){var nm=SETUP[tab]&&SETUP[tab].name;
   if(tab==="tasks"){M.toast("Tasks fills itself from your Calendar");goTab("cal");fillQuiz("cal",onDone);return}
@@ -2768,7 +2783,7 @@ var baseCustom=customQuiz;
 /* ---------- the board's own name (from the first quiz question) ---------- */
 function boardNames(){try{return JSON.parse(get("mhq.names")||"null")||{}}catch(e){return {}}}
 function applyNames(){var n=boardNames(),el=document.getElementById("boardName"),bl=document.getElementById("brandLine");
-  if(el){var b=(n.board||"").trim();if(!b)el.innerHTML="Marketing <em>HQ</em>";else{var w=b.split(/\s+/);el.innerHTML=w.length>1?esc(w.slice(0,-1).join(" "))+" <em>"+esc(w[w.length-1])+"</em>":esc(b)}}
+  if(el){var b=(n.board||"").trim();if(!b)el.innerHTML="The Optimized Marketing <em>HQ</em>";else{var w=b.split(/\s+/);el.innerHTML=w.length>1?esc(w.slice(0,-1).join(" "))+" <em>"+esc(w[w.length-1])+"</em>":esc(b)}}
   if(bl)bl.textContent=((n.biz||"").trim()||"Your business")+" · Content ops";
   if(n.board)document.title=n.board}
 M.onHeader(applyNames);
@@ -2905,7 +2920,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest)retur
   var ind=t.closest("[data-ind]");if(ind){var k=ind.dataset.ind,qa=quizAns()||{};qa.industry=k;set("mhq.quiz",JSON.stringify(qa));set("mhq.industry",k);M.render();openQuiz("");M.toast("Set up for "+indName(k).toLowerCase());return}
   if(t.closest("[data-herohide]")){ST.heroHidden=true;save();return}
   if(t.closest("[data-heroshow]")){delete ST.heroHidden;save();return}
-  var sd=t.closest("[data-secdone]");if(sd){ST[sd.dataset.secdone+".sdone"]=true;save();var left=Object.keys(STAGES).filter(function(k){return !secMarked(k)}).length;M.toast(left?SETUP[sd.dataset.secdone].name+" marked done. "+left+" section"+(left===1?"":"s")+" to go.":"Every section is marked done");return}
+  var sd=t.closest("[data-secdone]");if(sd){ST[sd.dataset.secdone+".sdone"]=true;save();var left=useKeys().filter(function(k){return !secMarked(k)}).length;M.toast(left?SETUP[sd.dataset.secdone].name+" marked done. "+left+" section"+(left===1?"":"s")+" to go.":"Every section is marked done");return}
   var su=t.closest("[data-secundo]");if(su){delete ST[su.dataset.secundo+".sdone"];save();return}
   if(t.closest("[data-finish]")){ST.finished=true;save();window.scrollTo(0,0);M.toast("Setup guides hidden. Bring them back from Start here.");return}
   if(t.closest("[data-unfinish]")){delete ST.finished;save();M.toast("Setup guides are back");return}
