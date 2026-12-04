@@ -282,7 +282,7 @@ footer.foot{border-top:1px solid var(--line);margin-top:28px;padding:16px 0 28px
   <section id="burn" class="panel" aria-label="Getting to 100% this week" style="margin-top:14px">
     <h3>Getting to 100%</h3>
     <p class="muted small">The share of each week's planned pieces you actually finished, week by week. Ticking a step can move a piece along.</p>
-    <div class="bars" id="bnWrap"></div>
+    <div id="bnWrap"></div>
   </section>
 
   <footer class="foot">Made by Ada from <a href="https://www.theoptimized.ceo" target="_blank" rel="noopener">theoptimized.ceo</a></footer>
@@ -626,9 +626,24 @@ M.onHeader(function(){
   $("spPie").innerHTML='<svg width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Pieces by status this month">'+(tot?segs:'<circle r="52" cx="64" cy="64" fill="none" stroke="var(--line)" stroke-width="18"/>')+'<text x="64" y="69" text-anchor="middle" style="font-size:18px;font-weight:700;fill:var(--ink)">'+tot+"</text></svg>";
   $("spLeg").innerHTML=STATUSES.filter(function(s){return counts[s.k]}).map(function(s){return '<span><i style="background:'+COLORS[s.k]+'"></i>'+esc(s.l)+" "+counts[s.k]+"</span>"}).join("");
   $("spSub").textContent=cur.toLocaleDateString(undefined,{month:"long",year:"numeric"})+", required pieces only";
-  var rows="";for(var w=5;w>=0;w--){var m=M.addDays(mon,-7*w),e=M.addDays(m,6),P=L.filter(function(it){return it.date>=m&&it.date<=e&&it.status!=="not_done"}),D=P.filter(function(it){return ["scheduled","completed"].indexOf(it.status)>=0}).length,pct=P.length?Math.round(D/P.length*100):0;
-    rows+='<div class="barrow"><span>'+(w===0?"This week":"Week of "+esc(M.fmt(m)))+'</span><div class="track"><div class="fill'+(pct>=100?" ok":pct<50?" warn":"")+'" style="width:'+pct+'%"></div></div><b>'+(P.length?pct+"%":"-")+"</b></div>"}
-  $("bnWrap").innerHTML=rows;
+  /* Getting to 100%: a line of each week's finished share, same as the working board */
+  var DN=["scheduled","completed","approved"],P=[];for(var w=5;w>=0;w--){var m=M.addDays(mon,-7*w),e=M.addDays(m,6),Pw=L.filter(function(it){return it.date>=m&&it.date<=e&&it.status!=="not_done"});
+    if(Pw.length){var D=Pw.filter(function(it){return DN.indexOf(it.status)>=0}).length;P.push({w:m,last:w===0,n:Pw.length,d:D,pct:Math.round(D/Pw.length*100)})}}
+  var W=700,H=240,PL=40,PR=16,PT=24,PB=44,iw=W-PL-PR,ih=H-PT-PB,X=function(i){return PL+(P.length<2?iw/2:iw*i/(P.length-1))},Y=function(v){return PT+ih-ih*v/100};
+  var sv='<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Share of planned pieces finished, by week" style="width:100%;max-width:820px;height:auto;display:block">';
+  [0,25,50,75,100].forEach(function(v){sv+='<line x1="'+PL+'" y1="'+Y(v)+'" x2="'+(W-PR)+'" y2="'+Y(v)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(PL-7)+'" y="'+(Y(v)+3)+'" text-anchor="end" style="font-size:11px;fill:var(--muted)">'+v+"%</text>"});
+  if(P.length>=2){sv+='<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" points="'+P.map(function(p,i){return X(i)+","+Y(p.pct)}).join(" ")+'"/>';
+    P.forEach(function(p,i){var lst=i===P.length-1,an=lst?"end":i===0?"start":"middle";
+      sv+='<circle cx="'+X(i)+'" cy="'+Y(p.pct)+'" r="'+(lst?5:3.5)+'" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"><title>'+p.d+" of "+p.n+' finished</title></circle>'+
+       '<text x="'+X(i)+'" y="'+(Y(p.pct)-11)+'" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--ink)">'+p.pct+'%</text>'+
+       '<text x="'+X(i)+'" y="'+(H-26)+'" text-anchor="'+an+'" style="font-size:11px;fill:'+(lst?"var(--ink)":"var(--muted)")+(lst?";font-weight:700":"")+'">'+(p.last?"This week":esc(M.fmt(p.w)))+"</text>"+
+       '<text x="'+X(i)+'" y="'+(H-11)+'" text-anchor="'+an+'" style="font-size:10.5px;fill:var(--muted)">'+p.n+" planned</text>"})}
+  sv+="</svg>";
+  var note="";if(P.length>=2){var f0=P[0],lp=P[P.length-1],left=wk.filter(function(it){return it.date>=M.today()&&DN.indexOf(it.status)<0}).length,dl=7-((new Date().getDay()+6)%7);
+    note='<p class="small muted" style="margin:8px 0 0">The line is the share of each week’s planned pieces you finished. You went from <b>'+f0.pct+"%</b> the week of "+esc(M.fmt(f0.w))+" to <b>"+lp.pct+"%</b> this week.</p>"+
+     '<p class="small muted" style="margin:4px 0 0"><b>'+left+"</b> piece"+(left===1?"":"s")+" you can still finish this week, across <b>"+dl+"</b> day"+(dl===1?"":"s")+".</p>"}
+  else note='<p class="small muted" style="margin:8px 0 0">The line starts once two weeks have pieces on the Calendar.</p>';
+  $("bnWrap").innerHTML=sv+note;
 });
 
 /* ---------- events ---------- */
