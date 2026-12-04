@@ -257,6 +257,7 @@ footer.foot{border-top:1px solid var(--line);margin-top:28px;padding:16px 0 28px
     <span class="tabsep" aria-hidden="true">System</span>
     <button type="button" role="tab" data-tab="sync" aria-selected="false">Syncs</button>
   </nav>
+  <p class="tablegend small muted" id="tabLegend" hidden><span class="lg ss-done">Set up</span><span class="lg ss-part">Partly set up</span><span class="lg ss-none">Not set up yet</span><span class="lg ss-skip">Not in your plan</span></p>
 
   <section class="ox" id="ox-cal"><div id="cal-root"></div></section>
   <section class="ox" id="ox-tasks" hidden><div id="tasks-root"></div></section>
@@ -776,7 +777,7 @@ function ideaCard(d,opts){var p=P(d),tw=p.cousins.filter(function(c){return c.s>
 function shell(){
   var g=M.docv("settings/sym_gravity")||{},sy=M.docv(SY)||{};
   var rooms=[["cal","The Calendar"],["desk","The Desk"],["charts","The Charts"],["bank","The Bank"],["bench","The Bench"],["map","The Map"],["charter","The Charter"],["shipped","Shipped"],["products","What you built"]];
-  return M.autoNote("sym")+'<div class="row" style="justify-content:space-between;align-items:flex-start"><div class="sechead"><span class="eyebrow">Creativity lab</span><h2>Idea Symposium</h2><p>Every idea gets tested against two things: the limits you set in the Charter, and everything else already in your bank. What is left standing is what only you can say.</p></div>'+
+  return M.autoNote("sym")+'<div class="row" style="justify-content:space-between;align-items:flex-start"><div class="sechead"><span class="eyebrow">Creativity lab</span><h2>Idea Symposium</h2><p>This bank holds <b>your own ideas</b>, the ones only you would think of. The board never writes ideas for you. You bring them, and each one gets tested against the limits you set in the Charter and everything else already in your bank. What is left standing is what only you can say.</p></div>'+
    '<div class="small muted" style="text-align:right"><span class="dot '+(sy.warning?"warn":sy.last_sync?"ok":"")+'"></span> '+(sy.warning?esc(sy.warning):sy.last_sync?"Sheet synced "+esc(M.when(sy.last_sync))+(sy.note?" · "+esc(sy.note):""):"Waiting for the first sheet sync")+"</div></div>"+
    '<div class="gravbar"><span class="eyebrow">Your one-sentence gravity</span><div class="gravstmt">'+esc(g.statement||"Write the sentence you keep saying underneath everything you say.")+"</div>"+(g.expansion?'<p class="muted">'+esc(g.expansion)+"</p>":"")+'<div class="row"><button class="lnk" type="button" data-gravedit>Rewrite it in your words</button></div></div>'+
    '<div class="rooms" role="tablist" aria-label="Symposium rooms">'+rooms.map(function(r,i){return '<button type="button" role="tab" data-room="'+r[0]+'" aria-selected="'+(room===r[0])+'"><span class="n">00'+i+"</span>"+esc(r[1])+"</button>"}).join("")+"</div>"}
@@ -1914,7 +1915,7 @@ span.sitem{cursor:default}
 .obs button{width:100%;height:100%;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:4px 10px;align-items:start;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;transition:border-color .15s,transform .12s ease-out}
 .obs button:hover{border-color:var(--accent)}.obs button:active{transform:scale(.98)}
 .obn{grid-row:1 / span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;border:2px solid var(--ink);background:var(--panel)}
-.obt{display:grid;gap:2px;min-width:0}.obt .obmin{color:var(--accent);font-weight:600}.obt b{font-size:14px}.obt small{color:var(--muted);font-size:12px;line-height:1.4}
+.obs{display:grid;gap:4px}.obedit{justify-self:start;font-size:12px;margin-left:12px}.obt{display:grid;gap:2px;min-width:0}.obt .obmin{color:var(--accent);font-weight:600}.obt b{font-size:14px}.obt small{color:var(--muted);font-size:12px;line-height:1.4}
 .obst{grid-column:2;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .obs.next button{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.obs.next .obn{background:var(--accent);border-color:var(--accent);color:#fff}.obs.next .obst{color:var(--accent)}
 .obs.done .obn{background:var(--ok);border-color:var(--ok);color:#fff}.obs.done .obst{color:var(--ok)}
@@ -1977,6 +1978,9 @@ textarea.qtext{font:inherit;resize:vertical;min-height:84px}
 .tabs [data-tab].ss-none::before{border:1.5px dashed var(--accent)}
 .tabs [data-tab].ss-part::before{border:1.5px solid var(--warn);background:linear-gradient(90deg,var(--warn) 50%,transparent 50%)}
 .tabs [data-tab].ss-done::before{background:var(--ok)}
+.tabs [data-tab].ss-skip::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;box-sizing:border-box;background:var(--line)}.tabs [data-tab].ss-skip{opacity:.6}
+.tablegend{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 0}.tablegend .lg::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;box-sizing:border-box}
+.tablegend .ss-done::before{background:var(--ok)}.tablegend .ss-part::before{border:1.5px solid var(--warn);background:linear-gradient(90deg,var(--warn) 50%,transparent 50%)}.tablegend .ss-none::before{border:1.5px dashed var(--accent)}.tablegend .ss-skip::before{background:var(--line)}
 .synclive.live.notset{background:var(--panel)}
 .synclive .su-cov{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;padding:0 12px 8px}
 .synclive .su-cov i{height:20px;border:1px dashed var(--line2);border-radius:5px}
@@ -2061,7 +2065,7 @@ var SETUP={
   steps:["Pick where you'll drop posts you like (one place).","Copy the prompt to set up the weekly shortlist task.","Every week, read the shortlist and put ONE idea on the Calendar."],
   prompt:agentPrompt("reads the posts I saved this week from [Slack channel / email folder / note] and turns the best 5 into trend ideas for my business ([describe your business])","every [Thursday at 9am]","\"trend_shortlists\" collection: one doc per run with date, kind \"bank\" and items[] of {title, format, why, how (what to film), say (the first line), sources[]}","Never copy other creators' words. Only the format and the idea.")},
  sym:{name:"Idea Symposium",cols:["sym_ideas"],empty:"Your idea bank is empty",
-  why:"All your ideas in one bank, scored against what your audience saves and shares. Every Sunday it picks the week's videos for you.",
+  why:"Your own ideas in one bank. Nothing here is written for you: you bring the ideas, it scores them against what your audience saves and shares, and every Sunday it picks the week's videos from them.",
   need:"<b>An idea sheet</b> (Google Sheets or Excel) that stays the source, and <b>Instagram</b> for the scoring.",
   steps:["Start a sheet with columns: Title, Summary, Angles, Tags.","Copy the prompt to sync it into the bank twice a day.","Add one idea to the sheet and watch it land here."],
   prompt:agentPrompt("copies new and edited rows from my idea sheet ([sheet name or link]) into the bank. One way only: never change the sheet","every day at [7:30am and 7:30pm]","\"sym_ideas\" collection: title, summary, angles, tags, status \"raw\", origin \"sheet\", added (date)","Skip rows with no title. Match rows by title so nothing is added twice.")},
@@ -2251,10 +2255,11 @@ function actsHTML(tab){return statusHTML(tab,false)}
 
 /* ---------- every empty panel that needs setup: a "Not set up" frame and the button that fills it ---------- */
 function setupOff(){return !!merged().finished}
-function inUse(tab){if(!obDone(3))return true;var S=listOf(obA(3).sections);
+function inUse(tab){if(!merged().s3done)return true;var S=listOf(obA(3).sections);
   if(tab==="sync")return !obDone(4)||listOf(obA(4).autos).length>0;if(tab==="tasks")return S.indexOf("cal")>=0||S.indexOf("tasks")>=0;return S.indexOf(tab)>=0}
 function useKeys(){return Object.keys(STAGES).filter(inUse)}
-function secMarked(tab){return !!merged()[tab+".sdone"]||!inUse(tab)}
+function secMarked(tab){var m=merged();if(m[tab+".sdone"]||!inUse(tab))return true;
+  if(tab==="tasks")return !!m["cal.sdone"];if(tab==="sync")return obDone(4);return false}
 function allMarked(){return Object.keys(STAGES).every(secMarked)}
 M.secMarked=secMarked;
 M.setupOff=setupOff;
@@ -2364,7 +2369,12 @@ M.openQuiz=openQuiz;
    Options are [value, label, detail]. Questions can have h (help), why (why we ask), when(a) (show only if), optional, max, def(a) (default). */
 function OB(){if(!ST.ob||typeof ST.ob!=="object")ST.ob={};return ST.ob}
 function obA(n){var o=OB();if(!o["s"+n]||typeof o["s"+n]!=="object")o["s"+n]={};return o["s"+n]}
-function obDone(n){return !!merged()["s"+n+"done"]}
+function obDone(n){var m=merged();if(n===3)return !!m.s3done&&!secPending().length;return !!m["s"+n+"done"]}
+function secPending(){if(!merged().s3done)return [];return obSecs(obA(3)).filter(function(t){return !secMarked(t)})}
+function runSecChain(){var L=secPending(),N=obSecs(obA(3)).length;
+  if(!L.length){M.toast(obNext()?"Step 3 done. Step "+obNext()+" is next.":"All four steps done");M.render();return}
+  var tab=L[0];goTab(tab);
+  fillQuiz(tab,function(){ST[tab+".sdone"]=true;save();runSecChain()},{i:N-L.length+1,N:N})}
 function obNext(){for(var n=1;n<=4;n++)if(!obDone(n))return n;return 0}
 function obAll(){return obNext()===0}
 function listOf(v){return Array.isArray(v)?v:(v?[v]:[])}
@@ -2517,7 +2527,7 @@ function s2Save(a){var L=listOf(a.links).filter(function(r){return r.label&&/^ht
 
 /* ---------- Step 3: Shape your sections ---------- */
 var SECS=[["cal","Calendar","Every piece you publish, by day, with its steps and owner"],["tasks","Tasks","The next step on every piece, due today or overdue"],["ideas","Trend ideas","Posts you share become ideas you can film"],
- ["sym","Idea Symposium","Your idea bank, weekly picks, lanes and the video calendar"],["story","Stories","A seven-day Stories plan with frames, stickers and links"],["cmt","Comments","Every comment that needs a reply, across platforms"],
+ ["sym","Idea Symposium","A bank for your own ideas, scored, with weekly picks, lanes and the video calendar"],["story","Stories","A seven-day Stories plan with frames, stickers and links"],["cmt","Comments","Every comment that needs a reply, across platforms"],
  ["sch","Outreach tracker","Weekly outreach goals and daily follows, comments and DMs"],["drf","Outreach email drafts","Pitch and follow-up emails written for you to send"],["dms","Social media outreach","People you're warming up, from first follow to client"],
  ["pod","Podcast bank","Shows to pitch, with odds and pitch status"],["ag","Businesses bank","Businesses to pitch, grouped by niche"],["net","Networking calendar","Events worth going to, checked against your rules"],
  ["job","Jobs tracker","Part-time and fractional roles, with a fit check"],["ugc","UGC","Spec videos, brand pipeline, deals and your rates"]];
@@ -2551,7 +2561,7 @@ function S3(a){var ns=a?obSecs(a).length:0;return [
  {sec:"Trend ideas",k:"ideas_formats",t:"What can a trend become?",type:"many",when:function(a){return on(a,"ideas")},o:[["Trend reel","Trend reel"],["Trend static","Trend static"],["News carousel","News carousel"],["Education carousel","Education carousel"],["Education video","Education video"]],p:"Formats a trend idea can use (only these):"},
  {sec:"Trend ideas",k:"ideas_avoid",t:"Anything it should never suggest?",h:"Topics, sounds, formats or brands.",type:"area",optional:true,when:function(a){return on(a,"ideas")},p:"Never suggest:"},
  /* Idea Symposium */
- {sec:"Idea Symposium",k:"sym_lanes",t:"What are your content lanes?",h:"3 to 5 themes you always come back to, with words that signal each one.",type:"rows",when:function(a){return on(a,"sym")},f:[{k:"name",l:"Lane",ph:"Systems"},{k:"words",l:"Signal words, comma between",ph:"process, checklist, SOP"}],def:function(){return [{},{},{}]},add:"Add a lane",p:"Lanes (settings/sym_lanes):",
+ {sec:"Idea Symposium",k:"sym_lanes",t:"What are your content lanes?",h:"The Symposium only holds ideas you bring. It never makes them up. Lanes sort your ideas: 3 to 5 themes you always come back to, with words that signal each one.",type:"rows",when:function(a){return on(a,"sym")},f:[{k:"name",l:"Lane",ph:"Systems"},{k:"words",l:"Signal words, comma between",ph:"process, checklist, SOP"}],def:function(){return [{},{},{}]},add:"Add a lane",p:"Lanes (settings/sym_lanes):",
   why:"Every idea gets tagged to a lane, and the weekly picks balance across them, so you don't post about one thing all month."},
  {sec:"Idea Symposium",k:"sym_in",t:"What do you always talk about?",h:"These are the Charter's “in” rules. Add trigger words for each.",type:"rows",when:function(a){return on(a,"sym")},f:[{k:"text",l:"Topic",ph:"How small teams run their week"},{k:"words",l:"Trigger words",ph:"team, week, handoff"}],add:"Add a topic",p:"Charter, in:"},
  {sec:"Idea Symposium",k:"sym_out",t:"What do you never talk about?",type:"rows",optional:true,when:function(a){return on(a,"sym")},f:[{k:"text",l:"Topic",ph:"Hustle and grind talk"},{k:"words",l:"Trigger words",ph:"hustle, grind, 5am"}],add:"Add a topic",p:"Charter, out:",why:"Ideas that hit these words drop to the bottom of the bank and never get picked."},
@@ -2675,18 +2685,19 @@ function capNote(tot){return tot>OB_CAP?"That adds up to about "+fmtMin(tot)+" o
 
 /* ---------- opening a step, and a single section's follow-up changes ---------- */
 var OBSTEPS=[[1,"About your business","Name, offers, brands, team and time zone"],[2,"Connect your platforms","Accounts, email list, idea sheet, alerts and quick links"],
- [3,"Shape your sections","Pick your tabs and set each one up in detail"],[4,"Turn on Syncs","Which automations run, when, and who hears if one fails"]];
+ [3,"Set up your sections","Pick your tabs, set each one up and fill it from your own sheet"],[4,"Turn on Syncs","Which automations run, when, and who hears if one fails"]];
 function legacySync(){var a1=obA(1),a2=obA(2),a3=obA(3);
   var q={industry:a1.industry||get("mhq.industry")||"",goals:listOf(a1.goals),time:a1.hours,platforms:listOf(a2.platforms),email:a2.email,tools:listOf(a2.ideas),names:{board:a1.board||"",biz:a1.biz||""},
    plan:(listOf(a3.sections).length?listOf(a3.sections):recSections()).filter(function(t){return SETUP[t]})};
   if(listOf(a3.sections).length&&q.plan.indexOf("sync")<0)q.plan.push("sync");
   set("mhq.quiz",JSON.stringify(q))}
-function openStep(n){if(hideProg){hideProg=false;set("mhq.hideprog","")}
+function openStep(n,edit){if(hideProg){hideProg=false;set("mhq.hideprog","")}
+  if(n===3&&!edit&&secPending().length){runSecChain();return}
   var C={1:{def:S1,prompt:s1Prompt,onSave:s1Save},2:{def:S2,prompt:s2Prompt,onSave:s2Save},3:{def:S3,prompt:s3Prompt,onSave:s3Save},4:{def:S4,prompt:s4Prompt,onSave:function(a){if(listOf(a.autos).length)ST["sync.auto"]=true;legacySync()}}}[n];
   runQuiz({n:n,title:OBSTEPS[n-1][1],a:obA(n),def:C.def,prompt:C.prompt,onSave:C.onSave,
-   finLabel:n===4?"Mark step 4 done":"Mark step "+n+" done",
-   endNote:function(){return n===1?"Your board name and business are already on the page. Paste the prompt on your real board so every automation can read your profile.":n===2?"Claude connects each account one at a time and proves it can read it before moving on.":n===3?"Each section gets exactly these settings. Tabs you didn't pick stay untouched.":"Every automation reports to Syncs after each run, so you can see it worked."},
-   after:function(){var nx=obNext();if(nx)M.toast("Step "+n+" done. Step "+nx+" is next.");else M.toast("All four steps done")}})}
+   finLabel:n===3?"Save, then set up each section":n===4?"Mark step 4 done":"Mark step "+n+" done",
+   endNote:function(){return n===1?"Your board name and business are already on the page. Paste the prompt on your real board so every automation can read your profile.":n===2?"Claude connects each account one at a time and proves it can read it before moving on.":n===3?"Each section gets exactly these settings. Next, you fill each one from your own sheet and mark it done, one section at a time. Tabs you didn't pick stay untouched.":"Every automation reports to Syncs after each run, so you can see it worked."},
+   after:function(){if(n===3&&secPending().length){runSecChain();return}var nx=obNext();if(nx)M.toast("Step "+n+" done. Step "+nx+" is next.");else M.toast("All four steps done")}})}
 function sectionQuiz(tab,onDone){var nm=(SECS.filter(function(s){return s[0]===tab})[0]||[])[1];if(!nm){if(baseCustom)baseCustom(tab);return}
   var a=JSON.parse(JSON.stringify(obA(3)));if(listOf(a.sections).indexOf(tab)<0)a.sections=listOf(a.sections).concat([tab]);
   var qs=function(){return S3().filter(function(q){return q.sec===nm})};
@@ -2699,11 +2710,11 @@ function sectionQuiz(tab,onDone){var nm=(SECS.filter(function(s){return s[0]===t
 /* ---------- the numbered setup steps: the only onboarding on the page ---------- */
 function stepperHTML(){var nx=obNext(),dn=[1,2,3,4].filter(obDone).length,compact=!!merged().heroHidden,SK=useKeys(),sm=SK.filter(secMarked).length,allm=sm===SK.length;
   var lf=obLeft(),tt=obTotal();var txt=!nx?(allm?"Every step and section is done. Press Done and the setup markers disappear.":"The four steps are done. Check each section, then press Mark this section done. When every section is marked, the setup markers disappear."):nx===1?"Setup is four steps, done in order, and takes under 2 hours. Step 1 is about your business, and every later step reuses those answers.":
-   nx===2?"Step 2 connects your accounts. Claude only reads them. It never posts, comments or sends anything.":nx===3?"Step 3 sets up each section you'll use, in detail. Tabs you don't pick stay out of the way.":"Last step: choose which automations run and when. Each one reports to Syncs after every run.";
+   nx===2?"Step 2 connects your accounts. Claude only reads them. It never posts, comments or sends anything.":nx===3?(merged().s3done&&secPending().length?"Step 3 continues with "+SETUP[secPending()[0]].name+". Fill it from your own sheet, then mark it done. When every section you picked is done, step 4 opens.":"Step 3 sets up each section you'll use and fills it from your own sheet. Tabs you don't pick stay out of the way."):"Last step: choose which automations run and when. Each one reports to Syncs after every run.";
   if(compact&&(nx||!allm))return '<section class="obstep compact" aria-label="Setup"><span class="obk">Setup: '+dn+' of 4 steps, '+sm+" of "+SK.length+' sections</span>'+(nx?'<button type="button" class="obgo" data-obstep="'+nx+'"><span class="obn">'+nx+"</span>"+esc(OBSTEPS[nx-1][1])+'</button>':"")+'<button type="button" class="lnk" data-heroshow>Show all steps</button></section>';
   return '<section class="obstep" aria-label="Set up your board">'+mascot(txt,"m-sm m-intro")+
-   '<ol class="obsteps">'+OBSTEPS.map(function(s){var d=obDone(s[0]),cur=s[0]===nx,st=d?"done":cur?"next":"todo";
-     return '<li class="obs '+st+'"><button type="button" data-obstep="'+s[0]+'" aria-current="'+(cur?"step":"false")+'"><span class="obn">'+(d?"✓":s[0])+'</span><span class="obt"><b>'+esc(s[1])+"</b><small>"+esc(s[2])+'</small><small class="obmin">About '+fmtMin(obMins(s[0]))+'</small></span><span class="obst">'+(d?"Done · change":cur?"Start":"Step "+s[0])+"</span></button></li>"}).join("")+"</ol>"+
+   '<ol class="obsteps">'+OBSTEPS.map(function(s){var d=obDone(s[0]),cur=s[0]===nx,st=d?"done":cur?"next":"todo",pend=s[0]===3&&!d&&merged().s3done,NS=obSecs(obA(3)).length,ND=NS-secPending().length;
+     return '<li class="obs '+st+'"><button type="button" data-obstep="'+s[0]+'" aria-current="'+(cur?"step":"false")+'"><span class="obn">'+(d?"✓":s[0])+'</span><span class="obt"><b>'+esc(s[1])+"</b><small>"+esc(s[2])+'</small><small class="obmin">About '+fmtMin(obMins(s[0]))+'</small></span><span class="obst">'+(d?"Done · change":pend?"Continue \u00b7 "+ND+" of "+NS+" sections done":cur?"Start":"Step "+s[0])+"</span></button>"+(pend||d&&s[0]===3?'<button type="button" class="lnk obedit" data-s3edit>Change which sections</button>':"")+"</li>"}).join("")+"</ol>"+
    '<div class="obfoot"><span class="small muted">'+dn+" of 4 steps done \u00b7 "+sm+" of "+SK.length+" sections marked done"+(nx?" \u00b7 about "+fmtMin(lf)+" left"+(tt>OB_CAP?" (over the 2-hour limit: pick fewer sections in step 3)":""):"")+"</span>"+
    (nx||!allm?'<button type="button" class="lnk" data-herohide>Hide</button>':'<button type="button" class="sbtn solid sd-done" data-finish><span class="tag">Done</span>Hide the setup markers</button>')+"</div>"+
    (!nx&&!allm?'<div class="obsecs">'+SK.map(function(k){var m=secMarked(k);return '<button type="button" class="obsec'+(m?" ok":"")+'" data-sgoto="'+k+'">'+(m?"\u2713 ":"\u25CB ")+esc(SETUP[k].name)+"</button>"}).join("")+"</div>":"")+"</section>"}
@@ -2713,7 +2724,7 @@ function stepperHTML(){var nx=obNext(),dn=[1,2,3,4].filter(obDone).length,compac
 var FILLSRC={
  cal:{col:"items",noun:"pieces",f:[["title","Title"],["type","Type"],["platform","Platform"],["date","Publish date"],["owner","Owner"],["status","Status"],["link","Link"],["notes","Notes"]]},
  ideas:{col:"trend_shortlists",noun:"saved posts",f:[["title","Idea or post"],["format","Format"],["why","Why it works"],["sources","Link to the post"]]},
- sym:{col:"sym_ideas",noun:"ideas",f:[["title","Title"],["summary","Summary"],["angles","Angles"],["category","Category"],["tags","Tags"],["status","Status"]]},
+ sym:{col:"sym_ideas",noun:"own ideas",f:[["title","Title"],["summary","Summary"],["angles","Angles"],["category","Category"],["tags","Tags"],["status","Status"]]},
  story:{col:"settings/story_links",noun:"Stories links",f:[["label","Link name"],["url","Link"],["note","When to use it"]]},
  sch:{col:"outreach_weeks",noun:"weeks of outreach numbers",f:[["week","Week starting"],["businesses","Businesses pitched"],["podcasts","Podcasts pitched"],["dms","DMs sent"],["events","Events attended"],["roles","Roles applied"]]},
  dms:{col:"people",noun:"people",f:[["name","Name"],["biz","Business"],["platform","Platform"],["link","Profile link"],["niche","Niche"],["stage","Stage"],["next","Next touch date"],["note","Note"]]},
@@ -2755,12 +2766,12 @@ function cmtFillDef(){return function(a){return [
   {k:"answered",t:"Include comments you already replied to?",type:"one",o:[["no","No, only ones waiting on a reply"],["yes","Yes, mark them handled"]]}]}}
 function cmtFillPrompt(a){return window.MHQ.strict("I use The Optimized Marketing HQ, a dashboard published as a Claude artifact: "+LINK+"\n\n"+indLine()+
   "Read the comments on my last "+(a.back||"30")+" days of posts on: "+listOf(a.plats).join(", ")+", using the accounts saved in settings/connections. Read only: never reply, like, hide or delete anything.\n\nAdd each comment to the dashboard's \"platform_comments\" collection with: platform, account, author, text, post, post_url, at (ISO), handled ("+(a.answered==="yes"?"true if I already replied, otherwise false":"false; skip comments I already replied to")+"). Show me the first 5 before adding any.")}
-function fillQuiz(tab,onDone){var nm=SETUP[tab]&&SETUP[tab].name;
-  if(tab==="tasks"){M.toast("Tasks fills itself from your Calendar");goTab("cal");fillQuiz("cal",onDone);return}
-  if(tab==="drf"){M.toast("Drafts are written from your Businesses bank and Podcast bank");goTab("ag");fillQuiz("ag",onDone);return}
+function fillQuiz(tab,onDone,ch){var nm=SETUP[tab]&&SETUP[tab].name;
+  if(tab==="tasks"){M.toast("Tasks fills itself from your Calendar");goTab("cal");fillQuiz("cal",onDone,ch);return}
+  if(tab==="drf"){M.toast("Drafts are written from your Businesses bank and Podcast bank");goTab("ag");fillQuiz("ag",onDone,ch);return}
   var isC=tab==="cmt";if(!isC&&!FILLSRC[tab]){stageModal(tab,"fill",onDone);return}
   var store=OB();store.fill=store.fill||{};var a=store.fill[tab]||{};
-  runQuiz({n:0,label:"Fill "+nm,title:"Fill "+nm,a:a,def:isC?cmtFillDef():fillDef(tab),doneKey:tab+".fill",finLabel:"Mark Fill it done",
+  runQuiz({n:0,label:ch?"Step 3 \u00b7 section "+ch.i+" of "+ch.N+" \u00b7 Fill "+nm:"Fill "+nm,title:"Fill "+nm,a:a,def:isC?cmtFillDef():fillDef(tab),doneKey:tab+".fill",finLabel:ch?(ch.i<ch.N?"Mark "+nm+" done, next section":"Mark "+nm+" done"):"Mark Fill it done",
    merge:function(x){OB().fill=OB().fill||{};OB().fill[tab]=x;ST.ob=OB()},
    prompt:function(x){return isC?cmtFillPrompt(x):fillPrompt2(tab,x)},
    endNote:function(x){return isC?"Comments come straight from your accounts. The board never replies for you.":(!x.src||x.src==="hand"?"Use the + buttons on the "+nm+" tab to add them. You can connect a file here any time.":"Your "+srcName(x)+" stays the source. The board reads it"+(x.mode==="sync"?" on a schedule, and every sync reports to Syncs.":" once."))},
@@ -2862,7 +2873,8 @@ M.onHeader(function(){
   var oldq=document.getElementById("quizBtn");if(oldq)oldq.remove();
   
   /* every setup tab shows its status: hollow = not set up, half = partly, green = done; the next one says Next */
-  var nt=nextTab();document.querySelectorAll("nav.tabs [data-tab]").forEach(function(t){var k=t.dataset.tab;t.classList.remove("recd","ss-none","ss-part","ss-done");if(!STAGES[k]||off)return;var c=secMarked(k)?STAGES[k].length:secCount(k),n=STAGES[k].length;t.classList.add(c===n?"ss-done":c?"ss-part":"ss-none");t.title=(c===n?"Set up":c?"Partly set up ("+c+" of "+n+")":"Not set up yet")})
+  var nt=nextTab();document.querySelectorAll("nav.tabs [data-tab]").forEach(function(t){var k=t.dataset.tab;t.classList.remove("recd","ss-none","ss-part","ss-done","ss-skip");if(!STAGES[k]||off)return;var c=secMarked(k)?STAGES[k].length:secCount(k),n=STAGES[k].length;t.classList.add(c===n?"ss-done":c?"ss-part":"ss-none");if(!inUse(k)){t.classList.remove("ss-done");t.classList.add("ss-skip");t.title="Not in your plan. Add it from step 3";return}t.title=(c===n?"Set up":c?"Partly set up ("+c+" of "+n+")":"Not set up yet")});
+  var lgd=document.getElementById("tabLegend");if(lgd)lgd.hidden=!!off;
   /* quick links: why they're there, and how to add yours */
   var lb=document.getElementById("linkBar"),links=((M.docv("settings/links")||{}).links||[]);
   if(!lb){lb=document.createElement("div");lb.className="linkbar";lb.id="linkBar";var ku=document.getElementById("keepup");if(ku&&ku.parentNode)ku.parentNode.insertBefore(lb,ku.nextSibling)}
@@ -2918,6 +2930,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest)retur
     if(M.S.demo&&M.view()==="sample"){var tab=M.tab;M.setView("setup");setTimeout(function(){if(M.tab!==tab)M.show(tab);act(a[0],a[1])},150);return}
     act(a[0],a[1]);return}
   var ind=t.closest("[data-ind]");if(ind){var k=ind.dataset.ind,qa=quizAns()||{};qa.industry=k;set("mhq.quiz",JSON.stringify(qa));set("mhq.industry",k);M.render();openQuiz("");M.toast("Set up for "+indName(k).toLowerCase());return}
+  if(t.closest("[data-s3edit]")){openStep(3,true);return}
   if(t.closest("[data-herohide]")){ST.heroHidden=true;save();return}
   if(t.closest("[data-heroshow]")){delete ST.heroHidden;save();return}
   var sd=t.closest("[data-secdone]");if(sd){ST[sd.dataset.secdone+".sdone"]=true;save();var left=useKeys().filter(function(k){return !secMarked(k)}).length;M.toast(left?SETUP[sd.dataset.secdone].name+" marked done. "+left+" section"+(left===1?"":"s")+" to go.":"Every section is marked done");return}
