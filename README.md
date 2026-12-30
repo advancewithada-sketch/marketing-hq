@@ -1,27 +1,27 @@
 # The Optimized Marketing HQ
 
-Every marketing agent you run reports to ONE place. The Optimized Marketing HQ is the dashboard they all write into, so you stop checking five tools to find out what happened this week. Each section has its own scheduled Claude job doing the busywork: a content calendar, an idea bank, comment triage, outreach trackers and a sync log. You open one page and see what's done, what's due and what needs *you*. You decide what gets made and sent; the jobs keep the lists fed.
+Every marketing agent you run reports to ONE place. The Optimized Marketing HQ is the dashboard they all write into, so you stop checking five tools to find out what happened this week. Each section can have a scheduled agent in your chosen AI workspace (ChatGPT, Claude, or another tool offering compatible scheduling and approved connectors) to handle the recurring work: a content calendar, an idea bank, comment triage, outreach trackers and a sync log. You open one page and see what's done, what's due and what needs *you*. You decide what gets made and sent; the jobs keep the lists fed.
 
 **Guided setup is designed to take under 2 hours.** The four steps provide estimates; connecting and testing real platforms and scheduled tasks may take longer.
 
-**Don't switch it all on at once.** Start with one section, run it for a week, then add the next. Open the **Start here** tab first: five easy steps, how to read the page, and prompts you paste into Claude to fit the dashboard to your business. Every section also opens with an **About this section** card (what it does, why it matters, the one thing to do first) and, under it, the section's setup status. Hide the card once you've got it.
+**Don't switch it all on at once.** Start with one section, run it for a week, then add the next. Open the **Start here** tab first: five easy steps, how to read the page, and prompts you paste into your preferred AI assistant to fit the dashboard to your business. Every section also opens with an **About this section** card (what it does, why it matters, the one thing to do first) and, under it, the section's setup status. Hide the card once you've got it.
 
 [Try the interactive public preview](https://optimized-marketing-hq-preview.udowogu80.chatgpt.site) before connecting anything. To get your own copy, select **Code → Download ZIP**, unzip the folder, and open [`dashboard.html`](dashboard.html) in a browser. It is a single file. No build step, no server.
 
 ## Use it
 
-**Build this with AI.** Open the header button in the demo or downloaded dashboard to preview and copy a setup prompt for ChatGPT or Claude. It links to this repo and guides you to a separate private copy with your own Google Sheet as the canonical source of truth. Connect only your selected, authorized workbook; the public template does not currently provide live OAuth, shared persistence, or automatic synchronization. The prompt contains no dashboard data or credentials and does not send anything automatically. Open your chosen AI workspace and paste it yourself.
+**Build this with AI.** Open the header button in the demo or downloaded dashboard to preview and copy a setup prompt for ChatGPT, Claude, or another compatible AI assistant. It links to this repo and guides you to a separate private copy with your own Google Sheet as the canonical source of truth. Connect only your selected, authorized workbook; the public template does not currently provide live OAuth, shared persistence, or automatic synchronization. The prompt contains no dashboard data or credentials and does not send anything automatically. Open your chosen AI workspace and paste it yourself.
 
 
-**As a private Claude artifact (your real data).** In your own Claude project, attach the downloaded `dashboard.html` and ask Claude to create a private artifact with the database capability, if your account supports it. Verify that a dummy record saves and appears in the intended section. Point scheduled jobs at your own authorized artifact and collection, not the public preview. Keep your real business data and keys private; each connection and schedule needs separate setup.
+**As a private dashboard (your real data).** In your chosen AI workspace, attach the downloaded `dashboard.html` and ask it to help create a private copy with your own Google Sheet as the source of truth. A private Claude artifact with database access is one possible implementation when supported; ChatGPT or another AI workspace may use a different authorized data path. Verify a dummy record first and point scheduled jobs at your own approved data source and private dashboard, not the public preview. Keep your real business data and keys private; each connection and schedule needs separate setup.
 
-**Opened locally (setup view).** Open `dashboard.html` in a browser. It opens in **setup view**: the board as it looks before anything is connected, where every empty part shows what it needs and a **Get the setup prompt** button. Switch to **Sample data** in the top bar to see a finished board with clearly fictional data. Sample data is fictional and never becomes your business data. Without the Claude database, standalone demo records are kept in memory and reset on refresh or a view switch (the view preference may persist). Do not use this standalone view as a durable record keeper, shared database, or connected agent system.
+**Opened locally (setup view).** Open `dashboard.html` in a browser. It opens in **setup view**: the board as it looks before anything is connected, where every empty part shows what it needs and a **Get the setup prompt** button. Switch to **Sample data** in the top bar to see a finished board with clearly fictional data. Sample data is fictional and never becomes your business data. Without a supported database connection, standalone demo records are kept in memory and reset on refresh or a view switch (the view preference may persist). Do not use this standalone view as a durable record keeper, shared database, or connected agent system.
 
 **Setup bar.** Across the top: how much of the board is set up, a **Minimum** line, and four **must-dos** (connect your platforms, make the Calendar yours, put pieces on it, get one automation reporting in Syncs). The minimum only counts as reached when every must-do is done, whatever the percentage says. **Next** always points at the most important step left.
 
 **Three action buttons per section.** Every setup button has the same dashed blue outline. Each section has **Make it yours** (a short quiz: your brands, platforms, days, goals, which returns a prompt that reshapes the section), **Fill it** (add by hand, or a prompt that adds what you already have) and **Automate it** (the scheduled-task prompt, which reports to Syncs). Each says why it's there and what you gain.
 
-**Connect my platforms.** The button at the top runs a two-minute quiz (what you want help with, where you post, your email tool, where your to-dos live, how much time you have) and returns a setup plan: which parts to switch on first, what Claude needs to reach, and one prompt to paste into Claude that sets them up in order. The same setup panels and prompts show on a real board for any section that has no data yet.
+**Connect my platforms.** The button at the top runs a two-minute quiz (what you want help with, where you post, your email tool, where your to-dos live, how much time you have) and returns a setup plan: which parts to switch on first, which tools your chosen assistant needs authorized access to, and one prompt to paste into it that sets them up in order. The same setup panels and prompts show on a real board for any section that has no data yet.
 
 ## The sections
 
@@ -117,9 +117,9 @@ If you use the Idea Symposium prompts, fill its placeholders with these names:
 
 ## Make it yours
 
-Copy this into Claude after downloading the file:
+Copy this into your preferred AI assistant after downloading the file:
 
-> I downloaded The Optimized Marketing HQ from https://github.com/advancewithada-sketch/marketing-hq. Read the dashboard.html file I attach from my extracted folder (or the file selected in my private Claude project's GitHub knowledge, if available) and help me customize a private copy. Start with one section, use my own authorized tools and private files, keep the existing collection names and Syncs reporting, and test one dummy or read-only run before scheduling an agent. Never write or send content for me without my approval, expose real records in a public artifact, or put credentials in the repository. Tell me which connections are still missing.
+> I downloaded The Optimized Marketing HQ from https://github.com/advancewithada-sketch/marketing-hq. Read the dashboard.html file I attach from my extracted folder (or the file available in my private AI workspace, if supported) and help me customize a private copy. Start with one section, use my own authorized tools and private files, keep the existing collection names and Syncs reporting, and test one dummy or read-only run before scheduling an agent. Never write or send content for me without my approval, expose real records in a public artifact, or put credentials in the repository. Tell me which connections are still missing.
 
 
 - Content types, platforms, owners and step checklists are at the top of the Calendar script. Edit the lists.
@@ -132,3 +132,5 @@ Copy this into Claude after downloading the file:
 This is the dashboard as it runs for one Fractional COO, with every personal detail taken out. No support, no roadmap. Fork it and make it yours.
 
 Made by Ada from [theoptimized.ceo](https://www.theoptimized.ceo).
+
+The rotating black wireframe octahedron offers practical setup guidance in speech bubbles. Use the green **Done** control to hide setup markers and **Show setup** to bring the guides back; hiding them never verifies a connection or changes your data.
