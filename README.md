@@ -134,3 +134,6 @@ This is the dashboard as it runs for one Fractional COO, with every personal det
 Made by Ada from [theoptimized.ceo](https://www.theoptimized.ceo).
 
 The rotating black wireframe octahedron offers practical setup guidance in speech bubbles. Use the green **Done** control to hide setup markers and **Show setup** to bring the guides back; hiding them never verifies a connection or changes your data.
+
+
+Fresh visits open in fictional Sample data. The octahedron guide’s **Set up my dashboard** starts the real setup quiz. Your own local setup is separate and resumes after returning; sample records are never copied into your setup.
