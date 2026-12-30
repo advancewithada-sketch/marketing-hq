@@ -10,6 +10,9 @@ Every marketing agent you run reports to ONE place. The Optimized Marketing HQ i
 
 ## Use it
 
+**Build this with AI.** Open the header button in the demo or downloaded dashboard to preview and copy a setup prompt for ChatGPT or Claude. It links to this repo and guides you to a separate private copy with your own Google Sheet as the canonical source of truth. Connect only your selected, authorized workbook; the public template does not currently provide live OAuth, shared persistence, or automatic synchronization. The prompt contains no dashboard data or credentials and does not send anything automatically. Open your chosen AI workspace and paste it yourself.
+
+
 **As a private Claude artifact (your real data).** In your own Claude project, attach the downloaded `dashboard.html` and ask Claude to create a private artifact with the database capability, if your account supports it. Verify that a dummy record saves and appears in the intended section. Point scheduled jobs at your own authorized artifact and collection, not the public preview. Keep your real business data and keys private; each connection and schedule needs separate setup.
 
 **Opened locally (setup view).** Open `dashboard.html` in a browser. It opens in **setup view**: the board as it looks before anything is connected, where every empty part shows what it needs and a **Get the setup prompt** button. Switch to **Sample data** in the top bar to see a finished board with clearly fictional data. Sample data is fictional and never becomes your business data. Without the Claude database, standalone demo records are kept in memory and reset on refresh or a view switch (the view preference may persist). Do not use this standalone view as a durable record keeper, shared database, or connected agent system.
