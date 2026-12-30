@@ -2,7 +2,7 @@
 
 Every marketing agent you run reports to ONE place. The Optimized Marketing HQ is the dashboard they all write into, so you stop checking five tools to find out what happened this week. Each section has its own scheduled Claude job doing the busywork: a content calendar, an idea bank, comment triage, outreach trackers and a sync log. You open one page and see what's done, what's due and what needs *you*. You decide what gets made and sent; the jobs keep the lists fed.
 
-**Setup takes under 2 hours.** It's four numbered steps at the top of the board, and each step card shows about how long it takes.
+**Guided setup is designed to take under 2 hours.** The four steps provide estimates; connecting and testing real platforms and scheduled tasks may take longer.
 
 **Don't switch it all on at once.** Start with one section, run it for a week, then add the next. Open the **Start here** tab first: five easy steps, how to read the page, and prompts you paste into Claude to fit the dashboard to your business. Every section also opens with an **About this section** card (what it does, why it matters, the one thing to do first) and, under it, the section's setup status. Hide the card once you've got it.
 
@@ -12,7 +12,7 @@ Every marketing agent you run reports to ONE place. The Optimized Marketing HQ i
 
 **As a private Claude artifact (your real data).** In your own Claude project, attach the downloaded `dashboard.html` and ask Claude to create a private artifact with the database capability, if your account supports it. Verify that a dummy record saves and appears in the intended section. Point scheduled jobs at your own authorized artifact and collection, not the public preview. Keep your real business data and keys private; each connection and schedule needs separate setup.
 
-**Opened locally (setup view).** Open `dashboard.html` in a browser. It opens in **setup view**: the board as it looks before anything is connected, where every empty part shows what it needs and a **Get the setup prompt** button. Switch to **Sample data** in the top bar to see a finished board with clearly fictional data. Sample data is fictional and never becomes your business data. This standalone view is not a shared database or connected agent system.
+**Opened locally (setup view).** Open `dashboard.html` in a browser. It opens in **setup view**: the board as it looks before anything is connected, where every empty part shows what it needs and a **Get the setup prompt** button. Switch to **Sample data** in the top bar to see a finished board with clearly fictional data. Sample data is fictional and never becomes your business data. Without the Claude database, standalone demo records are kept in memory and reset on refresh or a view switch (the view preference may persist). Do not use this standalone view as a durable record keeper, shared database, or connected agent system.
 
 **Setup bar.** Across the top: how much of the board is set up, a **Minimum** line, and four **must-dos** (connect your platforms, make the Calendar yours, put pieces on it, get one automation reporting in Syncs). The minimum only counts as reached when every must-do is done, whatever the percentage says. **Next** always points at the most important step left.
 
@@ -116,7 +116,7 @@ If you use the Idea Symposium prompts, fill its placeholders with these names:
 
 Copy this into Claude after downloading the file:
 
-> I downloaded The Optimized Marketing HQ from https://github.com/advancewithada-sketch/marketing-hq. Read dashboard.html in my extracted folder and help me customize a private copy. Start with one section, use my own authorized tools and private files, keep the existing collection names and Syncs reporting, and test one dummy or read-only run before scheduling an agent. Never write or send content for me without my approval, expose real records in a public artifact, or put credentials in the repository. Tell me which connections are still missing.
+> I downloaded The Optimized Marketing HQ from https://github.com/advancewithada-sketch/marketing-hq. Read the dashboard.html file I attach from my extracted folder (or the file selected in my private Claude project's GitHub knowledge, if available) and help me customize a private copy. Start with one section, use my own authorized tools and private files, keep the existing collection names and Syncs reporting, and test one dummy or read-only run before scheduling an agent. Never write or send content for me without my approval, expose real records in a public artifact, or put credentials in the repository. Tell me which connections are still missing.
 
 
 - Content types, platforms, owners and step checklists are at the top of the Calendar script. Edit the lists.
