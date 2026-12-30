@@ -2507,7 +2507,7 @@ function S2(){var a1=obA(1);return [
  {k:"agents",t:"Already running any of the other Optimized agents or dashboards?",h:"Paste the link to each one you've set up, and leave the rest empty. They show as links at the top of this board.",type:"rows",fixed:true,optional:true,
   f:[{k:"name",l:"Agent or dashboard",ro:true},{k:"url",l:"Its link",ph:"https://",t:"url"}],def:function(){return agentRows((M.docv("settings/links")||{}).links)},
   why:"Everything you've set up opens from one place, so you never hunt for a bookmark."}]}
-var OTHER_AGENTS=["The Optimized Marketing Funnel and Client Journey Dashboard","The Weekly Funnel Digest","The Weekly Work Recap","The Job Scout","The Workday Nudge","The Automated Beast SOP","The Optimized Operations HQ","The Optimized Project Management Dashboard"];
+var OTHER_AGENTS=["The Optimized Marketing Funnel and Client Journey Dashboard","The Optimized Marketing Funnel","The Weekly Work Recap","The Job Scout","The Workday Nudge","The Automated Beast SOP","The Optimized Operations HQ","The Optimized Project Management Dashboard"];
 function agentRows(saved){var by={};listOf(saved).forEach(function(l){if(l.agent)by[l.label]=l.url});return OTHER_AGENTS.map(function(n){return {name:n,url:by[n]||""}})}
 function allLinks(a){var L=listOf(a.links).filter(function(r){return r.label&&/^https?:\/\//.test(r.url||"")}).map(function(r){return {label:r.label,url:r.url}});
   listOf(a.agents).forEach(function(r){if(r.name&&/^https?:\/\//.test(r.url||""))L.push({label:r.name,url:r.url,agent:true})});return L}
