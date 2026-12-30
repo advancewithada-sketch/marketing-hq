@@ -1885,21 +1885,19 @@ span.sitem{cursor:default}
 .sd-back{margin:0 0 10px}
 .optl{display:block;font-size:11px;color:var(--muted);margin-top:4px;font-weight:500}
 .mascot{display:flex;align-items:flex-end;gap:8px;min-width:0}
-.mascot .m-oct{flex:none;width:30px;height:50px;display:block;animation:octbob 3.2s ease-in-out infinite}
-.mascot .oct{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 5px rgba(80,130,255,.8)) drop-shadow(0 0 14px rgba(40,90,240,.5)) drop-shadow(0 6px 8px rgba(6,18,63,.35));animation:octglow 2.6s ease-in-out infinite}
-@keyframes octglow{0%,100%{filter:drop-shadow(0 0 5px rgba(59,110,255,.6)) drop-shadow(0 0 10px rgba(40,90,240,.3))}50%{filter:drop-shadow(0 0 9px rgba(90,140,255,.95)) drop-shadow(0 0 20px rgba(40,90,240,.6))}}
+.mascot .m-oct{flex:none;width:34px;height:50px;display:block;animation:octbob 3.2s ease-in-out infinite}
+.mascot .oct{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 2px 1px rgba(20,15,18,.18));transition:filter .2s ease}
+.mascot:hover .oct{filter:drop-shadow(0 3px 2px rgba(20,15,18,.28))}
 .mascot .bubble{position:relative;background:var(--panel);border:1.5px solid var(--ink);border-radius:16px;padding:8px 12px;font-size:13px;line-height:1.45;color:var(--ink);max-width:46ch;box-shadow:3px 3px 0 var(--ink)}
 .mascot .bubble::before,.mascot .bubble::after{content:"";position:absolute;width:0;height:0;border-style:solid}
 .mascot .bubble::before{left:-11px;bottom:11px;border-width:8px 11px 8px 0;border-color:transparent var(--ink) transparent transparent}
 .mascot .bubble::after{left:-7px;bottom:13.5px;border-width:5.5px 8px 5.5px 0;border-color:transparent var(--panel) transparent transparent}
 .mascot .bubble b{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
-.mascot.m-sm .m-oct{width:22px;height:37px}.mascot.m-sm .bubble{font-size:12.5px;padding:6px 10px;box-shadow:2px 2px 0 var(--ink)}
+.mascot.m-sm .m-oct{width:26px;height:37px}.mascot.m-sm .bubble{font-size:12.5px;padding:6px 10px;box-shadow:2px 2px 0 var(--ink)}
 .mascot.m-band{flex-basis:100%}
 .sprog .mascot.m-bar{margin-bottom:2px}
 @keyframes octbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.pb-spark{transform-box:fill-box;transform-origin:center;animation:pbspark 3s ease-in-out infinite}
-@keyframes pbspark{0%,70%,100%{opacity:0;transform:scale(.4)}80%{opacity:1;transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.mascot .m-oct,.mascot .oct,.pb-spark{animation:none}.pb-glint{display:none}}
+@media (prefers-reduced-motion:reduce){.mascot .m-oct,.mascot .oct{animation:none;transition:none}}
 .obstep{display:grid;gap:12px;margin:14px 0 10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:14px 16px}
 .obsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media (max-width:900px){.obsteps{grid-template-columns:1fr 1fr}}@media (max-width:520px){.obsteps{grid-template-columns:1fr}}
@@ -1935,7 +1933,7 @@ textarea.qtext{font:inherit;resize:vertical;min-height:84px}
 .hm-pick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
 .hm-pick select{font:inherit;font-weight:600;padding:6px 10px;border:1.5px solid var(--ink);border-radius:10px;background:var(--panel);color:var(--ink)}
 .mascot.m-intro .bubble{max-width:62ch}
-.mascot.m-intro .m-oct{width:32px;height:53px}
+.mascot.m-intro .m-oct{width:36px;height:53px}
 .hero-setup{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(18px,3vw,34px);margin:14px 0 6px}
 @media (max-width:860px){.hero-setup{grid-template-columns:1fr}}
 .hero-setup .hs-q{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:17px;color:var(--muted);margin:0 0 10px}
@@ -1955,7 +1953,7 @@ textarea.qtext{font:inherit;resize:vertical;min-height:84px}
 .hs-key{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;display:flex;gap:8px;align-items:center;margin:0}
 .hs-key .hs-bar{width:34px}
 .mascot.m-hero{margin-top:6px;align-items:center}
-.mascot.m-hero .m-oct{width:44px;height:73px}
+.mascot.m-hero .m-oct{width:49px;height:73px}
 .inds{text-align:left;margin:0;display:grid;gap:10px;justify-items:start}
 .hs-side{display:grid;gap:14px;align-content:center}
 .inds h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
@@ -2798,8 +2796,8 @@ function applyNames(){var n=boardNames(),el=document.getElementById("boardName")
   if(n.board)document.title=n.board}
 M.onHeader(applyNames);
 
-/* ---------- the mascot: a glowing blue Sims-style plumbob that talks in speech bubbles ---------- */
-var OCT='<svg class="oct" viewBox="0 0 40 80" aria-hidden="true"><defs><linearGradient id="pbUL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FB4FF"/><stop offset="1" stop-color="#2A57CF"/></linearGradient><linearGradient id="pbUM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E97F5"/><stop offset="1" stop-color="#1C3FA8"/></linearGradient><linearGradient id="pbUR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26489F"/><stop offset="1" stop-color="#0E2470"/></linearGradient><linearGradient id="pbLL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A4CB8"/><stop offset="1" stop-color="#081A5C"/></linearGradient><linearGradient id="pbLM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A3A9A"/><stop offset="1" stop-color="#061247"/></linearGradient><linearGradient id="pbLR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1F66"/><stop offset="1" stop-color="#030A30"/></linearGradient><radialGradient id="pbCore" cx=".42" cy=".4" r=".5"><stop offset="0" stop-color="#E6F0FF" stop-opacity=".32"/><stop offset="1" stop-color="#E6F0FF" stop-opacity="0"/></radialGradient><linearGradient id="pbGl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="pbClip"><path d="M20 1 36 32 20 79 4 32Z"/></clipPath></defs><g fill-opacity=".9" stroke="#C7DCFF" stroke-opacity=".55" stroke-width=".5" stroke-linejoin="round"><path d="M20 1 4 32 13 34.5Z" fill="url(#pbUL)"/><path d="M20 1 13 34.5 27 34.5Z" fill="url(#pbUM)"/><path d="M20 1 27 34.5 36 32Z" fill="url(#pbUR)"/><path d="M4 32 13 34.5 20 79Z" fill="url(#pbLL)"/><path d="M13 34.5 27 34.5 20 79Z" fill="url(#pbLM)"/><path d="M27 34.5 36 32 20 79Z" fill="url(#pbLR)"/></g><path d="M20 1 36 32 20 79 4 32Z" fill="url(#pbCore)"/><path d="M19.3 4.5 7.2 30.4 10.6 31.8Z" fill="#fff" opacity=".55"/><path d="M14.6 36.4 20 72 17.2 36.6Z" fill="#9FC0FF" opacity=".35"/><g clip-path="url(#pbClip)" class="pb-glint"><rect x="-14" y="-4" width="10" height="90" fill="url(#pbGl)" transform="skewX(-18)"><animate attributeName="x" values="-14;-14;50" keyTimes="0;.6;1" dur="4.5s" repeatCount="indefinite"/></rect></g><path d="M20 1 36 32 20 79 4 32Z" fill="none" stroke="#DCEAFF" stroke-opacity=".8" stroke-width=".7" stroke-linejoin="round"/><path class="pb-spark" d="M12 10l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7Z" fill="#fff"/></svg>';
+/* ---------- open metallic wireframe octahedron; shared across setup guidance ---------- */
+var OCT='<svg class="oct" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M43 5 94 49 51 94 5 53Z M43 5 55 43 51 94 M5 53 55 43 94 49" stroke="#242127" stroke-width="3.3"/><path d="M43 5 94 49 51 94 5 53Z M43 5 55 43 51 94 M5 53 55 43 94 49" stroke="#676268" stroke-width=".75" stroke-dasharray="1.5 .6" opacity=".65"/><path d="M43 5 35 64 51 94 M5 53 35 64 94 49" stroke="#0b0a0b" stroke-width="4"/><path d="M43 5 94 49 51 94 5 53Z" stroke="#0d0c0e" stroke-width="3.8"/><path d="M43 6 94 49 M5.8 53 51 92 M43.8 6 35.8 64 M36 63 93 49" stroke="#79747a" stroke-width=".85" opacity=".72"/><path d="M44 7 38 52 M56 43 93 49 M8 55 50 92" stroke="#423a3c" stroke-width=".68" stroke-dasharray="2.4 .7" opacity=".75"/></g></svg>';
 function mascot(text,cls){return '<div class="mascot'+(cls?" "+cls:"")+'"><span class="m-oct">'+OCT+'</span><div class="bubble">'+esc(text)+"</div></div>"}
 M.mascot=mascot;
 var TIPS={cal:"Start with three pieces that have real dates. You can fill in the rest of the month later.",
