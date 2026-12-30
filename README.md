@@ -6,13 +6,13 @@ Every marketing agent you run reports to ONE place. The Optimized Marketing HQ i
 
 **Don't switch it all on at once.** Start with one section, run it for a week, then add the next. Open the **Start here** tab first: five easy steps, how to read the page, and prompts you paste into Claude to fit the dashboard to your business. Every section also opens with an **About this section** card (what it does, why it matters, the one thing to do first) and, under it, the section's setup status. Hide the card once you've got it.
 
-It is a single file, [`dashboard.html`](dashboard.html). No build step, no server.
+[Try the interactive public preview](https://optimized-marketing-hq-preview.udowogu80.chatgpt.site) before connecting anything. To get your own copy, select **Code → Download ZIP**, unzip the folder, and open [`dashboard.html`](dashboard.html) in a browser. It is a single file. No build step, no server.
 
 ## Use it
 
-**As a Claude artifact (your real data).** Publish `dashboard.html` as an artifact in Claude with the database capability turned on. The page reads and writes the collections listed below, and every scheduled job you point at the same artifact writes into them. Changes save for everyone who has access to the page.
+**As a private Claude artifact (your real data).** In your own Claude project, attach the downloaded `dashboard.html` and ask Claude to create a private artifact with the database capability, if your account supports it. Verify that a dummy record saves and appears in the intended section. Point scheduled jobs at your own authorized artifact and collection, not the public preview. Keep your real business data and keys private; each connection and schedule needs separate setup.
 
-**Opened locally (setup view).** Open `dashboard.html` in a browser. It opens in **setup view**: the board as it looks before anything is connected, where every empty part shows what it needs and a **Get the setup prompt** button. Switch to **Sample data** in the top bar to see a finished board with clearly fictional data. Nothing is saved either way.
+**Opened locally (setup view).** Open `dashboard.html` in a browser. It opens in **setup view**: the board as it looks before anything is connected, where every empty part shows what it needs and a **Get the setup prompt** button. Switch to **Sample data** in the top bar to see a finished board with clearly fictional data. Sample data is fictional and never becomes your business data. This standalone view is not a shared database or connected agent system.
 
 **Setup bar.** Across the top: how much of the board is set up, a **Minimum** line, and four **must-dos** (connect your platforms, make the Calendar yours, put pieces on it, get one automation reporting in Syncs). The minimum only counts as reached when every must-do is done, whatever the percentage says. **Next** always points at the most important step left.
 
@@ -28,17 +28,12 @@ It is a single file, [`dashboard.html`](dashboard.html). No build step, no serve
 | Tasks | The next open step on every piece, grouped by posting day. Ticking a step can move the piece's status. | You |
 | Trend ideas | Trends you shared with your agent, each with how to film it and what to say. Put one on the calendar or dismiss it. | Trend shortlist job |
 | Start here | The first tab: five easy steps to start using the dashboard, how to read the page, and copy-ready prompts that tailor it to your business. Below that, your playbook: how a piece moves through its statuses, the weekly rhythm, the weekly log and newsletter images. | You, plus the weekly log job |
-| Stories | A seven-day plan of short Instagram Story sequences (what to film, the words on screen, the sticker) that move people to your list and to a call, with a Posted tick per day, your link-sticker links, rules and a frame bank. Shows a standard week until a plan arrives. | Weekly Stories plan job |
 | Idea Symposium | The idea bank, grouped and filtered by lane, uniqueness and timing, with overlapping ideas side by side. Also the week's picks with voice-note questions, the video calendar with card stages, Trending on Google with Add to Bank, charts, a bench for testing new ideas, a lane map, your charter, what has shipped, and what you have built. | Sheet sync, nightly scoring, Sunday picker, Trending on Google, video schedule check (the Idea Symposium jobs) |
 | Comments | Comments across platforms with a needs-reply filter and your keyword automations. | Comment check job |
 | Outreach tracker | Daily and weekly outreach goals with counts pulled from the other outreach tabs, week-by-week progress, a running total against goal pace, this week day by day, editable goals and daily targets, and the DM journey. | Outreach daily read job |
-| Outreach email drafts | One business and one podcast outline a weekday. You write and send; press Sent it to log it. | Email outline and podcast outline jobs |
 | Social media outreach | Everyone you are warming up on LinkedIn and Instagram, who is due today, and buttons that move them along and set the next date. | DM script writer job |
-| Podcast bank | Shows to pitch, with an angle, a pitch route and a status. | Podcast outline job, plus shows you add |
-| Businesses bank | Agencies and niche businesses you cold-email, with status. | Outreach research job |
 | Networking calendar | In-person rooms by month, with Going, Went and Skip. | Networking scan job |
 | Jobs tracker | Part-time and fractional roles with fit checks, a morning reminder and a cold outreach log. | Job scan job |
-| UGC | Work in progress: spec ads, a brand pipeline, your rates, a quick quote and deals. | You |
 | Syncs | The last run with a 24-hour tally, an hour-by-hour check of the last 12 hours (runs that finished completely against runs scheduled; tap an hour for each run), the schedules that failed a run this week and why, every job's latest report, the schedule of jobs, the idea sheet sync status and the full feed. | Every job |
 
 ## Automations running here, and run checks
@@ -50,6 +45,8 @@ The header carries a live sync panel: complete runs over scheduled runs for each
 The header can also show a **Jump to** row of your own links from `settings/links`.
 
 ## Collections and docs
+
+The current public navigation is listed above. Some collection definitions below are retained for compatibility with earlier board versions; do not set up a legacy section or agent unless you deliberately add it back. Read the downloaded file and verify which collection your current section uses.
 
 Point every job at the same artifact and use these names. Settings docs live in the `settings` collection.
 
@@ -116,6 +113,11 @@ If you use the Idea Symposium prompts, fill its placeholders with these names:
 | The nixed list | `settings/sym_picks` field `nixed` |
 
 ## Make it yours
+
+Copy this into Claude after downloading the file:
+
+> I downloaded The Optimized Marketing HQ from https://github.com/advancewithada-sketch/marketing-hq. Read dashboard.html in my extracted folder and help me customize a private copy. Start with one section, use my own authorized tools and private files, keep the existing collection names and Syncs reporting, and test one dummy or read-only run before scheduling an agent. Never write or send content for me without my approval, expose real records in a public artifact, or put credentials in the repository. Tell me which connections are still missing.
+
 
 - Content types, platforms, owners and step checklists are at the top of the Calendar script. Edit the lists.
 - Timing moments (seasons that boost a topic) are at the top of the Symposium script.
