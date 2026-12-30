@@ -7,3 +7,5 @@ A public marketing dashboard template by [The Optimized CEO](https://www.theopti
 4. Only configure supported scheduled agents and narrow, explicitly approved access. Test the first run in Syncs before depending on it. Do not send messages, post, connect accounts or publish your private data without explicit approval.
 The rotating authentic wireframe octahedron gives practical setup guidance. **Done** hides the setup markers, and **Show setup** restores them; this does not verify a connection or erase your data.
 Sample data is fictional and local setup data remains in your browser until you configure your own shared source. The sample is read-only.
+
+Use **Start here ↓** immediately above About your business to open quiz step 1. ‘Explore my other dashboards’ links to the other public templates and offers a user-triggered, sandboxed live fictional preview (not a screenshot). Dismiss it with X; the preference is browser-local.
